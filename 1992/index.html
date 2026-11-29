@@ -256,7 +256,7 @@ html body.demo #radio#radio,html body.demo.ban #radio#radio,html body.padhw.demo
 <div id="padLeg"></div><div id="padPills"><div class="pp py"><i>Y</i><s id="ppY">0</s><u>BOMB</u></div><div class="pp px"><i>X</i><s id="ppX">1</s><u>GUN</u></div><div class="pp pb"><i>B</i><s id="ppB">0</s><u>MISSILE</u></div><div class="pp pa"><i>A</i><s id="ppA">0</s><u>WINGMEN</u></div></div>
 <div id="bRail"></div><div id="labP" class="hidden"></div><button id="starB" aria-label="Use the stored super pod"><b>★</b><span>STAR</span><i></i></button><div id="e2Hit"><i>HIT!</i><b>x0</b></div><div id="lockfx"><b id="lockt">MISSILE LOCK</b></div>
 <div id="rollOut" style="display:none;position:fixed;left:0;right:0;top:24vh;text-align:center;z-index:3;pointer-events:none;font:700 15px 'Courier New',monospace;letter-spacing:4px;color:#ffd21a;text-shadow:0 0 8px #000">ROLLING OUT…</div>
-<div id="ver">1992 · concept v0.1.94 · Pulse Labs Studio</div><div id="dFade" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9;transition:opacity .3s"></div>
+<div id="ver">1992 · concept v0.1.95 · Pulse Labs Studio</div><div id="dFade" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9;transition:opacity .3s"></div>
 <style>
 #title{position:fixed;inset:0;z-index:50;background:#05060a;overflow:hidden;color:#fff;font-family:Arial,sans-serif;transition:opacity .6s}
 #title.off{opacity:0;pointer-events:none}
@@ -301,7 +301,7 @@ body.titleOn #infoBtn,body.titleOn #invBtn{z-index:61}body.titleOn #manual{z-ind
    </div>
  <button class="hgArrow" id="prev" aria-label="Previous aircraft"><svg viewBox="-7 -7 114 181" aria-hidden="true"><defs><radialGradient id="hgaLf" cx=".72" cy=".5" r=".85"><stop offset="0" stop-color="#3a0606"/><stop offset=".55" stop-color="#120405"/><stop offset="1" stop-color="#060607"/></radialGradient><filter id="hgaLg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="hgaLt" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d9dd"/></linearGradient></defs><polygon points="0,83.5 59,0 100,0 100,167 59,167" fill="url(#hgaLf)"/><polygon points="0,83.5 59,0 100,0 100,167 59,167" fill="none" stroke="#ff2414" stroke-width="7" opacity=".75" filter="url(#hgaLg)"/><polygon points="0,83.5 59,0 100,0 100,167 59,167" fill="none" stroke="#ff3a28" stroke-width="2.8" stroke-linejoin="miter"/><polygon points="6.5,83.5 62,5.5 94.5,5.5 94.5,161.5 62,161.5" fill="none" stroke="#6e0805" stroke-width="1.3"/><polygon points="37,83.5 72,47 72,120" fill="url(#hgaLt)"/></svg></button><button class="hgArrow" id="next" aria-label="Next aircraft"><svg viewBox="-7 -7 114 181" aria-hidden="true"><defs><radialGradient id="hgaRf" cx=".72" cy=".5" r=".85"><stop offset="0" stop-color="#3a0606"/><stop offset=".55" stop-color="#120405"/><stop offset="1" stop-color="#060607"/></radialGradient><filter id="hgaRg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="hgaRt" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d9dd"/></linearGradient></defs><polygon points="0,83.5 59,0 100,0 100,167 59,167" fill="url(#hgaRf)"/><polygon points="0,83.5 59,0 100,0 100,167 59,167" fill="none" stroke="#ff2414" stroke-width="7" opacity=".75" filter="url(#hgaRg)"/><polygon points="0,83.5 59,0 100,0 100,167 59,167" fill="none" stroke="#ff3a28" stroke-width="2.8" stroke-linejoin="miter"/><polygon points="6.5,83.5 62,5.5 94.5,5.5 94.5,161.5 62,161.5" fill="none" stroke="#6e0805" stroke-width="1.3"/><polygon points="37,83.5 72,47 72,120" fill="url(#hgaRt)"/></svg></button>
  <div class="box" id="rrBox">
-  <div class="hgCard" id="hgInfoP"><i id="hgEmb" aria-hidden="true"></i><div class="hgBpBox"><img id="hgBp" alt=""></div><div class="hgInfo"><h4 id="hgNm2"></h4><table id="hgInfoT"></table></div><em id="hgVer">v0.1.94</em></div>
+  <div class="hgCard" id="hgInfoP"><i id="hgEmb" aria-hidden="true"></i><div class="hgBpBox"><img id="hgBp" alt=""></div><div class="hgInfo"><h4 id="hgNm2"></h4><table id="hgInfoT"></table></div><em id="hgVer">v0.1.95</em></div>
   <div class="hgCard" id="hgStatsP"><h3 class="hgH"><i>//</i> PERFORMANCE</h3><div id="acStats"></div><p id="acWarn"></p><div id="hgLock"></div></div>
   <div class="hgCard" id="hgSpecP"><h3 class="hgH"><i>//</i> SPECIFICATIONS</h3><div id="hgSpec"></div></div><div class="hgCard" id="hgPaintP"><h3><i class="hgSl">//</i> PAINT / APPEARANCE<span id="hgZone"></span></h3><div class="hgSwRow"><button class="hgPg" id="swL" aria-label="More paints, back">‹</button><div id="hgSw"></div><button class="hgPg" id="swR" aria-label="More paints">›</button></div><div id="hgDots"></div></div>
   <div id="hgBtns"><button class="hgBig" id="hgUpB"><span></span><b><em>🔧</em><s>UPGRADES</s></b></button><button class="hgBig" id="hgPfB"><span></span><b><em>🎨</em><s>PAINT <br>FACTORY</s></b></button><button class="hgBig" id="hgPlB"><span></span><b><em class="plP"><img id="hgPlI" alt=""></em><s>PILOT <br>FILE<small id="hgPlR"></small></s></b></button><button class="hgBig" id="hgOptB"><span></span><b><em>⚙</em><s>HANGAR <br>OPTIONS</s></b></button></div>
@@ -320,7 +320,7 @@ body.titleOn #infoBtn,body.titleOn #invBtn{z-index:61}body.titleOn #manual{z-ind
    <div class="pfPick" id="pfPick" aria-label="Pick your pilot"></div></div>
   <div id="acStrip" aria-label="Hangar: swipe or tap a plane"></div>
   <button class="ok" id="go" aria-label="Play stage 1" style="display:none">✔</button>
-  <div id="hgFoot"><i></i><span>PULSE LABS STUDIO</span><em>v0.1.94</em><i></i></div>
+  <div id="hgFoot"><i></i><span>PULSE LABS STUDIO</span><em>v0.1.95</em><i></i></div>
  </div>
 </div>
 
@@ -453,7 +453,7 @@ body.titleOn #infoBtn,body.titleOn #invBtn{z-index:61}body.titleOn #manual{z-ind
    <div class="p86Col2"><div class="d2P"><div class="p86H h-fin">FINANCES</div><div class="pfList" id="pfFin"></div></div><div class="d2P"><div class="p86H h-col">COLLECTIONS</div><div class="pfList pfCol" id="pfCol"></div></div></div></div>
   <div class="d2P p86Log"><div class="p86H h-log">MISSION LOG <small>LAST 12 MISSIONS</small></div><div id="pfLog"></div></div>
   <div class="d2P p86Ros"><div class="p86H h-ros">PILOT ROSTER <small>TAP A PILOT TO SELECT <b>»</b></small></div><div id="pfPickS"></div></div>
-  <div class="fbFoot"><span>///</span> PULSE LABS STUDIO <em>v0.1.94</em></div>
+  <div class="fbFoot"><span>///</span> PULSE LABS STUDIO <em>v0.1.95</em></div>
 </div></div>
 <style>/* v0.1.28: the Pilot File, your picture 2 look with picture 1's numbers */
 #pfile{z-index:96}#pfile .box{background:linear-gradient(rgba(6,6,9,.94),rgba(6,6,9,.97)),url(art/hangar-port.webp) center/cover;border:2px solid #e63329;max-width:620px;width:calc(100vw - 16px);max-height:98vh;overflow:auto;padding:8px 10px 10px;color:#fff;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
@@ -2606,7 +2606,7 @@ function f4Move(){const g=$('f4Grid');if(!g)return;{const sel=document.querySele
 /* v0.1.50: the upgrade picture plays when the tile is picked (mouse, touch or controller) */
 function tileVid(b){if(!b||!b.dataset)return;document.querySelectorAll('#f4Grid .f4V').forEach(v=>{if(v.parentNode!==b)v.remove()});if(b.querySelector('.f4V'))return;const v=document.createElement('video');v.className='f4V';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.src='art/fb/'+(FBV[b.dataset.k]||'guns')+'.mp4';b.insertBefore(v,b.firstChild);try{v.play().catch(()=>{})}catch(_){}}
 function f5Fx(){const bd=$('board'),k=(bd&&bd.classList.contains('fb4'))?BSEL:'';bd&&bd.setAttribute('data-fk',k||'');{const up=$('f5Up'),UPA=['gn'];if(up){const GC={f16:'f16',f15:'f15',f14:'f14',f14a1:'f14',f14p:'f14',f14k:'f14',f117:'f117',a10:'a10',a10a1:'a10',c130:'c130',av8b:'av8b'},src=UPA.includes(k)?'art/up/'+k+(k==='gn'&&CUR&&GC[CUR.id]?'-'+GC[CUR.id]:'')+'.webp':''; /* v0.1.61: GUNS shows the cutaway of the jet you're flying */if(src){if(!up.src.endsWith(src))up.src=src;up.classList.add('in');bd.classList.add('upArt')}else{up.classList.remove('in');bd.classList.remove('upArt')}}} /* v0.1.58: your cutaway picture for the part fills the top (GUNS today; one per upgrade as the art comes in) */{const im=$('f5Bp');if(im){const src=['gn','pd','ms','en','sh','tr','fc'].includes(k)?'art/bp2/'+k+'.webp':'';if(src&&!im.src.endsWith(src)){im.classList.remove('in');im.src=src;im.onload=()=>im.classList.add('in')}else if(!src){im.classList.remove('in')}}} /* v0.1.57: the blueprint of the part fades in over the zoomed jet */const on=document.querySelector('#f4Grid .f3H.on');if(on&&innerWidth>=640)tileVid(on)}
-function bDraw(){const c=BCAT.find(x=>x.k===BSEL);requestAnimationFrame(()=>{const p=document.querySelector('.bpin2');if(p)$('board').style.setProperty('--pinH',p.offsetHeight+'px')});$('bSalv').textContent=bank().toLocaleString('en-US');try{const mk=k=>(UP[k]||0)>=3?'<em>MAX</em>':'MK '+(UP[k]||0),cl=k=>(UP[k]||0)>=3?' class="mx"':'';$('fbAc').innerHTML='<div><small>AIRCRAFT</small><b>'+(CUR&&CUR.name||'')+'</b></div><span style="flex:1"></span><u'+cl('gn')+'>GUNS '+mk('gn')+'</u><u'+cl('ms')+'>MSL '+mk('ms')+'</u><u'+cl('sh')+'>SHD '+mk('sh')+'</u><u'+cl('en')+'>ENG '+mk('en')+'</u>'}catch(_){}try{$('fbVer').textContent='v0.1.94'}catch(_){}if(!document.querySelector('#board .f3H')){$('f3Ring').insertAdjacentHTML('beforeend',BORD.map((k,n)=>`<button class="fbT f3H q${n} r${n>>1} ${n&1?'R':'L'}" data-k="${k}" aria-label="${FBN[k]}"><em>${F3I[k]}</em><span>${k==='fc'?'CONTROLS':k==='tr'?'SALVAGE':FBN[k]}</span><i></i></button>`).join(''));[...$('f3Ring').querySelectorAll('.fbT')].forEach(b=>b.onclick=()=>{BSEL=b.dataset.k;$('board').classList.remove('det');$('fbDt').textContent='DETAILS ▸';bDraw()});}document.querySelectorAll('#board .fbT').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',k===BSEL);b.classList.toggle('mx',(UP[k]||0)>=3&&k!=='pt');b.querySelector('i').innerHTML=k==='pt'?'':(UP[k]||0)>=3?'<u>MAX</u>':[0,1,2].map(j=>'<b class="'+(j<(UP[k]||0)?'f':'')+'"></b>').join('')});{const v=$('bVid'),src='art/fb/'+FBV[BSEL]+'.mp4';if(!v.src.endsWith(src)){v.poster='art/fb/'+FBV[BSEL]+'.webp';v.src=src;v.play&&v.play().catch(()=>{})}}{const lv=UP[c.k]||0;$('bStat').innerHTML=c.k==='pt'?'PAINT <b>'+(PAINTS[PAINT]?PAINTS[PAINT][0]:'')+'</b>':lv?('MK '+lv+' · <b>'+c.t[lv-1].split(',')[0]+'</b>'):'STOCK · <b>MK 0</b>'}$('bCv').dataset.k=BSEL;$('bDet0').innerHTML=`<div class="bread">${BREAD[BSEL]||''}</div>`;
+function bDraw(){const c=BCAT.find(x=>x.k===BSEL);requestAnimationFrame(()=>{const p=document.querySelector('.bpin2');if(p)$('board').style.setProperty('--pinH',p.offsetHeight+'px')});$('bSalv').textContent=bank().toLocaleString('en-US');try{const mk=k=>(UP[k]||0)>=3?'<em>MAX</em>':'MK '+(UP[k]||0),cl=k=>(UP[k]||0)>=3?' class="mx"':'';$('fbAc').innerHTML='<div><small>AIRCRAFT</small><b>'+(CUR&&CUR.name||'')+'</b></div><span style="flex:1"></span><u'+cl('gn')+'>GUNS '+mk('gn')+'</u><u'+cl('ms')+'>MSL '+mk('ms')+'</u><u'+cl('sh')+'>SHD '+mk('sh')+'</u><u'+cl('en')+'>ENG '+mk('en')+'</u>'}catch(_){}try{$('fbVer').textContent='v0.1.95'}catch(_){}if(!document.querySelector('#board .f3H')){$('f3Ring').insertAdjacentHTML('beforeend',BORD.map((k,n)=>`<button class="fbT f3H q${n} r${n>>1} ${n&1?'R':'L'}" data-k="${k}" aria-label="${FBN[k]}"><em>${F3I[k]}</em><span>${k==='fc'?'CONTROLS':k==='tr'?'SALVAGE':FBN[k]}</span><i></i></button>`).join(''));[...$('f3Ring').querySelectorAll('.fbT')].forEach(b=>b.onclick=()=>{BSEL=b.dataset.k;$('board').classList.remove('det');$('fbDt').textContent='DETAILS ▸';bDraw()});}document.querySelectorAll('#board .fbT').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',k===BSEL);b.classList.toggle('mx',(UP[k]||0)>=3&&k!=='pt');b.querySelector('i').innerHTML=k==='pt'?'':(UP[k]||0)>=3?'<u>MAX</u>':[0,1,2].map(j=>'<b class="'+(j<(UP[k]||0)?'f':'')+'"></b>').join('')});{const v=$('bVid'),src='art/fb/'+FBV[BSEL]+'.mp4';if(!v.src.endsWith(src)){v.poster='art/fb/'+FBV[BSEL]+'.webp';v.src=src;v.play&&v.play().catch(()=>{})}}{const lv=UP[c.k]||0;$('bStat').innerHTML=c.k==='pt'?'PAINT <b>'+(PAINTS[PAINT]?PAINTS[PAINT][0]:'')+'</b>':lv?('MK '+lv+' · <b>'+c.t[lv-1].split(',')[0]+'</b>'):'STOCK · <b>MK 0</b>'}$('bCv').dataset.k=BSEL;$('bDet0').innerHTML=`<div class="bread">${BREAD[BSEL]||''}</div>`;
  $('bName').textContent=c.n;$('bWhat').textContent=c.what;$('bTag').textContent=c.tag;bSvg();f3Top(c);
  if(c.k==='pt'){$('bTiers').innerHTML='';$('bDet0').innerHTML='';$('bBuy').style.display='none';$('bBuy').classList.remove('maxed');$('fbRs').style.display='none';$('fbBadge').className='nx';$('fbBadge').textContent='EQUIP ANY YOU OWN';$('bName').textContent='PAINT';$('fbTab').innerHTML='';$('fbLv').innerHTML='PAINT JOBS';$('fbCost').parentNode.style.display='none';$('fbDt').style.display='none';$('board').classList.add('det');window.__f3RowH=0;document.querySelectorAll('.fbNav button').forEach(b=>b.classList.toggle('on',b.id==='fbNP'));$('bPaints').innerHTML=PAINTS.map((p,i)=>{const own=OWNP.includes(i),col=p[1]?`rgb(${p[1].slice(0,3).map(v=>Math.round(v*255)).join(',')})`:'linear-gradient(90deg,#888,#ccc)';return `<div class="bpaint${i===PAINT?' on':''}"><i style="background:${col}"></i><span>${p[0]}</span>${i===PAINT?'<b class="fbOn">✔ ON THE JET</b>':own?`<button class="fbPb" data-eq="${i}">EQUIP</button>`:`<button class="fbPb buy" data-buy="${i}" ${bank()<p[2]?'disabled':''}>BUY ${p[2]}</button>`}</div>`}).join('');
   $('bPaints').querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{PAINT=+b.dataset.eq;try{localStorage.setItem('1992paint',PAINT)}catch(_){}paintLbl();bDraw()});$('bPaints').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const i=+b.dataset.buy,cost=PAINTS[i][2];if(bank()<cost)return;try{localStorage.setItem('1992salv',bank()-cost)}catch(_){}OWNP.push(i);PAINT=i;try{localStorage.setItem('1992paints',JSON.stringify(OWNP));localStorage.setItem('1992paint',PAINT)}catch(_){}paintLbl();if(!snd('buy',.6)){tone(988,.1,.12,'square');tone(1319,.15,.12,'square',0,.08)}bDraw();styleShow()});return}
@@ -2870,7 +2870,7 @@ const qi=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c||'#fff'}" stro
 const qf=n=>Math.round(n||0).toLocaleString('en-US');
 const qStg=st=>Math.floor((st-1)/5)+1+'-'+((st-1)%5+1);
 /* rank insignia: your chevron art for Captain, your laurel star for Legendary Ace, drawn gold for the rest */
-const RKMAP=[0,6,7,8,9,9,10,11,12,13,14,15]; /* v0.1.94: your rank sheet: chevron, bars, oak leaf, eagle, stars, the winged laurel for Legendary Ace */
+const RKMAP=[0,6,7,8,9,9,10,11,12,13,14,15]; /* v0.1.95: your rank sheet: chevron, bars, oak leaf, eagle, stars, the winged laurel for Legendary Ace */
 function qChev(i){return`<img class="qChev" src="art/phq/rk${RKMAP[i]}.webp" alt="" style="object-fit:contain${i===5?';filter:grayscale(1) brightness(1.3)':''}">`}
 const CSTG=['THE ROOKIE','THE ROOKIE','THE ROOKIE','THE COMBAT VETERAN','THE COMBAT VETERAN','THE COMBAT VETERAN','THE COMMANDER','THE COMMANDER','THE COMMANDER','THE LEGEND','THE LEGEND','THE LEGEND'];
 const CSTGU={'THE ROOKIE':'Flight qualification, basic insignia and pilot equipment','THE COMBAT VETERAN':'Veteran pilots, helmet designs and special assignments','THE COMMANDER':'Elite liveries, banners and advanced challenges','THE LEGEND':'Classified pilots, exclusive insignia and legendary rewards'};
@@ -2910,7 +2910,7 @@ const QMED=[
   ['o1','WOLF PACK','Five bosses brought down.','Defeat 5 bosses',()=>L_('boss'),5,'+2,500 XP'],
   ['o2','SCORPION','Two hundred fifty ground targets.','Destroy 250 ground targets',()=>L_('ground'),250,'+2,500 XP'],
   ['o4','TRIDENT','Five hundred naval targets.','Destroy 500 naval targets',()=>L_('naval'),500,'+2,500 XP']]}];
-const QLIT=new Proxy({},{get:()=>1}); /* v0.1.94: every medal has its full-color art now */
+const QLIT=new Proxy({},{get:()=>1}); /* v0.1.95: every medal has its full-color art now */
 let QMD={};try{QMD=JSON.parse(localStorage.getItem('1992med')||'{}')}catch(_){}
 const qAllMed=()=>QMED.flatMap(g=>g.m);
 const qNeed=m=>typeof m[5]==='function'?m[5]():m[5];
@@ -2943,7 +2943,7 @@ const qDutyBg=i=>i?`linear-gradient(90deg,#000c,#000a 40%,#0006),url(art/phq/dut
 let QTAB='hq',QPG=0,QSEL=null,QPV=null,QFIL='all';
 function qHead(ic,t,sm,w){return`<div class="qh" style="--hw:${w||'66%'}"><b>${qi(ic)}${t}</b>${sm?`<small>${sm}</small>`:''}</div>`}
 function qRow(ic,a,b,w){return`<div>${qi(ic)}<span>${a}</span><b class="${w?'w':''}">${b}</b></div>`}
-/* v0.1.94: ONE identity card for HQ, Squadron, Roster and Dossier: same size, same rows, same places, only the buttons change */
+/* v0.1.95: ONE identity card for HQ, Squadron, Roster and Dossier: same size, same rows, same places, only the buttons change */
 const PERS={p3:'Calm command voice / leads by example',p1:'Precise, by the book / carrier-proud',p4:'Cocky, fast, loves an audience',p2:'Cold-eyed hunter / never wastes a shot',p8:'Curious, technical / flies anything once',p5:'Protective / lives for the troops below',p6:'Dry humor / follows the money',p7:'Unsettlingly calm / secretive / unpredictable',p9:'Aggressive / competitive / fearless',p10:'Young, optimistic / eager to prove herself',p11:'Loyal, dependable / sarcastic',p12:'Experienced, philosophical / fatherly',p13:'Quiet, disciplined / calculating',p14:'Cold, professional / dry humor',p15:'Protective, confident / compassionate',p16:'Analytical / always thinking ahead',p17:'Bold, rebellious / quick-witted',p18:'Hotheaded, impatient / energetic',p19:'Mysterious, reserved / observant',p20:'Reckless, charming / independent',p21:'Honorable, composed / determined',p22:'Energetic, playful / competitive',p23:'Gruff veteran / soft spot for rookies',p24:'Adrenaline junkie / always pushing his luck'};
 function qCard(p,mode){const cr=crOf(XP),lk=!p.ok,nm=lk?'CLASSIFIED':p.role,pic=lk?'art/phq/pc7.webp':qPicH(p);
  const btn={hq:`<button class="qb" id="qChg">${qi('users')}<span>CHANGE PILOT</span></button><button class="qb" id="qEdI">${qi('pen')}<span>EDIT INSIGNIA</span></button>`,
@@ -3043,7 +3043,7 @@ function qExport(){const lg=qLog(),acc=LIFE.shf?(100*(LIFE.shh||0)/LIFE.shf).toF
  try{const f=new File([t],'1992-service-record.txt',{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'1992 Service Record'}).catch(()=>{});return}}catch(_){}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='1992-service-record.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(_){}}
 /* the full-screen pilot roster */
-/* v0.1.94: the roster and the dossier open INSIDE Pilot HQ: the 1992 header, the title bar and the HQ / CAREER / SQUADRON tabs stay put */
+/* v0.1.95: the roster and the dossier open INSIDE Pilot HQ: the 1992 header, the title bar and the HQ / CAREER / SQUADRON tabs stay put */
 let QPV2=null,QBACK='hq';
 function qRosOpen(){if(QTAB!=='ros'&&QTAB!=='dos')QBACK=QTAB;QPV2=PILOT;QTAB='ros';qPaint();try{$('qBox').scrollTop=0}catch(_){}}
 function qRoster(){const all=qPilots(),p=all.find(x=>x.id===QPV2)||qCur(),list=all.filter(x=>QFIL==='all'||(QFIL==='un'?x.ok:!x.ok));
@@ -3072,10 +3072,10 @@ function qPromo(o){try{const r0=crOf(o.rep0),r1=crOf(o.rep);if(r1<=r0)return;con
 /* wire it */
 (function qWire(){const pf=$('pfile');if(!pf)return;{const h=document.createElement('div');h.id='qHold';h.style.display='none';document.body.appendChild(h);for(const id of['cs','sq','insv','insNew','pfPick']){const el=$(id);if(el)h.appendChild(el)}}pf.className='sheet hidden qhq';
  pf.innerHTML=`<div class="box" id="qBox"><div class="d2Top"><button class="d2Back" id="pfBack" aria-label="Back to the hangar">‹ BACK</button></div>
-  <div class="qLogo"><img src="art/phq/logo.webp" alt="1992 Pulse Labs Studio"><em id="qVer">v0.1.94</em></div>
+  <div class="qLogo"><img src="art/phq/logo.webp" alt="1992 Pulse Labs Studio"><em id="qVer">v0.1.95</em></div>
   <div class="qWrap"><div class="qTitle">${qi('helm')}PILOT HEADQUARTERS</div></div>
   <div class="qTabs"><button data-t="hq">${qi('home')}<span>HQ</span></button><button data-t="car">${qi('medal')}<span>CAREER</span></button><button data-t="sq">${qi('plane')}<span>SQUADRON</span></button></div>
-  <div id="qBody"></div><div class="qVer">PULSE LABS STUDIO · v0.1.94</div></div>`;
+  <div id="qBody"></div><div class="qVer">PULSE LABS STUDIO · v0.1.95</div></div>`;
  pf.querySelectorAll('.qTabs button').forEach(b=>b.onclick=()=>{QTAB=b.dataset.t;QPV=null;qHome();qPaint();$('qBox').scrollTop=0;try{tone(700,.03,.05,'triangle')}catch(_){}});
  $('pfBack').onclick=()=>{if(QTAB==='dos'){QTAB='ros';qPaint();return}if(QTAB==='ros'){QTAB=QBACK||'hq';qPaint();return}qHome();pf.classList.add('hidden');S.cs=qCS().slice(0,12);try{gNavOn('gNH')}catch(_){}};
  try{$('pfBack').after(l85())}catch(_){}$('pfBack').dataset.h85=1;
@@ -3085,7 +3085,7 @@ function qPromo(o){try{const r0=crOf(o.rep0),r1=crOf(o.rep);if(r1<=r0)return;con
 /* the insignia studio's OK also repaints the HQ */
 {const ok=$('isOk');if(ok){const f=ok.onclick;ok.onclick=(...a)=>{f&&f(...a);QPRE=-1;try{localStorage.setItem('1992insP',-1)}catch(_){}setTimeout(()=>{if(!$('pfile').classList.contains('hidden'))qPaint()},60)}}}
 {const g=goBack;goBack=function(){for(const id of['qPromo','qLogM']){const e=$(id);if(e&&!e.classList.contains('hidden')){e.classList.add('hidden');if(id==='qRos'&&!$('pfile').classList.contains('hidden'))qPaint();return 'r'}}return g.apply(this,arguments)}}
-/* v0.1.94: SETTINGS gets its own screen in the Pilot HQ look, reachable from the in-game menu and from OPTIONS.
+/* v0.1.95: SETTINGS gets its own screen in the Pilot HQ look, reachable from the in-game menu and from OPTIONS.
    The old controls lived at the bottom of the How to Play text; they are moved here, grouped, most-used first. */
 (function qSettings(){try{
  const m=document.createElement('div');m.id='qSetM';m.className='hidden';
@@ -3119,7 +3119,7 @@ const QPADN='PHYSICAL CONTROLLER · Left stick or D-pad flies. RT or X: guns. B 
  {const g=goBack;goBack=function(){if(!m.classList.contains('hidden')){$('qSetX').click();return 'r'}return g.apply(this,arguments)}}
  window.addEventListener('gamepadconnected',lab);window.addEventListener('gamepaddisconnected',lab);
 }catch(e){console.error('settings',e)}})();
-/* v0.1.94: CAREER LOOKS. Pilots with a 4x4 sheet change with your career stage
+/* v0.1.95: CAREER LOOKS. Pilots with a 4x4 sheet change with your career stage
    (Rookie = no helmet, Veteran = helmet visor up, Commander = visor down, Legend = mask) and wear four expressions
    (0 calm, 1 shocked, 2 angry, 3 victory). Thunder, Valkyrie, Old Hawk and Ironside first; the rest as their sheets arrive. */
 const PLOOK={p11:1,p12:1,p15:1,p23:1};
@@ -3135,7 +3135,7 @@ const qClsOpen=()=>1+qAllMed().filter(m=>QMD[m[0]]).length; /* Classified: one l
  if(p.id==='p7'&&p.ok){const n=qClsOpen();h=h.replace('<div class="qp">'+qHead('chev','CAREER LOOKS','THE LOOK FOLLOWS YOUR RANK','62%'),`<div class="qp">${qHead('skull','CLASSIFIED LOOKS',`${Math.min(n,13)} / 13 UNLOCKED`,'62%')}<p class="qTxt" style="color:#c9ccd2;margin:0 0 6px">One look to start, one more for every medal you earn. Tap one to wear it.</p><div class="qCls">${Array.from({length:13},(_,i)=>`<button data-c="${i}" class="${i===QCLS?'on':''} ${i<n?'':'lk'}" aria-label="Classified look ${i+1}${i<n?'':' (locked)'}"><img src="art/phq/pl/cls${i}.webp" alt="" loading="lazy"></button>`).join('')}</div></div><div class="qp">`+qHead('chev','CAREER LOOKS','THE LOOK FOLLOWS YOUR RANK','62%'))}
  return h}}
 {const _p=qPaint;qPaint=function(){_p();document.querySelectorAll('#qBody .qCls button').forEach(b=>b.onclick=()=>{if(b.classList.contains('lk')){try{tone(220,.15,.08,'square')}catch(_){}return}QCLS=+b.dataset.c;try{localStorage.setItem('1992clsLook',QCLS)}catch(_){}try{tone(880,.06,.1,'triangle')}catch(_){}const y=$('qBox').scrollTop;_p();$('qBox').scrollTop=y})}}
-/* v0.1.94: LIVE COMMS, Gunvolt style. Your lines and your wingmen's lines pop in with the pilot's face, in their career look,
+/* v0.1.95: LIVE COMMS, Gunvolt style. Your lines and your wingmen's lines pop in with the pilot's face, in their career look,
    with the expression the moment calls for. Red Two and Gold Leader are now real squadron pilots. */
 const QWPOOL=['p11','p15','p12','p23'];
 function qWings(){return QWPOOL.filter(id=>id!==PILOT).slice(0,2)}
@@ -3145,12 +3145,12 @@ function qBond(id){return((LIFE.wb||{})[id])||0}
 {const _say=say;say=function(who,m){let pid=null,nm=who,st=qStage();
  if(who===S.cs)pid=PILOT;else if(who==='RED TWO'||who==='GOLD LEADER'){const w=qWings();pid=who==='RED TWO'?w[0]:w[1];nm=qPName(pid);st=Math.min(3,Math.floor(qBond(pid)/6));if(pid)qWingMet(pid)}
  if(nm!==who)m=m.replace(/Red Two|Gold Leader/gi,s=>nm.charAt(0)+nm.slice(1).toLowerCase());_say(nm,m);try{const ip=$('radioP'),r=$('radio');r.classList.toggle('qCom',!!pid);if(pid&&(PLOOK[pid]||pid===PILOT)){ip.style.display='block';const p=qPilots().find(x=>x.id===pid);ip.src=PLOOK[pid]?qLookSrc(pid,st,qExpr(m)):qPicH(p)}else if(!pid)ip.style.display='none'}catch(_){}}}
-function qWingMet(id){let met=[];try{met=JSON.parse(localStorage.getItem('1992wingMet')||'[]')}catch(_){}LIFE.wb=LIFE.wb||{};LIFE.wb[id]=(LIFE.wb[id]||0)+1;try{lifeSave()}catch(_){}
+function qWingMet(id){let met=[];try{met=JSON.parse(localStorage.getItem('1992wingMet')||'[]')}catch(_){}LIFE.wb=LIFE.wb||{};const M=(D.wbM=D.wbM||{});if(!M[id]){M[id]=1;LIFE.wb[id]=(LIFE.wb[id]||0)+1;try{lifeSave()}catch(_){}} /* v0.1.95: one mission flown together = one point of bond (it was counting every radio line) */
  if(met.includes(id))return;met.push(id);try{localStorage.setItem('1992wingMet',JSON.stringify(met))}catch(_){}
  const b=$('qWAq')||Object.assign(document.createElement('div'),{id:'qWAq'});if(!b.parentNode)document.body.appendChild(b);
  b.innerHTML=`<div class="w">${qi('wings','#ffd21a')}</div><div><b>WINGMAN ACQUIRED</b><small>${qPName(id)} HAS JOINED YOUR SQUADRON</small></div>`;b.className='on';try{[[659,0],[784,.12],[988,.24]].forEach(([f,t])=>setTimeout(()=>tone(f,.18,.1,'square'),t*1000))}catch(_){}
  clearTimeout(b._t);b._t=setTimeout(()=>b.className='',3400)}
-/* v0.1.94: PATTERN EDITOR. Draw your own squadron route with your finger (each stroke is a lane), save it as U01, U02...
+/* v0.1.95: PATTERN EDITOR. Draw your own squadron route with your finger (each stroke is a lane), save it as U01, U02...
    It joins the Pattern Lab next to P01-P12 and launches the same way. Ends are stretched off screen so the jets fly in and out. */
 let QUP={};try{QUP=JSON.parse(localStorage.getItem('1992upaths')||'{}')}catch(_){}
 for(const k in QUP)PATHS[k]=QUP[k];
@@ -3176,6 +3176,57 @@ try{document.fonts.load('italic 800 14px BC').then(()=>draw())}catch(_){}
 {const _l=labDraw;labDraw=function(){_l();const p=$('labP');if(!p)return;const r=document.createElement('div');r.className='lr';const isU=/^U\d+$/.test(LAB.pat);
  r.innerHTML=`<button id="labDraw" class="go" style="color:#ffd21a;border-color:#ffd21a">✎ DRAW NEW</button>${isU?`<button id="labDel" style="color:#ff5252">DELETE ${LAB.pat}</button>`:''}`;
  const c=$('labC');p.insertBefore(r,c);$('labDraw').onclick=qPedOpen;const dl=$('labDel');if(dl){let arm=0;dl.onclick=()=>{if(!arm){arm=1;dl.textContent='TAP AGAIN TO DELETE';setTimeout(()=>{arm=0;if(dl.isConnected)dl.textContent='DELETE '+LAB.pat},2500);return}delete PATHS[LAB.pat];delete QUP[LAB.pat];for(const k in PCACHE)if(k.startsWith(LAB.pat))delete PCACHE[k];try{localStorage.setItem('1992upaths',JSON.stringify(QUP))}catch(_){}LAB.pat='P01';labDraw()}}}}
+
+/* v0.1.95: SQUADRON BANTER. Your wingmen talk like themselves during the fight, in the comms window with their faces:
+   an opener, a word when you run up a streak, worry when you're hurt, nerves before a boss, small talk in quiet moments,
+   and a sign-off when the stage is clear. Each pilot's lines come from their personality on the dossier. Sometimes the
+   other wingman answers. Only pilots actually flying with you speak. */
+const QCHAT={
+ p11:{open:["Red Two on your wing. Try not to get us both killed today.","Engines hot, guns hot, attitude... also hot. Let's go.","I've got your six. Somebody has to."],
+  streak:["Okay, show-off. Leave a few for me.","That's {n}. I'm keeping count, by the way.","Fine, you're good. Don't let it go to your head."],
+  hurt:["You're trailing smoke. That's not a good look on you.","Easy, {me}! Pull out, I'll cover you.","Hey. Stay alive. I'm not doing the paperwork."],
+  boss:["Big one ahead. Of course it is.","That's a lot of guns on one target. Love that for us.","Here comes the main event. Stay loose."],
+  idle:["Quiet. I hate quiet.","You ever notice they always come in fives?","Still here. Still sarcastic. Still on your wing."],
+  clear:["Not bad. I'll buy the first round.","See? Nobody died. Mostly.","Red Two, RTB. Nice flying, {me}."]},
+ p15:{open:["Gold Leader, formation set. Nobody falls behind today.","I've got you, {me}. Fly your fight.","Stay close. We go home together."],
+  streak:["That's {n} down. Good shooting, keep it steady.","Beautiful work. Keep your head on a swivel.","You're on fire, {me}. I'll keep them off you."],
+  hurt:["{me}, you're hit! Get behind me, I'll draw their fire.","Talk to me, {me}. Are you okay?","Shield up, I'm coming to you!"],
+  boss:["Big contact ahead. We take it apart piece by piece.","Stay on my wing. We hit it together.","Breathe. We've beaten worse."],
+  idle:["Sky's clear for now. Check your fuel.","Everybody's still here. I like that.","Keep your eyes moving. They'll be back."],
+  clear:["Everyone's coming home. That's the job.","Proud of you up there.","Gold Leader, RTB. Good work, squadron."]},
+ p12:{open:["Old Hawk here. Fly smooth, shoot straight, come home.","The sky doesn't care who's good. Only who's careful.","Another day, another sunrise over the guns."],
+  streak:["{n}. Your father would've liked to see that, I bet.","Patience wins dogfights. You're learning.","Steady hands. That's the whole secret."],
+  hurt:["Easy, kid. Bleed off speed and get your bearings.","You took a hit. It happens to all of us. Keep flying.","Don't panic. Panic gets pilots killed."],
+  boss:["Here comes the big one. Remember: one piece at a time.","I've seen bigger. Not many, mind you.","Every giant has a weak spot. Find it."],
+  idle:["Funny how quiet it gets right before.","I flew this stretch in '79. Still looks the same.","Enjoy the view. They don't last."],
+  clear:["Well flown. Rest while you can.","That's how it's done. Slow is smooth.","Old Hawk, RTB. Not bad for a youngster."]},
+ p23:{open:["Ironside. Stay off my wing tip, rookie.","Let's get this over with. I've got a card game waiting.","Keep up and keep quiet. Mostly keep up."],
+  streak:["{n}. Huh. Not bad, rookie.","Alright, alright. You can fly.","Don't get cocky. That's how they get you."],
+  hurt:["You're hit, kid! Get out of there, now!","Nobody touches my rookie. Coming in!","Hang on! I've got you covered!"],
+  boss:["Big ugly at twelve o'clock. My favorite kind.","Time to earn the paycheck.","Nothing that big ever goes down easy. Dig in."],
+  idle:["Back in my day we didn't have all this radar.","Rookie, you're drifting. Tighten up.","Coffee on that carrier is still terrible."],
+  clear:["Not bad, rookie. Don't tell anyone I said that.","Ironside, RTB. You did good, kid.","That'll do. Now get me back to my card game."]}};
+const QCHATR={streak:["Just keeping up with you.","Count them later. Keep shooting.","Stick with me."],hurt:["I'm okay. Still flying.","Took a hit, still in it.","Copy. Pulling out."],boss:["Copy. Going in.","Let's take it down.","On your call."],clear:["Good flying, everyone.","Let's go home.","Copy, RTB."]};
+let QBT=0;
+function qBanter(){try{
+ if(typeof D==='undefined'||!D||D.paused)return;const ph=D.phase;if(ph!=='fight'&&ph!=='clear'){QBT=0;return}
+ const B=(D.ban=D.ban||{t0:D.t,last:D.t-6,k:D.kills||0,did:{}});
+ const al=(D.al||[]).filter(a=>!a.p2&&!a.gone);if(!al.length)return;
+ const W=qWings(),slots=al.map(a=>a.slot<0?'RED TWO':'GOLD LEADER'),pick=()=>slots[Math.floor(Math.random()*slots.length)];
+ const pidOf=c=>c==='RED TWO'?W[0]:W[1],me=(S&&S.cs)||'Lead';
+ const line=(c,cat,n)=>{const L=(QCHAT[pidOf(c)]||QCHAT.p11)[cat];return L[Math.floor(Math.random()*L.length)].replace(/\{me\}/g,me.charAt(0)+me.slice(1).toLowerCase()).replace(/\{n\}/g,n||'')};
+ const busy=(D.rq&&D.rq.length>2)||D.t-B.last<9; /* the carrier talks a lot: banter waits for a gap, not for total silence */
+ const talk=(cat,n,reply)=>{const c=pick();dSay(c,line(c,cat,n));B.last=D.t;
+  if(reply&&Math.random()<.55){const o=slots.find(x=>x!==c);if(o&&Math.random()<.6)dSay(o,line(o,cat,n));else{const R=QCHATR[cat];if(R)dSay(S.cs,R[Math.floor(Math.random()*R.length)])}}};
+ if(ph==='clear'){if(!B.did.clear){B.did.clear=1;talk('clear',0,1)}return}
+ if(!B.did.open&&D.t-B.t0>4&&!busy){B.did.open=1;talk('open');return}
+ if(D.fort&&!B.did.boss&&!busy){B.did.boss=1;talk('boss',0,1);return}
+ if((D.hp||100)<40&&!B.did.hurt){B.did.hurt=1;talk('hurt',0,1);return}
+ if((D.hp||100)>70)B.did.hurt=0;
+ const k=D.kills||0;if(k-B.k>=15&&!busy){B.k=k;talk('streak',k,1);return}
+ if(D.t-B.last>40&&!busy&&!D.fort){talk('idle');return}
+}catch(_){}}
+setInterval(qBanter,700);
 
 if(gl)requestAnimationFrame(frame);
 }
@@ -4298,7 +4349,18 @@ html body #ib86 #dCard#dCard>div:nth-child(1){font-size:clamp(24px,6.4vw,40px)!i
 html body #ib86 #dCard#dCard>div{text-shadow:inherit!important}
 html body #ib86 #radio#radio#radio.qCom{border-left:0!important;min-height:0!important;overflow:visible!important}
 html body #ib86 #radio#radio#radio.qCom #radioP{box-shadow:0 0 0 2px #000,0 0 10px #000!important}
+html body #ib86 #radio#radio#radio.qCom{display:grid!important;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:10px;text-align:left}
+html body #ib86 #radio#radio#radio.qCom #radioP{float:none!important;grid-row:1/3;margin:0!important;width:clamp(48px,12vw,68px)!important;height:clamp(48px,12vw,68px)!important}
+html body #ib86 #radio#radio#radio.qCom .who{grid-column:2;justify-self:start}
+html body #ib86 #radio#radio#radio.qCom #msg{grid-column:2;max-width:min(70vw,520px)}
+html body #qWAq{top:36%;background:none;border:0;box-shadow:none;padding:0;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 0 8px #000}
+html body #qWAq .w svg{filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px #000)}
 </style>
+
+
+
+
+
 
 
 
