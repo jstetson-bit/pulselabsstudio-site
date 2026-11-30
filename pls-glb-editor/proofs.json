@@ -1,0 +1,61 @@
+{
+ "name": "PLS GLB Editor",
+ "systems": [
+  "Windows PC",
+  "Android (later)"
+ ],
+ "tagline": "Open, fix and paint 3D models.",
+ "overview": "PLS GLB Editor opens .glb 3D models and gets them ready for real use: turned the right way, centered and sized, extra parts cut off, split into paintable zones, light enough for a phone game, and saved without touching the original. It works offline. It's in development, so the proofs below will come from the app once it's built.",
+ "capabilities": [
+  {
+   "id": "open-look",
+   "title": "Open and look",
+   "text": "Drag a .glb in. Turn it, zoom it, see it from all six sides, in wireframe if you want. Triangle count, textures and file size in plain words.",
+   "proofs": []
+  },
+  {
+   "id": "square-up",
+   "title": "Square it up",
+   "text": "Nose forward, level, centered, real-world size. Mirror it. One tap each.",
+   "proofs": []
+  },
+  {
+   "id": "cut-parts",
+   "title": "Cut parts off",
+   "text": "Click a bomb, a tank, a pylon or the junk under the model and cut it off, or split it into its own file.",
+   "proofs": []
+  },
+  {
+   "id": "paint-zones",
+   "title": "Paint zones",
+   "text": "Split the model into named zones (nose, fuselage, wings, tail, canopy\u2026) and give each its own color, metal and shine, live.",
+   "proofs": []
+  },
+  {
+   "id": "lighter",
+   "title": "Lighter model",
+   "text": "Trim the triangle count and shrink textures to a target, with before and after sizes side by side.",
+   "proofs": []
+  },
+  {
+   "id": "never-touches",
+   "title": "Never touches your original",
+   "text": "Every save is a new numbered file next to the old one. Nothing is overwritten. Nothing leaves your computer.",
+   "proofs": []
+  },
+  {
+   "id": "game-ready",
+   "title": "Saves game-ready",
+   "text": "One tap saves the fixed model, the zoned model and the game's own model file together.",
+   "proofs": []
+  },
+  {
+   "id": "six-views",
+   "title": "Six-view sheet",
+   "text": "Exports flat top, bottom, left, right, front and back pictures at one shared scale, with a numbered zone legend.",
+   "proofs": []
+  }
+ ],
+ "demo": null,
+ "note": "In development. Proofs come from the app once it's built."
+}
