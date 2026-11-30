@@ -943,7 +943,7 @@ const V=(id,n=6)=>['top','bottom','left','right','front','back'].slice(0,n).map(
  {id:'f117',name:'F-117 Nighthawk',yr:'Stealth strike jet · flew the first night over Baghdad, Jan 1991',role:'Stealth strike',st:[6,5,6,6],kts:[480,540],jet:1,eye:[0,1.3,5],tips:[[6.4,0,-4],[-6.4,0,-4]],noz:[[1.3,.15,-8.0],[-1.3,.15,-8.0]],r:10,ownStores:1,glb:'models/f117-glb.json',dims:[0,0,20.1],warn:'Light guns, a small target. Its bombs ride inside; you live by not being seen.'},
  {id:'e2',name:'E-2C Hawkeye',yr:'Carrier radar plane · no guns at all',role:'Radar / support',st:[3,3,4,0],kts:[300,330],eye:[0,1.4,7.4],tips:[[12.3,.9,0],[-12.3,.9,0]],r:13,warn:'No guns. You\'ll fail a gun mission unless you can evade like a legend.'},
  {id:'c130',gun:'bofors',name:'AC-130H Spectre',yr:'Gunship · flew close support in 1991',role:'Gunship (orbit mission)',st:[3,2,6,9],kts:[260,300],eye:[0,2.4,12.6],tips:[[18.4,2.4,.2],[-18.4,2.4,.2]],r:20,ownGear:1,glb:'models/c130-glb.json',fin:[.065,.14,.596,.845],fin2:[0,.03,0,0],warn:'Built for the gunship orbit mission. In a dogfight it\'s a big slow target.'},
- {id:'c5',ownGear:1,glb:'models/c5-glb.json',dims:[0,0,75.3],fin:[.077,.143,.63,.877],fin2:[0,.03,0,0],name:'C-5 Galaxy',yr:'Heavy airlifter · carries two M1 tanks',role:'Airlift (drop mission)',st:[4,1,8,0],kts:[400,450],eye:[0,4.2,31],tips:[[34,4,-10],[-34,4,-10]],noz:[],r:36,warn:'No guns. It delivers the Humvee drop mission. Flying it into a dogfight is brave and short.'},
+ {id:'c5',ownGear:1,glb:'models/c5-glb.json',dims:[0,0,75.3],fin:[.077,.143,.63,.877],fin2:[0,.03,0,0],name:'C-5 Galaxy',yr:'Heavy airlifter · carries two M1 tanks',role:'Airlift (drop mission)',st:[4,1,8,0],kts:[400,450],eye:[0,4.2,31],tips:[[34,4,-10],[-34,4,-10]],noz:[],r:36,warn:'No guns. It flies the BROKEN ARROW story mission (the quartermaster has it). Flying it into a dogfight is brave and short.'},
  {id:'ah64',ownGear:1,glb:'models/ah64full-glb.json',cutGlb:'models/ah64-glb.json',dims:[0,0,17.7],name:'AH-64 Apache',yr:'Attack helicopter · 30 mm chain gun, rocket pods, Hellfires',role:'Attack helicopter',gun:'vulcan',st:[3,10,9,9],kts:[150,190],heli:1,ownStores:1,r:9,eye:[0,1.6,4.5]},
  /* v0.1.2: the Apache flies: slower, nimble, its rotor spinning overhead */ {id:'m1',name:'M1A1 Abrams',yr:'Main battle tank · tank missions',role:'Tank missions',ground:1,r:7,warn:'Tank missions (with an artillery-duel nod) come in a later build.'},
  {id:'hmv',name:'Humvee + gunner',yr:'Dropped from the C-5, then you drive',role:'Ground run',ground:1,r:5,warn:'The airdrop-and-drive mission comes in a later build.'},
@@ -2648,7 +2648,7 @@ function f4Move(){const g=$('f4Grid');if(!g)return;{const sel=document.querySele
 /* v0.1.50: the upgrade picture plays when the tile is picked (mouse, touch or controller) */
 function tileVid(b){if(!b||!b.dataset)return;document.querySelectorAll('#f4Grid .f4V').forEach(v=>{if(v.parentNode!==b)v.remove()});if(b.querySelector('.f4V'))return;const v=document.createElement('video');v.className='f4V';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.src='art/fb/'+(FBV[b.dataset.k]||'guns')+'.mp4';b.insertBefore(v,b.firstChild);try{v.play().catch(()=>{})}catch(_){}}
 function f5Fx(){const bd=$('board'),k=(bd&&bd.classList.contains('fb4'))?BSEL:'';bd&&bd.setAttribute('data-fk',k||'');{const up=$('f5Up'),UPA=['gn'];if(up){const GC={f16:'f16',f15:'f15',f14:'f14',f14a1:'f14',f14p:'f14',f14k:'f14',f117:'f117',a10:'a10',a10a1:'a10',c130:'c130',av8b:'av8b'},src=UPA.includes(k)?'art/up/'+k+(k==='gn'&&CUR&&GC[CUR.id]?'-'+GC[CUR.id]:'')+'.webp':''; /* v0.1.61: GUNS shows the cutaway of the jet you're flying */if(src){if(!up.src.endsWith(src))up.src=src;up.classList.add('in');bd.classList.add('upArt')}else{up.classList.remove('in');bd.classList.remove('upArt')}}} /* v0.1.58: your cutaway picture for the part fills the top (GUNS today; one per upgrade as the art comes in) */{const im=$('f5Bp');if(im){const src=['gn','pd','ms','en','sh','tr','fc'].includes(k)?'art/bp2/'+k+'.webp':'';if(src&&!im.src.endsWith(src)){im.classList.remove('in');im.src=src;im.onload=()=>im.classList.add('in')}else if(!src){im.classList.remove('in')}}} /* v0.1.57: the blueprint of the part fades in over the zoomed jet */const on=document.querySelector('#f4Grid .f3H.on');if(on&&innerWidth>=640)tileVid(on)}
-function bDraw(){const c=BCAT.find(x=>x.k===BSEL);requestAnimationFrame(()=>{const p=document.querySelector('.bpin2');if(p)$('board').style.setProperty('--pinH',p.offsetHeight+'px')});$('bSalv').textContent=bank().toLocaleString('en-US');try{const mk=k=>(UP[k]||0)>=3?'<em>MAX</em>':'MK '+(UP[k]||0),cl=k=>(UP[k]||0)>=3?' class="mx"':'';$('fbAc').innerHTML='<div><small>AIRCRAFT</small><b>'+(CUR&&CUR.name||'')+'</b></div><span style="flex:1"></span><u'+cl('gn')+'>GUNS '+mk('gn')+'</u><u'+cl('ms')+'>MSL '+mk('ms')+'</u><u'+cl('sh')+'>SHD '+mk('sh')+'</u><u'+cl('en')+'>ENG '+mk('en')+'</u>'}catch(_){}try{$('fbVer').textContent='v0.1.107'}catch(_){}if(!document.querySelector('#board .f3H')){$('f3Ring').insertAdjacentHTML('beforeend',BORD.map((k,n)=>`<button class="fbT f3H q${n} r${n>>1} ${n&1?'R':'L'}" data-k="${k}" aria-label="${FBN[k]}"><em>${F3I[k]}</em><span>${k==='fc'?'CONTROLS':k==='tr'?'SALVAGE':FBN[k]}</span><i></i></button>`).join(''));[...$('f3Ring').querySelectorAll('.fbT')].forEach(b=>b.onclick=()=>{BSEL=b.dataset.k;$('board').classList.remove('det');$('fbDt').textContent='DETAILS ▸';bDraw()});}document.querySelectorAll('#board .fbT').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',k===BSEL);b.classList.toggle('mx',(UP[k]||0)>=3&&k!=='pt');b.querySelector('i').innerHTML=k==='pt'?'':(UP[k]||0)>=3?'<u>MAX</u>':[0,1,2].map(j=>'<b class="'+(j<(UP[k]||0)?'f':'')+'"></b>').join('')});{const v=$('bVid'),src='art/fb/'+FBV[BSEL]+'.mp4';if(!v.src.endsWith(src)){v.poster='art/fb/'+FBV[BSEL]+'.webp';v.src=src;v.play&&v.play().catch(()=>{})}}{const lv=UP[c.k]||0;$('bStat').innerHTML=c.k==='pt'?'PAINT <b>'+(PAINTS[PAINT]?PAINTS[PAINT][0]:'')+'</b>':lv?('MK '+lv+' · <b>'+c.t[lv-1].split(',')[0]+'</b>'):'STOCK · <b>MK 0</b>'}$('bCv').dataset.k=BSEL;$('bDet0').innerHTML=`<div class="bread">${BREAD[BSEL]||''}</div>`;
+function bDraw(){const c=BCAT.find(x=>x.k===BSEL);requestAnimationFrame(()=>{const p=document.querySelector('.bpin2');if(p)$('board').style.setProperty('--pinH',p.offsetHeight+'px')});$('bSalv').textContent=bank().toLocaleString('en-US');try{const mk=k=>(UP[k]||0)>=3?'<em>MAX</em>':'MK '+(UP[k]||0),cl=k=>(UP[k]||0)>=3?' class="mx"':'';$('fbAc').innerHTML='<div><small>AIRCRAFT</small><b>'+(CUR&&CUR.name||'')+'</b></div><span style="flex:1"></span><u'+cl('gn')+'>GUNS '+mk('gn')+'</u><u'+cl('ms')+'>MSL '+mk('ms')+'</u><u'+cl('sh')+'>SHD '+mk('sh')+'</u><u'+cl('en')+'>ENG '+mk('en')+'</u>'}catch(_){}try{$('fbVer').textContent='v0.1.108'}catch(_){}if(!document.querySelector('#board .f3H')){$('f3Ring').insertAdjacentHTML('beforeend',BORD.map((k,n)=>`<button class="fbT f3H q${n} r${n>>1} ${n&1?'R':'L'}" data-k="${k}" aria-label="${FBN[k]}"><em>${F3I[k]}</em><span>${k==='fc'?'CONTROLS':k==='tr'?'SALVAGE':FBN[k]}</span><i></i></button>`).join(''));[...$('f3Ring').querySelectorAll('.fbT')].forEach(b=>b.onclick=()=>{BSEL=b.dataset.k;$('board').classList.remove('det');$('fbDt').textContent='DETAILS ▸';bDraw()});}document.querySelectorAll('#board .fbT').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',k===BSEL);b.classList.toggle('mx',(UP[k]||0)>=3&&k!=='pt');b.querySelector('i').innerHTML=k==='pt'?'':(UP[k]||0)>=3?'<u>MAX</u>':[0,1,2].map(j=>'<b class="'+(j<(UP[k]||0)?'f':'')+'"></b>').join('')});{const v=$('bVid'),src='art/fb/'+FBV[BSEL]+'.mp4';if(!v.src.endsWith(src)){v.poster='art/fb/'+FBV[BSEL]+'.webp';v.src=src;v.play&&v.play().catch(()=>{})}}{const lv=UP[c.k]||0;$('bStat').innerHTML=c.k==='pt'?'PAINT <b>'+(PAINTS[PAINT]?PAINTS[PAINT][0]:'')+'</b>':lv?('MK '+lv+' · <b>'+c.t[lv-1].split(',')[0]+'</b>'):'STOCK · <b>MK 0</b>'}$('bCv').dataset.k=BSEL;$('bDet0').innerHTML=`<div class="bread">${BREAD[BSEL]||''}</div>`;
  $('bName').textContent=c.n;$('bWhat').textContent=c.what;$('bTag').textContent=c.tag;bSvg();f3Top(c);
  if(c.k==='pt'){$('bTiers').innerHTML='';$('bDet0').innerHTML='';$('bBuy').style.display='none';$('bBuy').classList.remove('maxed');$('fbRs').style.display='none';$('fbBadge').className='nx';$('fbBadge').textContent='EQUIP ANY YOU OWN';$('bName').textContent='PAINT';$('fbTab').innerHTML='';$('fbLv').innerHTML='PAINT JOBS';$('fbCost').parentNode.style.display='none';$('fbDt').style.display='none';$('board').classList.add('det');window.__f3RowH=0;document.querySelectorAll('.fbNav button').forEach(b=>b.classList.toggle('on',b.id==='fbNP'));$('bPaints').innerHTML=PAINTS.map((p,i)=>{const own=OWNP.includes(i),col=p[1]?`rgb(${p[1].slice(0,3).map(v=>Math.round(v*255)).join(',')})`:'linear-gradient(90deg,#888,#ccc)';return `<div class="bpaint${i===PAINT?' on':''}"><i style="background:${col}"></i><span>${p[0]}</span>${i===PAINT?'<b class="fbOn">✔ ON THE JET</b>':own?`<button class="fbPb" data-eq="${i}">EQUIP</button>`:`<button class="fbPb buy" data-buy="${i}" ${qCash()<p[2]?'disabled':''}>BUY $${p[2].toLocaleString('en-US')}</button>`}</div>`}).join('');
   $('bPaints').querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{PAINT=+b.dataset.eq;try{localStorage.setItem('1992paint',PAINT)}catch(_){}paintLbl();bDraw()});$('bPaints').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const i=+b.dataset.buy,cost=PAINTS[i][2];if(qCash()<cost)return;try{localStorage.setItem('1992cash',qCash()-cost)}catch(_){}OWNP.push(i);PAINT=i;try{localStorage.setItem('1992paints',JSON.stringify(OWNP));localStorage.setItem('1992paint',PAINT)}catch(_){}paintLbl();if(!snd('buy',.6)){tone(988,.1,.12,'square');tone(1319,.15,.12,'square',0,.08)}bDraw();styleShow()});return}
@@ -3351,7 +3351,7 @@ window.qRotors=function(a,model,VP){if(!D.on)return; /* v0.1.107: none on the ha
 function qHealTick(dt){if(D.hqFull&&D.hp<100){D.hp=Math.min(100,D.hp+100/6*dt);if(D.hp>=100)D.hqFull=0}else if(D.hqFull)D.hqFull=0;if(D.hq>0){const t=Math.min(D.hq,18*dt);D.hq-=t;D.hp=Math.min(100,D.hp+t);if(D.hp>=100)D.hq=0}} /* health climbs instead of jumping */
 {const g=allyTick;allyTick=function(dt,B,ph){const r=g.apply(this,arguments);try{if(D.on&&ph!=='dead'){qBAtick(dt,B,ph);qHealTick(dt)}}catch(e){console.error(e)}return r}}
 /* the BROKEN ARROW line on the upgrade board: bought once, works for every plane */
-setInterval(()=>{if(D.on&&(D.phase==='fight'||D.phase==='clear'))return;try{const s=$('bSalv');if(!s)return;let r=$('qBArow');const host=qShop();if(!host)return;if(!r||r.parentNode!==host){r&&r.remove();r=document.createElement('div');r.id='qBArow';host.appendChild(r)}const lv=QBA,nx=QBAC[lv],ok=nx!=null&&bank()>=nx,html=`<small class="qBAc">CASH ${qFmt(qCash())} · SALVAGE ${bank().toLocaleString('en-US')}</small><b>⚡ BROKEN ARROW MK ${lv}</b><i>${['Your fleet strafes through, then the E-2 lightning','MK1: the planes roll through','MK2: each drops its own bomb at the top of its roll','MK3: a B-2 closes it out with the big one'][lv]}</i>${nx!=null?`<button class="qb" id="qBAbuy" ${ok?'':'disabled'}><b>MK ${lv+1} · ${nx.toLocaleString('en-US')} SALVAGE</b></button>`:'<em>MAXED</em>'}`;if(r.dataset.h!==html){r.dataset.h=html;r.innerHTML=html;const b=$('qBAbuy');if(b)b.onclick=()=>{const c=QBAC[QBA];if(c==null||bank()<c)return;try{localStorage.setItem('1992salv',bank()-c);QBA++;localStorage.setItem('1992ba',QBA)}catch(_){}try{tone(880,.08,.15,'square');tone(1320,.2,.15,'square',0,.08)}catch(_){}try{$('bSalv').textContent=bank().toLocaleString('en-US')}catch(_){}}}}catch(_){}},700);
+setInterval(()=>{if(D.on&&(D.phase==='fight'||D.phase==='clear'))return;try{const s=$('bSalv');if(!s)return;let r=$('qBArow');const host=qShop();if(!host)return;if(!r||r.parentNode!==host){r&&r.remove();r=document.createElement('div');r.id='qBArow';host.appendChild(r)}const lv=QBA,nx=QBAC[lv],ok=nx!=null&&bank()>=nx,html=`<small class="qBAc">CASH ${qFmt(qCash())} · SALVAGE ${bank().toLocaleString('en-US')}</small><b>⚡ BROKEN ARROW MK ${lv}</b><i>${['Your fleet strafes through, then the E-2 lightning','MK1: the planes roll through','MK2: each drops its own bomb at the top of its roll','MK3: a B-2 closes it out with the big one'][lv]}</i>${qSMbtn()}${!qBA0()?'<em>Fly the story mission to earn MK 0</em>':nx!=null?`<button class="qb" id="qBAbuy" ${ok?'':'disabled'}><b>MK ${lv+1} · ${nx.toLocaleString('en-US')} SALVAGE</b></button>`:'<em>MAXED</em>'}`;if(r.dataset.h!==html){r.dataset.h=html;r.innerHTML=html;const b=$('qBAbuy');if(b)b.onclick=()=>{const c=QBAC[QBA];if(c==null||bank()<c||!qBA0())return;try{localStorage.setItem('1992salv',bank()-c);QBA++;localStorage.setItem('1992ba',QBA)}catch(_){}try{tone(880,.08,.15,'square');tone(1320,.2,.15,'square',0,.08)}catch(_){}try{$('bSalv').textContent=bank().toLocaleString('en-US')}catch(_){}}}}catch(_){}},700);
 
 /* v0.1.101: THE DIAL. Negotiating is one slider between CASH and SALVAGE, MechWarrior style: slide toward salvage and the
    client takes it out of your pay; slide toward cash and you give up the wreck. How far each client lets you go grows with
@@ -3409,12 +3409,12 @@ setInterval(()=>{if(D.on&&(D.phase==='fight'||D.phase==='clear'))return;try{qWal
 function qQMOpen(){let S=$('qQMs');if(!S){S=document.createElement('div');S.id='qQMs';S.className='sheet';document.body.appendChild(S)}S.classList.remove('hidden');qQMDraw()}
 function qQMDraw(){const S=$('qQMs');if(!S)return;const lv=QBA,sv=bank(),cs=qCash();
  const BAD=['Your fleet strafes through, then the E-2 lightning.','MK1: every plane you own rolls through the screen.','MK2: each plane drops its own bomb at the top of its roll.','MK3: a B-2 closes it out with the big one.'];
- const ba=[1,2,3].map(m=>{const own=lv>=m,c=QBAC[m-1],can=!own&&lv===m-1&&sv>=c;return`<div class="qQMi ${own?'own':''}"><b>MK ${m}</b><span>${BAD[m]}</span>${own?'<em>OWNED ✔</em>':`<button class="qb" data-ba="${m}" ${can?'':'disabled'}><b>${c.toLocaleString('en-US')} SALVAGE</b></button>`}</div>`}).join('');
+ const ba=[1,2,3].map(m=>{const own=lv>=m,c=QBAC[m-1],can=!own&&lv===m-1&&sv>=c&&qBA0();return`<div class="qQMi ${own?'own':''}"><b>MK ${m}</b><span>${BAD[m]}</span>${own?'<em>OWNED ✔</em>':`<button class="qb" data-ba="${m}" ${can?'':'disabled'}><b>${c.toLocaleString('en-US')} SALVAGE</b></button>`}</div>`}).join('');
  let ac='';try{ac=AIRCRAFT.filter(a=>ACUN[a.id]&&!acBought(a.id)).map(a=>{const u=acUnl(a),pr=acPrice(a),U=ACUN[a.id];return`<div class="qQMi ${u?'':'lk'}"><b>${a.name}</b><span>${u?'Earned. Ready to sell to you.':`Locked: ${U[0]==='rank'?'reach rank '+(U[1]+1):'fly '+U[1]+' '+(U[0]==='navy'?'Navy':U[0]==='kuwait'?'Kuwait Oil':'Al-Jabal')+' job'+(U[1]>1?'s':'')}`}</span>${u?`<button class="qb" data-ac="${a.id}" ${cs>=pr?'':'disabled'}><b>${qFmt(pr)}</b></button>`:`<em>${qFmt(pr)}</em>`}</div>`}).join('')}catch(_){}
  S.innerHTML=`<div class="qQMb"><div class="fbTop qQMt"><button class="fbBk" id="qQMx">‹ BACK</button><div class="qQMh">QUARTERMASTER <span>///</span></div></div>
  <div class="qQMp"><img src="art/phq/pl/p12-23.webp" alt=""><div><b>QUARTERMASTER</b><span>${$('qQM')?($('qQM').querySelector('span')||{}).textContent||'':''}</span></div></div>
  <h3 class="qQMs">⚡ BROKEN ARROW <small>bought once, works in every plane · now MK ${lv}</small></h3>
- <p class="qQMn"><b>Where it is in a mission:</b> once a stage the red ace carries the gold ⚡ pod. Shoot him and grab it; it waits on the gold <b>⚡ ARROW</b> button on your controls. Tap it and everything you own comes.</p>${ba}
+ <p class="qQMn"><b>Where it is in a mission:</b> once a stage the red ace carries the gold ⚡ pod. Shoot him and grab it; it waits on the gold <b>⚡ ARROW</b> button on your controls. Tap it and everything you own comes.</p><p class="qQMn">${qBA0()?'<b>MK 0 earned.</b> The story mission is yours to fly again any time.':'<b>Earn it first:</b> fly the C-5 drop in the story mission. When Ironside calls it, Broken Arrow MK 0 is yours and I can sell you the marks.'}</p>${qSMbtn()}${ba}
  <h3 class="qQMs">✈ AIRCRAFT FOR SALE <small>paid in cash</small></h3>${ac||'<p class="qQMn">You own every plane he sells.</p>'}</div>`;
  S.querySelector('.qQMt').appendChild(document.createElement('div'));qWal(S.querySelector('.qQMt'));
  $('qQMx').onclick=()=>S.classList.add('hidden');
@@ -3425,7 +3425,7 @@ function qQMDraw(){const S=$('qQMs');if(!S)return;const lv=QBA,sv=bank(),cs=qCas
 const QQM=['"Back in one piece? Good. Let\'s see what we can bolt on."','"Salvage talks, pilot. What are we buying?"','"Every cog you drag home turns into something that shoots."','"That bird of yours could use a little love."','"Don\'t spend it all on paint. Paint doesn\'t shoot back."'];
 let QQML=null;
 setInterval(()=>{if(D.on&&(D.phase==='fight'||D.phase==='clear'))return;try{const host=qShop();if(!host)return;let q=$('qQM');if(!q||q.parentNode!==host){q&&q.remove();q=document.createElement('div');q.id='qQM';host.prepend(q)}
- const sv=bank(),line=QQML||(sv<60?'"Pockets are empty, pilot. Fly a Kuwait job and bring me the wreck."':sv>=QBAC[Math.min(QBA,2)]&&QBA<3?'"You\'ve got enough for the next Broken Arrow mark. Just saying."':QQM[(Math.floor(Date.now()/20000))%QQM.length]);
+ const sv=bank(),line=QQML||(!qBA0()?'"Nothing to sell you on the Arrow yet. Fly the C-5 drop for Ironside first."':sv<60?'"Pockets are empty, pilot. Fly a Kuwait job and bring me the wreck."':sv>=QBAC[Math.min(QBA,2)]&&QBA<3?'"You\'ve got enough for the next Broken Arrow mark. Just saying."':QQM[(Math.floor(Date.now()/20000))%QQM.length]);
  const h=`<img src="art/phq/pl/p12-23.webp" alt=""><div><b>QUARTERMASTER</b><span>${line}</span></div>`;if(q.dataset.h!==h){q.dataset.h=h;q.innerHTML=h}}catch(_){}},800);
 {const b=()=>{try{const B=$('bBuy');if(B&&!B.dataset.qm){B.dataset.qm=1;B.addEventListener('click',()=>{QQML=['"Good choice. She\'ll fly better for it."','"Installed. Don\'t make me fix it twice."','"That\'ll give them something to think about."'][Math.floor(Math.random()*3)];setTimeout(()=>QQML=null,6000)})}}catch(_){}};setInterval(b,1500)}
 
@@ -3443,6 +3443,68 @@ window.qFxRender=function(NQ,AQ){const L=D.qfx;if(!L||!L.length)return;const kee
 {const g=kill;kill=function(e){const jet=e&&/^(mig|su|f|j|mir)/.test(e.kind||'')&&e.kind!=='fpart';window.QXK=jet?'jet':null;try{return g.apply(this,arguments)}finally{window.QXK=null}}}
 {const g=splash;splash=function(p,r){try{if(!(D.land&&p[2]>D.land.z0+D.land.T*.3))qFx([p[0],1,p[2]],'splash',r*2.4)}catch(_){}return g.apply(this,arguments)}}
 {const g=nukeBoom;nukeBoom=function(p,kk){const f0=D.flash||0,n0=D.nflash||0,close=D.t-(window.QNK??-9)<2.5;window.QNK=D.t;try{qFx(p,'shock',bounds().hh*1.9*(kk||1))}catch(_){}if(D.ba||close){const r=g.apply(this,arguments);D.flash=Math.max(f0,.35);D.nflash=Math.min(D.nflash||0,Math.max(n0,.2));return r} /* v0.1.104: back-to-back big bombs (Broken Arrow, B-2 runs) flash once, not a white wall */return g.apply(this,arguments)}}
+
+/* v0.1.108: THE STORY MISSION, BROKEN ARROW. You fly the C-5 Galaxy: no guns, no missiles, no bombs. Your two escorts fly
+   wingtip to wingtip; your fire button calls them onto the nearest threat. Drop supplies on three green-smoke zones for the
+   troops below, ROLL to pop flares when a missile comes. Then the overrun: more missiles than you can outfly, the escort goes
+   down one at a time, and Ironside breaks in. Everything command has comes, not just your stable: the four gunships first,
+   then the fighters, every mark on (rolls, bombs, the E-2 storm, the B-2). Clear it and Broken Arrow MK 0 is yours:
+   the red ace starts carrying the gold pod and the quartermaster starts selling the marks. Replay it any time. */
+let QSM=null;
+const qBA0=()=>{try{return QBA>=1||localStorage.getItem('1992ba0')==='1'}catch(_){return QBA>=1}};
+const QSMF=()=>['g07','valk','vtol','tilt','f14','f15','f16','f18','a10','f117'].map(id=>AIRCRAFT.find(a=>a.id===id)).filter(a=>a&&a.glb&&!a.glbFail);
+function qSMgo(){const ci=AIRCRAFT.findIndex(a=>a.id==='c5');if(ci<0||D.on)return;
+ QSM={st:STAGE,acI,wv:WAVES.slice(),qba:QBA,ev:{},zones:[],cr:[],cd:0,esc:null,ba:0,end:0,noDir:0,mt:0};
+ try{['qQMs'].forEach(i=>$(i)&&$(i).classList.add('hidden'));if(!$('board').classList.contains('hidden'))$('bBack').click()}catch(_){}
+ document.body.classList.add('qSMon');acI=ci;try{showAc()}catch(_){CUR=AIRCRAFT[ci]}STAGE=6;WAVES.length=0;WAVES.push([80,()=>{}]);
+ QSMF().forEach(a=>{if(!a.glbDone)try{loadGlb(a)}catch(_){}});
+ try{hgMode('')}catch(_){}try{gShut()}catch(_){}demoStart()}
+function qSMrestore(){document.body.classList.remove('qSMon');if(!QSM)return;const q=QSM;QSM=null;WAVES.length=0;WAVES.push(...q.wv);QBA=q.qba;STAGE=q.st;acI=q.acI;try{showAc()}catch(_){CUR=AIRCRAFT[acI]}}
+{const g=acOwned;acOwned=function(a){if(QSM&&a&&a.id==='c5')return true;return g.apply(this,arguments)}}
+{const g=demoStart;demoStart=function(){const r=g.apply(this,arguments);try{if(D.on&&D.phase==='deck'){if(QSM){Object.assign(D,{msl:0,bombs:0,wcalls:0,puT:[],supDone:1});QSM.mt=0}else if(!qBA0())D.supDone=1}}catch(_){}return r}} /* no gold pod until the story mission is flown */
+{const g=demoExit;demoExit=function(){const r=g.apply(this,arguments);qSMrestore();return r}}
+{const g=dirTick;dirTick=function(){if(QSM&&QSM.noDir)return;return g.apply(this,arguments)}}
+{const g=dGun;dGun=function(on){if(QSM&&D.on){if(on&&(D.phase==='fight'||D.phase==='clear'))qSMcall();if(D.fire)g.call(this,false);return}return g.apply(this,arguments)}} /* the C-5 has no guns: the trigger calls the escort */
+{const g=dPayout;dPayout=function(ph){if(!QSM)return g.apply(this,arguments);let c=null;try{c=localStorage.getItem('1992clr')}catch(_){}const real=QSM.st;STAGE=real-1;try{return g.apply(this,arguments)}finally{STAGE=real;try{localStorage.setItem('1992stage',real);if(c!=null)localStorage.setItem('1992clr',c)}catch(_){}}}} /* the story run never skips or clears a campaign stage */
+function qSMcall(){const q=QSM;if(!q||q.cd>0||q.ba)return;q.cd=.6;const B=bounds(),al=D.al.filter(a=>!a.gone);if(!al.length){if(!q.ev.noEsc){q.ev.noEsc=1;dSay(S.cs,'No escort left. Roll, roll!')}return}
+ let best=null,bd=1e9;for(const e of D.en){if(e.dying!=null||e.gone||e.hp<=0||!onScr(e,B))continue;const d=Math.hypot(e.p[0]-D.jx,e.p[2]-D.jz);if(d<bd){bd=d;best=e}}
+ if(!best){if(D.t-(q.nT||-9)>3){q.nT=D.t;dSay('RED ONE','Scope\'s clean, Galaxy.')}return}q.cd=2.2;q.esc={e:best,t:.9,k:0};if(D.t-(q.sT||-9)>4){q.sT=D.t;dSay(['RED ONE','RED TWO'][Math.random()<.5?0:1],['On him! Engaging!','Tally, I\'ve got him.','Bandit tagged. Guns, guns!'][Math.floor(Math.random()*3)])}tone(660,.06,.1,'square')}
+function qSMzone(B){const x=rnd(-.42,.42)*B.hw;QSM.zones.push({x,z:D.cz+B.hh+40,st:0})}
+function qSMtick(dt,B,ph){const q=QSM;if(!q||!D.on)return;if(ph!=='fight'&&ph!=='clear')return;const t=D.ft||0,ev=(k,f)=>{if(!q.ev[k]){q.ev[k]=1;try{f()}catch(e){console.error(e)}}};q.cd-=dt;
+ if(!q.end)D.wi=0; /* the story script decides when it's over */
+ ev('in',()=>{D.bombs=0;D.sb=[];D.wcalls=0;D.msl=0;for(const s of[-1,1]){if(!D.al.find(a=>a.slot===s))D.al.push({slot:s,p:[D.jx+s*40,CRY,D.cz-B.hh-20],hp:6,gunT:0,bank:0,vx:0})}stageCard('BROKEN ARROW','STORY MISSION · THE DROP','You fly the C-5: no guns. Drop on the green smoke. ROLL pops flares. Fire calls your escort.',4.2);dSay('CARRIER','Galaxy, your escort is on your wing. Troops are cut off and out of everything. Get it to them.')});
+ ev('e1',()=>setTimeout(()=>{try{if(D.on&&QSM)dSay('RED ONE','Red flight on your wing, Galaxy. Point and we shoot.')}catch(_){}},2600));
+ if(t>20)ev('z1',()=>{qSMzone(B);dSay('BRAVO SIX','Galaxy, Bravo Six! Green smoke is out. Drop it right on us!')});
+ if(t>31)ev('z2',()=>{qSMzone(B);dSay('BRAVO SIX','Second smoke out. We\'re running dry on ammo!')});
+ if(t>42)ev('z3',()=>{qSMzone(B);dSay('BRAVO SIX','Last smoke! Medical and water on this one!')});
+ for(const Z of q.zones){if(Z.st)continue;if(Math.abs(Z.z-D.jz)<12&&Math.abs(Z.x-D.jx)<26){Z.st=1;q.cr.push({p:[D.jx,CRY-5,D.jz],vy:-14,t:0,z:Z});D.score+=2500;D.xp=(D.xp||0)+150;noiseHit(.35,900,200,.5);tone(300,.25,.15,'triangle',180);dSay(S.cs,'Bundle away!');try{dHud()}catch(_){}}else if(D.jz>Z.z+16){Z.st=2;dSay('BRAVO SIX','Missed us, Galaxy! It went long!')}}
+ for(const C of q.cr){C.t+=dt;C.vy=C.t>.8?-6:C.vy;C.p[1]+=C.vy*dt;if(C.p[1]<=GY+1&&!C.dn){C.dn=1;C.p[1]=GY+1;D.score+=1000;dSay('BRAVO SIX',C.z===q.zones[2]?'Got it! God bless you, Galaxy!':'Bundle\'s on the ground. We have it!')}}q.cr=q.cr.filter(C=>C.t<12);q.zones=q.zones.filter(Z=>Z.z>D.cz-B.hh-60);
+ if(q.esc){const E=q.esc;E.t-=dt;E.k-=dt;const e=E.e;if(E.t<=0||e.gone||e.hp<=0||e.dying!=null)q.esc=null;else if(E.k<=0){E.k=.08;qBAhit(e,2.4);for(const a of D.al){if(a.gone||!a.p)continue;const d=norm([e.p[0]-a.p[0],0,e.p[2]-a.p[2]]);part([a.p[0]+d[0]*6,CRY+1,a.p[2]+d[2]*6],[d[0]*320,0,d[2]*320+D.sp],.13,.9,2.4,[1,.85,.4],1,1)}}}
+ if(t>50)ev('ov',()=>{stageCard('OVERRUN','EVERYTHING THEY HAVE','Roll through the missiles. Hold on.',3);dSay('BRAVO SIX','We\'re being overrun! Everything they have is coming at us!');try{dirLaunch('P01',8,false);dirLaunch('P05',8,true)}catch(_){}});
+ if(t>50&&!q.ba){q.mt-=dt;if(q.mt<=0&&D.em.length<6){q.mt=rnd(.45,.8);const x=rnd(-.8,.8)*B.hw,p=[x,CRY,D.cz+B.hh*1.05],d=norm([D.jx-x,0,D.jz-p[2]]);D.em.push({p,v:[d[0]*44,0,d[2]*44],age:0});noiseHit(.3,1600,250,.3)}}if(!q.ba&&D.hp<55){D.hp=Math.max(D.hp,30);D.inv=Math.max(D.inv||0,.8)} /* the story keeps the Galaxy flying until Ironside calls it: hurt, never down */
+ if(t>53)ev('ov2',()=>{try{dirLaunch('P02',6,false);dirLaunch('P10',4,false)}catch(_){}});
+ const down=(s,who,line)=>{const a=D.al.find(b=>b.slot===s&&!b.gone);if(!a)return;a.gone=1;explode(a.p,8,[0,0,D.sp]);boomSnd(.7);D.al=D.al.filter(b=>b!==a);dSay(who,line)};
+ if(t>54)ev('l2',()=>down(1,'RED TWO','I\'m hit! I\'m hit! Punching out!'));
+ if(t>57)ev('l1',()=>down(-1,'RED ONE','They got me, Galaxy! You\'re on your own!'));
+ if(t>58.5)ev('lose',()=>dSay(S.cs,'Mayday, mayday! We\'re about to lose the ship!'));
+ if(t>60)ev('ir1',()=>{dSay('IRONSIDE','Over my dead body. We\'re done.');D.shake=Math.max(D.shake||0,.3)});
+ if(t>62.5)ev('ir2',()=>{dSay('IRONSIDE','Broken Arrow. I repeat, Broken Arrow.');tone(220,.6,.25,'square',110)});
+ if(t>64.5&&!q.ba){q.ba=1;q.noDir=1;D.em=[];D.lkMe=null;D.inv=Math.max(D.inv||0,14);D.hqFull=1;QBA=3;const F=QSMF(),n=Math.max(F.length,1),W=B.hw*1.6;F.forEach(a=>{if(!a.glbDone)try{loadGlb(a)}catch(_){}});
+  D.ba={t:0,pl:F.map((a,i)=>({a,x:(n===1?0:-W/2+W*i/(n-1))*(i%2?1:.92),rz:-B.hh-25-(i%3)*14,d:.35+i*.32,shot:0,bomb:0,roll:0,k:i<4?QBAB[i%QBAB.length]:null})),e2:0,b2:0,end:0};
+  stageCard('BROKEN ARROW','EVERYTHING COMMAND HAS, INBOUND','Not your stable: every aircraft in the theater. Gunships first.',3.4);dSay('CARRIER','Broken Arrow! All aircraft, all aircraft, every bird we have: Galaxy is being overrun!');
+  setTimeout(()=>{try{if(D.on&&QSM)dSay('IRONSIDE','Light it up. Leave nothing standing.')}catch(_){}},3000);D.flash=.6;$('dFlash').style.background='#ffd060';thump(1,70,28,1.3);tone(110,1.4,.35,'sawtooth',220);tone(220,1.4,.22,'square',440,.15)}
+ if(q.ba===1&&!D.ba){q.ba=2;QBA=q.qba;q.wT=0;for(const e of D.en){try{if(e.dying==null&&!e.gone&&e.hp>0)hurt(e,9999)}catch(_){}}D.eb=[];D.em=[]}
+ if(q.ba===2){q.wT+=dt;for(const e of D.en){try{if(e.dying==null&&!e.gone&&e.hp>0)hurt(e,9999)}catch(_){}}if(q.wT>4.5)D.en=[]} /* the land keeps rolling in new armor: everything in sight goes, then the sky is clear */
+ if(q.end&&ph==='clear')ev('cc',()=>stageCard('MISSION COMPLETE','BROKEN ARROW · THE DROP',`Three drops · Ironside held the line · Score ${D.score.toLocaleString('en-US')}`,4.5));
+ if(q.ba===2&&!q.end){if(q.wT>1.2){q.end=1;D.wi=WAVES.length;try{localStorage.setItem('1992ba0','1')}catch(_){}setTimeout(()=>{try{if(D.on)stageCard('MK 0','BROKEN ARROW IS YOURS','The red ace carries the gold ⚡ pod from now on. The quartermaster sells the marks.',3.6)}catch(_){}},4700);dSay('IRONSIDE','That\'s how you hold a line. Galaxy, take your troops home.')}}}
+{const g=allyTick;allyTick=function(dt,B,ph){const r=g.apply(this,arguments);try{if(QSM)qSMtick(dt,B,ph)}catch(e){console.error(e)}return r}}
+{const g=window.qBArender;window.qBArender=function(VP){g&&g.apply(this,arguments);const q=QSM;if(!q||!D.on)return;const L=[],A=[],tt=D.t;
+ for(const Z of q.zones){if(Z.st===1&&!q.cr.length)continue;const r=14+Math.sin(tt*5)*1.5,c=Z.st===2?[.6,.6,.6,.5]:[.3,1,.35,.85];A.push({c:[Z.x,GY+.3,Z.z],ax:[r,0,0],ay:[0,0,r],col:c,tex:tGlow});if(!Z.st&&Math.random()<.5)part([Z.x+rnd(-2,2),GY+1,Z.z+rnd(-2,2)],[rnd(-1,1),rnd(5,9),0],rnd(1.6,2.4),2,7,[.35,.85,.35],.6,0,null,.3);for(let i=0;i<5;i++)L.push(bb([Z.x+Math.cos(i*1.26)*9,GY+.8,Z.z+Math.sin(i*1.26)*9],.9,[.22,.26,.14,1],tPuff))}
+ for(const C of q.cr){if(!C.dn&&C.t>.6)L.push(bb([C.p[0],C.p[1]+3.4,C.p[2]],3.4,[.92,.9,.82,1],tPuff));L.push(bb(C.p,1.5,[.42,.3,.15,1],tPuff))}
+ if(L.length)quads(L,VP,false);if(A.length){const dm=gl.getParameter(gl.DEPTH_WRITEMASK);gl.depthMask(false);quads(A,VP,true);gl.depthMask(dm)}}}
+/* the story mission button: on the upgrade board's Broken Arrow line and in the quartermaster's shop */
+const qSMbtn=()=>`<button class="qb qSMb" data-sm="1"><b>▶ ${qBA0()?'REPLAY':'FLY'} THE STORY MISSION · BROKEN ARROW</b></button>`;
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-sm]');if(b){ev.preventDefault();ev.stopPropagation();qSMgo()}},true);
 
 if(gl)requestAnimationFrame(frame);
 }
@@ -4684,88 +4746,13 @@ body.qBigOn #ib86 #dCard,body.qBigOn #ib86 #radio{visibility:hidden!important}
 @media (max-width:600px){#hgTop .hgLaunch,#board .fbTop .l85{white-space:nowrap;font-size:clamp(14px,4.2vw,22px)!important;overflow:hidden}#hgTop .qWal{flex:0 0 clamp(120px,36vw,320px)!important;width:clamp(120px,36vw,320px)!important}#qHgL{margin-bottom:16px}}
 @media (max-width:600px){html body #hgTop .hgLaunch b,html body #board .fbTop .l85 b{white-space:nowrap!important;font-size:clamp(13px,4vw,20px)!important;line-height:1!important}html body #hgTop .hgLaunch,html body #board .fbTop .l85{display:flex!important;align-items:center;justify-content:center;padding:0 6px!important}}
 @media (max-width:600px){html body #hgTop .hgLaunch i.lg,html body #board .fbTop .l85 i.lg{display:none!important}}
+/* v0.1.108: the story mission button, gold rim so it reads as a mission, not a purchase */
+.qSMb{border-color:#ffd21a!important;background:#1a1405!important}.qSMb b{color:#ffd21a!important}#qBArow .qSMb{flex:1 1 100%}#qQMs .qSMb{display:block;width:100%;margin:6px 0 10px;padding:10px}#qBArow em{font-size:13px}
+body.qSMon #dBomb,body.qSMon #dWing,body.qSMon #dMsl,body.qSMon #starB,body.qSMon #bRail,body.qSMon #padPills .py,body.qSMon #padPills .pb,body.qSMon #padPills .pa{display:none!important}
+#qQMs:not(.hidden){display:block!important;align-items:flex-start!important}#qQMs .qQMb{margin-top:0!important;transform:none!important}
+#qQMs .fbBk{flex:0 0 auto!important;min-width:84px!important;width:auto!important;white-space:nowrap}
+#qQMs .qQMh{flex:1 1 auto!important;min-width:0!important;overflow:hidden;white-space:nowrap}@media (max-width:600px){#qQMs .qQMh span{display:none}#qQMs .qQMh{font-size:15px!important;letter-spacing:0!important;padding-left:6px!important;padding-right:10px!important}#qQMs .fbBk{min-width:70px!important}#qQMs .qQMt .qWal{flex:0 0 auto}#qQMs .qQMt .qWal>div{min-width:58px}}
 </style>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
