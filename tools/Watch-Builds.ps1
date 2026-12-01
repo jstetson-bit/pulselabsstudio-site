@@ -43,7 +43,7 @@ try {
   $state = @{}
   if (Test-Path $StatePath) { (Get-Content $StatePath -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $state[$_.Name] = $_.Value } }
 
-  $vault = $null; Push-Location $RepoPath; try { git pull --ff-only -q 2>$null | Out-Null; $vault = Read-PlsVault $RepoPath } finally { Pop-Location }
+  $vault = $null; Push-Location $RepoPath; try { Sync-PlsRepo; $vault = Read-PlsVault $RepoPath } finally { Pop-Location }
   $man = Get-PlsManifest $vault $mk
   $have = @{}   # "id|platform" -> current entry
   foreach ($p in @($man.products)) { foreach ($d in @($p.downloads)) { if ($d -and -not $have["$($p.id)|$($d.platform)"]) { $have["$($p.id)|$($d.platform)"] = $d } } }
@@ -56,7 +56,8 @@ try {
   $newState = @{}
   foreach ($r in $repos) {
     if ($r -eq $SiteRepo) { continue }
-    $rels = gh release list --repo $r --limit $FirstScan --json tagName,publishedAt,isDraft,name | ConvertFrom-Json
+    # after a stall more than $FirstScan Releases can pile up; read far enough back to reach the last one seen
+    $rels = gh release list --repo $r --limit $(if ($state[$r]) { 300 } else { $FirstScan }) --json tagName,publishedAt,isDraft,name | ConvertFrom-Json
     if (-not $rels) { continue }
     $seen = $(if ($state[$r]) { [datetime]$state[$r] } else { [datetime]'2000-01-01' })
     $newest = $seen

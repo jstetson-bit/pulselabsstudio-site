@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.1 — 2026-12-01
+- Build watcher fix: the site stopped posting new builds from 15:42 CT on 11-30 until 00:15 CT on 12-01. A vault push lost
+  a race; under PowerShell's Stop mode git's normal "To https://..." message was treated as a crash, so the pull-and-retry
+  never ran and every later run failed on "Diverging branches". Git is now called through `Invoke-PlsGit` (exit code, not
+  stderr, decides) and `Sync-PlsRepo` replays a stuck local vault commit on top of origin by itself.
+- After a stall the watcher now reads up to 300 Releases back to the last one it saw (was 30, which skipped PLS Stream 0.11.17).
+
 ## v0.8.0 — 2026-11-25
 - Paddle-ready legal pages: **Terms** (terms.html), **Refund policy** (refund.html: 30 days, no questions), and a rewritten
   **Privacy** page that tells the truth about the store, accounts and reports (EVA Clock / PLS Clock HUD section kept as it was).
