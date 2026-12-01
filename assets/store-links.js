@@ -1,0 +1,40 @@
+/* Store badges: wherever a product shows on the site (products grid, downloads cards, product pages), add "Get it on
+   Google Play" / Microsoft Store / Chrome / Edge buttons from store-links.json once that store link exists.
+   The farm copy stays downloadable as before; the store button sits beside it. Owner, 2026-11-30 21:43. */
+(function () {
+  var root = (document.querySelector('script[src$="store-links.js"]') || {}).getAttribute ? document.querySelector('script[src$="store-links.js"]').getAttribute('src').replace(/assets\/store-links\.js$/, '') : '';
+  var LABELS = { play: 'Get it on Google Play', microsoft: 'Get it from Microsoft Store', chrome: 'Add to Chrome', edge: 'Add to Edge' };
+  var list = null;
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function find(key) {
+    if (!list) return null; var k = norm(key);
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i]; if (norm(p.pid) === k) return p;
+      for (var j = 0; j < (p.names || []).length; j++) if (norm(p.names[j]) === k) return p;
+    }
+    return null;
+  }
+  function badges(p) {
+    var out = '';
+    ['play', 'microsoft', 'chrome', 'edge'].forEach(function (s) {
+      if (p[s]) out += '<a class="storebadge" target="_blank" rel="noopener" href="' + p[s].replace(/"/g, '') + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:999px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + LABELS[s] + '</a>';
+    });
+    return out;
+  }
+  function decorate(el, key) {
+    if (!el || el.getAttribute('data-storebadges')) return;
+    var p = find(key); if (!p) return; var html = badges(p); if (!html) return;
+    el.setAttribute('data-storebadges', '1');
+    var d = document.createElement('div'); d.className = 'storebadges'; d.innerHTML = html;
+    el.parentNode.insertBefore(d, el.nextSibling);
+  }
+  function sweep() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pid] h2'), function (h) { decorate(h, h.closest('[data-pid]').getAttribute('data-pid')); });
+    var h1 = document.querySelector('h1'); if (h1 && /\.\.\//.test(root)) decorate(h1, (h1.textContent || '').split(/[:\u2014\u00b7]/)[0].trim());
+    Array.prototype.forEach.call(document.querySelectorAll('.name, .titlerow h1, [data-store-for]'), function (n) { decorate(n, n.getAttribute('data-store-for') || n.textContent); });
+  }
+  fetch(root + 'store-links.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { products: [] }; }).then(function (j) {
+    list = j.products || []; sweep();
+    new MutationObserver(function () { sweep(); }).observe(document.body, { childList: true, subtree: true });
+  }).catch(function () {});
+})();
