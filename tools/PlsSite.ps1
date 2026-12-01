@@ -50,6 +50,22 @@ function New-PlsBlobName { (((Get-PlsRandom 10) | ForEach-Object { $_.ToString('
   Seals every file with its own key, uploads to the "vault" release, updates the encrypted list,
   pushes once, and retires the builds/pictures that were replaced. Returns the number of changes.
 #>
+# Git without PowerShell treating git's normal stderr ("To https://...", "hint: ...") as a fatal error.
+# Under $ErrorActionPreference='Stop' in Windows PowerShell 5.1, `git ... 2>$null` throws on the first stderr line,
+# which once skipped the push retry and left main diverged for 8 hours (2026-11-30). Returns the exit code.
+function Invoke-PlsGit {
+  $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  try { & git @args 2>&1 | Out-Null; return $LASTEXITCODE } finally { $ErrorActionPreference = $eap }
+}
+# Bring the checkout level with origin. A local vault commit whose push lost a race is replayed on top (rebase);
+# if that can't be done cleanly the rebase is backed out and the run stops with a plain message.
+function Sync-PlsRepo {
+  if ((Invoke-PlsGit pull --ff-only -q) -eq 0) { return }
+  if ((Invoke-PlsGit pull --rebase -q) -eq 0) { return }
+  $null = Invoke-PlsGit rebase --abort
+  throw 'git: the site checkout has diverged from origin and could not be rebased; needs a hand.'
+}
+
 function Invoke-PlsPublish {
   param([Parameter(Mandatory)]$Updates, [Parameter(Mandatory)][string]$RepoPath, [Parameter(Mandatory)][byte[]]$MK,
         [string]$Repo = 'jstetson-bit/pulselabsstudio-site', [string]$Message = 'Vault: publish', $Watcher, [int]$Keep = $(if ($env:PLS_KEEP_PER_SHELF) { [int]$env:PLS_KEEP_PER_SHELF } else { 8 }), $Tickets, [switch]$DryRun, [scriptblock]$Log = { param($m) Write-Host "[publish] $m" -ForegroundColor Cyan })
@@ -65,7 +81,7 @@ function Invoke-PlsPublish {
   }
   Push-Location $RepoPath
   try {
-    git pull --ff-only -q 2>$null | Out-Null
+    Sync-PlsRepo
     $vault = Read-PlsVault $RepoPath
     $man = Get-PlsManifest $vault $MK
     $list = New-Object Collections.ArrayList; foreach ($x in @($man.products)) { if ($x) { [void]$list.Add($x) } }
@@ -157,10 +173,9 @@ function Invoke-PlsPublish {
     Write-PlsVault $RepoPath $vault
     git add vault/vault.json | Out-Null
     git commit -q -m $Message | Out-Null
-    git push -q 2>$null | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-      git pull --rebase -q 2>$null | Out-Null; git push -q 2>$null | Out-Null
-      if ($LASTEXITCODE -ne 0) { throw 'git push failed (files are uploaded; the next run retries the list).' }
+    if ((Invoke-PlsGit push -q) -ne 0) {
+      Sync-PlsRepo
+      if ((Invoke-PlsGit push -q) -ne 0) { throw 'git push failed (files are uploaded; the next run retries the list).' }
     }
     foreach ($b in $retire) { if ($b) { gh release delete-asset vault $b --repo $Repo -y *> $null } }
     return $changes
