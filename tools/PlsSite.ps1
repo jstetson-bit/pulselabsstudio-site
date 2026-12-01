@@ -1,4 +1,4 @@
-# PlsSite.ps1 — the publish engine behind the private downloads page.
+﻿# PlsSite.ps1 — the publish engine behind the private downloads page.
 # Used by Publish-ToSite.ps1 (by hand) and Watch-Builds.ps1 (automatic, from the farm).
 # Dot-source after PlsVault.ps1.
 
@@ -9,6 +9,7 @@ function Get-PlsPlatform([string]$FileName) {
   if ($n -match '\.apk$') { return 'android' }
   if ($n -match '\.(exe|msi|msix)$') { return 'windows' }
   if ($n -match '\.crx$') { return 'chrome' }
+  if ($n -match '\.mp3$') { return 'music' }   # Pulse Music Studio takes (2026-12-01): the Music shelf plays them in the page
   if ($n -match '\.zip$') {
     if ($n -match 'source|src|art[-_ ]?pack|face[-_ ]?pack|assets|symbols|logs?\b') { return $null }
     if ($n -match 'chrome|extension|-ext\b|crx') { return 'chrome' }
@@ -94,7 +95,7 @@ function Invoke-PlsPublish {
           $new += [pscustomobject]@{
             platform = $f.platform; version = $f.version; file = $f.fileName; size = [long]$f.assetSize; signer = 'n/a'; sha256 = ''
             buildDate = $f.releaseDate; releaseDate = $f.releaseDate; published = (Get-Date).ToString('o'); releasedAt = [string]$f.releasedAt
-            notes = [string]$f.notes; source = [string]$f.source; sourceUrl = [string]$f.sourceUrl; archived = $true; b = $null; k = $null }
+            notes = [string]$f.notes; source = [string]$f.source; sourceUrl = [string]$f.sourceUrl; archived = $true; b = $null; k = $null; meta = $f.meta }
           $changes++; continue
         }
         $fi = Get-Item -LiteralPath $f.path
@@ -108,7 +109,7 @@ function Invoke-PlsPublish {
           buildDate = $(if ($f.buildDate) { $f.buildDate } else { $fi.LastWriteTime.ToString('yyyy-MM-dd') })
           releaseDate = $(if ($f.releaseDate) { $f.releaseDate } else { $today })
           published = (Get-Date).ToString('o'); releasedAt = $(if ($f.releasedAt) { [string]$f.releasedAt } else { (Get-Date).ToUniversalTime().ToString('o') }); notes = [string]$f.notes; source = [string]$f.source
-          sourceUrl = [string]$f.sourceUrl; archived = $false; b = $sealed.b; k = $sealed.k
+          sourceUrl = [string]$f.sourceUrl; archived = $false; b = $sealed.b; k = $sealed.k; meta = $f.meta
         }
         & $Log ("{0}: {1} {2} ({3}, {4:N1} MB, {5})" -f $p.name, $f.platform, $f.version, $fi.Name, ($fi.Length / 1MB), $signer)
         $changes++
