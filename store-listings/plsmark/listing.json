@@ -1,0 +1,50 @@
+{
+ "name": "PlsMark: Screenshot & Markup",
+ "short": "Screenshot button, markup, blur. Free, offline, no ads. Pro: recorder, scrolling",
+ "full": "PlsMark is a free screenshot and markup app that is always one tap away. A floating button takes the shot, the editor marks it up and blurs what's private, and you share it. No ads, no account. The power tools come with PlsMark Pro: one payment, yours for good.\n\nTAKE THE SHOT\n- A small floating button sits at the side of your screen. Tap it to snip a box or the full screen.\n- The snip panel comes in Full, Mid or Compact size, so it stays out of your way.\n- Choose Ask each time (Android asks before every capture) or Ready instantly.\n- Shake to capture (off until you turn it on), and Quick Settings tiles for Snip and Full screen.\n- Capture delay: 3, 5 or 10 seconds, with a countdown on screen.\n\nMARK IT UP\n- Pen, highlighter, arrow, box, oval and text.\n- Blur and pixelate to hide names, numbers and faces.\n- Crop, undo and share. Share any picture to PlsMark with \"Mark it up\".\n- Finish in one tap: copy and close, share and close, save and close, or save and open the folder.\n\nPLSMARK PRO, $9.99 ONE TIME\n- Screen recording: MP4 with your choice of size, frame rate, quality and microphone sound. Start it from the button, the notification or a quick tile; one tap stops it.\n- Scrolling capture: long chats, lists and whole web pages in one tall picture.\n- Magnifier, spotlight, emoji stickers, text styles (outline, shadow, boxed), opacity, rotate and flip.\n- Shaped crops: square, 4:3, 16:9 and more, or cut out a circle, star or triangle.\n- Numbered steps with pointer lines, for how-to pictures.\n- Stamps: check, X, arrow, star, numbers, ! and ?.\n- Snip guides: full crosshair, pointer cross, X and Y lines, and a measuring line.\n- Stitch pictures together, top to bottom or side by side.\n- Copy text from a picture, right on your phone.\n- Document scanner: scan pages with your camera, crop and straighten them, save them as pictures.\n- Save your way: pick the folder, sort into your own subfolders, JPG or WebP, and the quality.\n- Back up your settings to a file and bring them back on a new phone.\n- Mark pictures Permanent, Debug or Temporary. Temporary ones clear themselves after the time you pick, and Clean up removes the old screenshots you tick.\n- Edge-tab button style, and a finger loupe for exact placement.\n- One payment through Google Play. No subscription. Works offline after you unlock. Everything free stays free.\n\nBUILT FOR FOLDABLES\n- Made on a Galaxy Z Fold: the button keeps its place when you fold, unfold or turn the phone.\n- Works on phones and tablets too.\n\nPRIVATE BY DESIGN\n- No internet permission. Your pictures and videos stay on your phone unless you share them. Google Play handles the Pro purchase.\n- No account, no ads, no tracking.\n- Screen capture runs only when you turn it on. While it runs, Android shows its screen-share chip and a notification with Stop, so you always know. The microphone is used only when you record a video with sound.\n\nSomething wrong? Tap Crash log in Settings and your email opens with the log ready to send to support@pulselabsstudio.com.",
+ "whats_new": "- New in Pro: screen recording with size, frame rate, quality and microphone sound.\n- New in Pro: magnifier, spotlight, emoji, text styles, opacity, rotate and flip, shaped crops.\n- New in Pro: save into your own subfolders, and back up or restore your settings.\n- Snip and Record buttons in the notification, and a Record quick tile.\n- Finish closes the editor: copy, share, save, or save and open the folder.\n- The snip panel comes in Full, Mid or Compact size.",
+ "price": "Free. PlsMark Pro $9.99 one time (in-app).",
+ "icon": "PlsMark-01-icon-512.png",
+ "feature": "PlsMark-02-feature-1024x500.png",
+ "phone": [
+  "PlsMark-03-Phone-1.png",
+  "PlsMark-03-Phone-2.png",
+  "PlsMark-03-Phone-3.png",
+  "PlsMark-03-Phone-4.png",
+  "PlsMark-03-Phone-5.png",
+  "PlsMark-03-Phone-6.png",
+  "PlsMark-03-Phone-7.png",
+  "PlsMark-03-Phone-8.png"
+ ],
+ "tablet7": [
+  "PlsMark-04-Tablet7in-1.png",
+  "PlsMark-04-Tablet7in-2.png",
+  "PlsMark-04-Tablet7in-3.png",
+  "PlsMark-04-Tablet7in-4.png",
+  "PlsMark-04-Tablet7in-5.png",
+  "PlsMark-04-Tablet7in-6.png",
+  "PlsMark-04-Tablet7in-7.png",
+  "PlsMark-04-Tablet7in-8.png"
+ ],
+ "tablet10": [
+  "PlsMark-05-Tablet10in-1.png",
+  "PlsMark-05-Tablet10in-2.png",
+  "PlsMark-05-Tablet10in-3.png",
+  "PlsMark-05-Tablet10in-4.png",
+  "PlsMark-05-Tablet10in-5.png",
+  "PlsMark-05-Tablet10in-6.png",
+  "PlsMark-05-Tablet10in-7.png",
+  "PlsMark-05-Tablet10in-8.png"
+ ],
+ "foldable": [
+  "PlsMark-06-Foldable-1.png",
+  "PlsMark-06-Foldable-2.png",
+  "PlsMark-06-Foldable-3.png"
+ ],
+ "live": [],
+ "video": "",
+ "play_url": "",
+ "test_url": "https://play.google.com/apps/testing/com.pulselabs.plsmark",
+ "state": "Closed testing (approved 11-30). Pictures: kit v2 uploaded to the Console. Text: v0.11.3 sheet.",
+ "updated": "2026-11-30"
+}
