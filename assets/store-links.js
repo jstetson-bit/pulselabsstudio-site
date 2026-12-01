@@ -19,6 +19,7 @@
     ['play', 'microsoft', 'chrome', 'edge'].forEach(function (s) {
       if (p[s]) out += '<a class="storebadge" target="_blank" rel="noopener" href="' + p[s].replace(/"/g, '') + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:999px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + LABELS[s] + '</a>';
     });
+    if (p.listing && p.has_listing) out += '<a class="storebadge" href="' + root + 'listing.html?app=' + encodeURIComponent(p.listing) + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:999px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">Store listing</a>';
     return out;
   }
   function decorate(el, key) {
@@ -34,7 +35,14 @@
     Array.prototype.forEach.call(document.querySelectorAll('.name, .titlerow h1, [data-store-for]'), function (n) { decorate(n, n.getAttribute('data-store-for') || n.textContent); });
   }
   fetch(root + 'store-links.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { products: [] }; }).then(function (j) {
-    list = j.products || []; sweep();
-    new MutationObserver(function () { sweep(); }).observe(document.body, { childList: true, subtree: true });
+    list = j.products || [];
+    // A "Store listing" button only for apps whose listing.json is filed.
+    Promise.all(list.map(function (p) {
+      if (!p.listing) return null;
+      return fetch(root + 'store-listings/' + p.listing + '/listing.json', { method: 'HEAD', cache: 'no-cache' }).then(function (r) { p.has_listing = r.ok; }).catch(function () {});
+    })).then(function () {
+      sweep();
+      new MutationObserver(function () { sweep(); }).observe(document.body, { childList: true, subtree: true });
+    });
   }).catch(function () {});
 })();

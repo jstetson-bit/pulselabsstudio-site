@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Labs Studio — Store listing</title>
+<link rel="stylesheet" href="assets/pls.css">
+<style>
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; color: #fff; }
+  .top { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .top img.icon { width: 96px; height: 96px; border-radius: 22px; border: 2px solid #c8102e; background: #000; }
+  .top h1 { margin: 0; font-size: 28px; }
+  .top .short { margin: 6px 0 0; color: #fff; }
+  .links { margin: 12px 0 4px; }
+  .links a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 14px; border: 2px solid #c8102e; border-radius: 999px; background: #000; color: #fff; font-weight: 700; text-decoration: none; }
+  .state { font-size: 13px; margin: 4px 0 14px; }
+  h2 { font-size: 18px; margin: 22px 0 8px; border-bottom: 1px solid #c8102e; padding-bottom: 4px; }
+  .strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .strip img { height: 340px; border-radius: 10px; border: 1px solid #333; cursor: zoom-in; scroll-snap-align: start; background: #111; }
+  .strip.wide img { height: 220px; }
+  .feature img { width: 100%; max-width: 1024px; border-radius: 10px; border: 1px solid #333; cursor: zoom-in; }
+  .full { white-space: pre-wrap; line-height: 1.5; background: #0b0b0b; border: 1px solid #222; border-radius: 10px; padding: 14px; }
+  .count { font-size: 13px; font-weight: 400; }
+  .empty { padding: 10px 0; }
+  #box { position: fixed; inset: 0; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; z-index: 50; }
+  #box img { max-width: 96vw; max-height: 88vh; }
+  #box .nav { position: fixed; top: 50%; font-size: 42px; color: #fff; background: none; border: 0; cursor: pointer; padding: 12px; }
+  #box .prev { left: 6px; } #box .next { right: 6px; }
+  #box .close { position: fixed; top: 10px; right: 14px; font-size: 30px; color: #fff; background: none; border: 2px solid #c8102e; border-radius: 999px; width: 48px; height: 48px; cursor: pointer; }
+  #box .cap { position: fixed; bottom: 14px; left: 0; right: 0; text-align: center; color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><polyline points="2,24 14,24 19,10 26,38 31,24 46,24" fill="none" stroke="#e63329" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Pulse Labs Studio</span></a>
+  <nav>
+    <a class="nav" href="products.html">Products</a>
+    <a class="nav" href="downloads.html">Downloads</a>
+  </nav>
+</header>
+<div class="wrap" id="app">Loading the store listing…</div>
+<div id="box" role="dialog" aria-label="Picture viewer">
+  <button class="close" aria-label="Back">↶</button>
+  <button class="nav prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="nav next" aria-label="Next">›</button>
+  <div class="cap"></div>
+</div>
+<script>
+/* Store listing view (owner, 2026-11-30 22:23): every Pulse app's Google Play listing at a glance, the way the store
+   shows it: icon, name, short and full text, feature picture, and every screenshot set (phone, 7-inch, 10-inch,
+   foldable), plus captures of the live Play page once it's out. Tap any picture to open it big; arrows step through.
+   Data: store-listings/<app>/listing.json (Muse keeps it in step with the Console, MUSE-LESSONS 36). */
+(function () {
+  var app = (new URLSearchParams(location.search).get('app') || '').replace(/[^a-z0-9-]/gi, '');
+  var el = document.getElementById('app');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var all = [], box = document.getElementById('box'), bimg = box.querySelector('img'), cap = box.querySelector('.cap'), at = 0;
+  function show(i) { at = (i + all.length) % all.length; bimg.src = all[at].src; cap.textContent = all[at].cap + '  (' + (at + 1) + ' of ' + all.length + ')'; box.style.display = 'flex'; }
+  box.querySelector('.close').onclick = function () { box.style.display = 'none'; };
+  box.querySelector('.prev').onclick = function () { show(at - 1); };
+  box.querySelector('.next').onclick = function () { show(at + 1); };
+  document.addEventListener('keydown', function (e) { if (box.style.display !== 'flex') return; if (e.key === 'Escape') box.style.display = 'none'; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  function strip(title, list, base, wide) {
+    list = list || [];
+    var h = '<h2>' + esc(title) + ' <span class="count">' + list.length + ' picture' + (list.length === 1 ? '' : 's') + '</span></h2>';
+    if (!list.length) return h + '<div class="empty">None yet.</div>';
+    h += '<div class="strip' + (wide ? ' wide' : '') + '">';
+    list.forEach(function (f, i) { var idx = all.length; all.push({ src: base + f, cap: title + ' ' + (i + 1) }); h += '<img loading="lazy" src="' + esc(base + f) + '" alt="' + esc(title + ' ' + (i + 1)) + '" data-i="' + idx + '">'; });
+    return h + '</div>';
+  }
+  if (!app) { el.innerHTML = 'Pick an app from the products or downloads page.'; return; }
+  var base = 'store-listings/' + app + '/';
+  fetch(base + 'listing.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (L) {
+    var links = '';
+    if (L.play_url) links += '<a target="_blank" rel="noopener" href="' + esc(L.play_url) + '">Open on Google Play</a>';
+    if (L.test_url) links += '<a target="_blank" rel="noopener" href="' + esc(L.test_url) + '">Tester link</a>';
+    links += '<a href="downloads.html">Farm download</a>';
+    var h = '<div class="top">' + (L.icon ? '<img class="icon" src="' + esc(base + L.icon) + '" alt="">' : '') +
+      '<div><h1>' + esc(L.name) + '</h1><p class="short">' + esc(L.short) + '</p></div></div>' +
+      '<div class="links">' + links + '</div>' +
+      '<div class="state">' + esc(L.state || '') + (L.updated ? ' · updated ' + esc(L.updated) : '') + '</div>';
+    if (L.live && L.live.length) h += strip('Live on Google Play (captures of the store page)', L.live, base, false);
+    if (L.feature) { var fi = all.length; all.push({ src: base + L.feature, cap: 'Feature picture' }); h += '<h2>Feature picture</h2><div class="feature"><img src="' + esc(base + L.feature) + '" alt="Feature picture" data-i="' + fi + '"></div>'; }
+    h += strip('Phone', L.phone, base, false) + strip('7-inch tablet', L.tablet7, base, true) + strip('10-inch tablet', L.tablet10, base, true) + strip('Foldable', L.foldable, base, true);
+    if (L.video) h += '<h2>Video</h2><div><a class="btn" target="_blank" rel="noopener" href="' + esc(L.video) + '">Watch the video</a></div>';
+    h += '<h2>Full description</h2><div class="full">' + esc(L.full) + '</div>';
+    if (L.whats_new) h += '<h2>What\'s new</h2><div class="full">' + esc(L.whats_new) + '</div>';
+    if (L.price) h += '<h2>Price</h2><div class="full">' + esc(L.price) + '</div>';
+    el.innerHTML = h;
+    el.addEventListener('click', function (e) { var t = e.target.closest('img[data-i]'); if (t) show(+t.getAttribute('data-i')); });
+  }).catch(function () { el.innerHTML = 'No store listing filed for this app yet.'; });
+})();
+</script>
+<script src="assets/store-links.js"></script>
+</body>
+</html>
