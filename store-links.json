@@ -1,0 +1,12 @@
+{
+  "_how": "One entry per product. Muse adds the store link the moment an app is live (MUSE-LESSONS 32). 'names' = every name the product shows under on the site (downloads cards, product pages); 'pid' = its id on products.html. Empty = no badge.",
+  "products": [
+    { "pid": "plsauth", "names": ["PLS Authenticator"], "play": "", "microsoft": "", "chrome": "", "edge": "" },
+    { "pid": "plsmark", "names": ["PlsMark", "PLS Mark"], "play": "", "microsoft": "", "chrome": "", "edge": "" },
+    { "pid": "keyboardstudio", "names": ["Keyboard Studio", "KeyboardStudio"], "play": "", "microsoft": "", "chrome": "", "edge": "" },
+    { "pid": "pulsemeds", "names": ["Pulse Meds", "Pulse-Meds"], "play": "", "microsoft": "", "chrome": "", "edge": "" },
+    { "pid": "plspdf", "names": ["PLS PDF", "PLS-PDF"], "play": "", "microsoft": "", "chrome": "", "edge": "" },
+    { "pid": "plsclockhud", "names": ["PLS Clock HUD"], "play": "", "microsoft": "", "chrome": "", "edge": "" },
+    { "pid": "pulsedark", "names": ["Pulse Dark"], "play": "", "microsoft": "", "chrome": "", "edge": "" }
+  ]
+}
