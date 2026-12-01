@@ -57,6 +57,21 @@
   .jmeta { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:14px 0; }
   .jmeta div { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px; color:var(--dim); }
   .jmeta b { display:block; color:var(--text); font-size:15px; }
+  .tracks { display:flex; flex-direction:column; gap:10px; margin:14px 0; }
+  .track { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .track.now { border-color:var(--red); }
+  .track .trow { display:flex; align-items:center; gap:12px; }
+  .playb { width:48px; height:48px; flex:0 0 48px; border-radius:50%; border:2px solid var(--red); background:#000; color:#fff; font-size:20px; cursor:pointer; }
+  .track .tname { font-weight:800; font-size:17px; }
+  .track .tsub { color:var(--dim); font-size:13px; }
+  .tinfo { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:13px; color:var(--dim); margin-top:10px; }
+  .tinfo b { color:var(--text); font-weight:600; word-break:break-word; }
+  .playall { border:2px solid var(--red); background:#000; color:#fff; border-radius:12px; padding:10px 18px; font:inherit; font-weight:700; cursor:pointer; }
+  #player { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#0d0d0f; border-top:2px solid var(--red); padding:8px 12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  #player .ptitle { font-weight:700; font-size:14px; min-width:140px; flex:1 1 200px; }
+  #player audio { flex:3 1 280px; height:40px; }
+  #player button { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:#fff; font-size:16px; cursor:pointer; }
+  body.playing .wrap { padding-bottom:110px; }
   .hash { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--dim); word-break:break-all; }
   .notes { white-space:pre-wrap; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:14px; }
   .sys { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
@@ -144,6 +159,7 @@
   </form>
   <div id="app" class="hidden"></div>
 </div>
+<div id="player" class="hidden" aria-label="Music player"><button id="pPrev" aria-label="Previous track">⏮</button><button id="pNext" aria-label="Next track">⏭</button><div class="ptitle" id="pTitle"></div><audio id="pAudio" controls preload="none"></audio><button id="pClose" aria-label="Stop and close the player">✕</button></div>
 
 <div id="ticket" role="dialog" aria-modal="true"><div class="box">
   <h2 style="margin:0 0 4px">Report a problem</h2>
@@ -183,7 +199,8 @@
   var SHELVES = [
     { id:'windows', title:'Pulse Labs PC', sys:'Windows PC', blurb:'Windows programs', art:artPC() },
     { id:'android', title:'Pulse Labs Droid', sys:'Android', blurb:'Phone and tablet apps', art:artDroid() },
-    { id:'chrome',  title:'Chrome Extensions', sys:'Chrome / Edge', blurb:'Browser add-ons', art:artPuzzle() }
+    { id:'chrome',  title:'Chrome Extensions', sys:'Chrome / Edge', blurb:'Browser add-ons', art:artPuzzle() },
+    { id:'music',   title:'Pulse Labs Music', sys:'Music', blurb:'Soundtracks and sound tests', art:artMusic() }
   ];
 
   // ---------- crypto (matches tools/PlsVault.ps1) ----------
@@ -249,7 +266,7 @@
   });
   document.getElementById('outBtn').onclick = function () {
     try { localStorage.removeItem('pls.vk'); localStorage.removeItem('pls.who'); sessionStorage.removeItem('pls.vk'); } catch (e) {}
-    MK = null; manifest = null; blobCache = {}; imgUrls = {}; refs = {}; app.innerHTML = '';
+    stopPlayer(); MK = null; manifest = null; blobCache = {}; imgUrls = {}; refs = {}; app.innerHTML = '';
     app.classList.add('hidden'); lockView.classList.remove('hidden'); this.classList.add('hidden');
     history.replaceState(null, '', location.pathname);
   };
@@ -301,7 +318,7 @@
       SHELVES.map(function (s) {
         var n = products(s.id).length;
         return '<button class="card shelf" data-go="' + s.id + '"><div class="art">' + s.art + '</div><div class="body"><div class="name">' + s.title +
-          '</div><div class="count">' + s.blurb + ' · ' + (n ? n + ' app' + (n > 1 ? 's' : '') : 'nothing yet') + '</div></div></button>';
+          '</div><div class="count">' + s.blurb + ' · ' + (n ? n + (s.id === 'music' ? ' set' : ' app') + (n > 1 ? 's' : '') : 'nothing yet') + '</div></div></button>';
       }).join('') + '</div>';
     restoreScroll('top');
   }
@@ -339,6 +356,7 @@
   function viewProduct(s, pid) {
     var p = (manifest.products || []).filter(function (x) { return x.id === pid; })[0];
     if (!p) return viewShelf(s);
+    if (s.id === 'music') return viewMusic(s, p);
     var d = dlFor(p, s.id), shots = p.shots || [];
     var latest = latestOf(p).sort(function (a, b) { return (b.platform === s.id) - (a.platform === s.id); });
     var plats = latest.map(function (x) { return x.platform; });
@@ -376,6 +394,57 @@
     fillImages(app); scrollTo(0, 0);
     loadTickets(p);
   }
+
+  // ---------- music: every take of a set, playable here; the player bar stays while you browse ----------
+  function musicMeta(x) {
+    var m = x.meta || {}, out = [];
+    function add(k, v) { if (v !== undefined && v !== null && String(v) !== '') out.push([k, v]); }
+    add('Made', stamp(m.date || x.releasedAt || x.releaseDate)); add('Length', m.length); add('Tempo / key', [m.bpm ? m.bpm + ' BPM' : '', m.key || ''].filter(Boolean).join(' · '));
+    add('Engine', m.model); add('Checkpoint', m.checkpoint); add('Steps', m.steps); add('Seed', m.seed); add('Prompt', m.prompt);
+    add('Mastering', m.master); add('Audio', m.audio || size(x.size)); add('License', m.license); add('Notes', m.notes); add('File', x.file);
+    return out;
+  }
+  function viewMusic(s, p) {
+    var list = (p.downloads || []).filter(function (x) { return x.platform === 'music'; });
+    queue = list.filter(function (x) { return x.b; }).map(function (x) { return { ref: x, title: p.name + ' · ' + ((x.meta && x.meta.title) || ('v' + x.version)) }; });
+    app.innerHTML = alertBar() + '<div class="jumpin"><div class="titlerow"><button class="back" data-go="' + s.id + '" aria-label="Back">↶</button><div><h1 style="margin:0">' + esc(p.name) + '</h1>' +
+      '<div class="purpose">' + esc(p.purpose || 'Music made on the farm.') + '</div></div></div>' +
+      (queue.length ? '<button class="playall" data-playi="0">▶ Play all (' + queue.length + ')</button>' : '') +
+      '<div class="tracks">' + list.map(function (x) {
+        var qi = -1; queue.forEach(function (q, i) { if (q.ref === x) qi = i; });
+        var m = x.meta || {};
+        return '<div class="track" data-qi="' + qi + '"><div class="trow">' + (qi >= 0 ? '<button class="playb" data-playi="' + qi + '" aria-label="Play">▶</button>' : '') +
+          '<div style="flex:1"><div class="tname">' + esc(m.title || ('v' + x.version)) + '</div><div class="tsub">' + esc(stamp(m.date || x.releasedAt || x.releaseDate)) + (m.length ? ' · ' + esc(m.length) : '') + ' · ' + size(x.size) + '</div></div>' +
+          (x.b ? '<button class="mini" data-dl="' + handle(x) + '">MP3</button>' : (x.sourceUrl ? '<a class="mini ghost" href="' + esc(x.sourceUrl) + '" target="_blank" rel="noopener">Archived</a>' : '')) + '</div>' +
+          '<div class="tinfo">' + musicMeta(x).map(function (kv) { return '<span>' + esc(kv[0]) + '</span><b>' + esc(kv[1]) + '</b>'; }).join('') + '</div></div>';
+      }).join('') + '</div>' + (p.description ? '<p>' + esc(p.description) + '</p>' : '') + '</div>';
+    markNow(); scrollTo(0, 0);
+  }
+  var queue = [], playing = [], pIdx = -1, pUrl = null;
+  var pBar = document.getElementById('player'), pAudio = document.getElementById('pAudio'), pTitle = document.getElementById('pTitle');
+  function markNow() {
+    Array.prototype.forEach.call(app.querySelectorAll('.track'), function (el) {
+      var q = queue[+el.getAttribute('data-qi')]; el.classList.toggle('now', !!(q && playing[pIdx] && q.ref === playing[pIdx].ref));
+    });
+  }
+  function playAt(i) {
+    if (i < 0 || i >= playing.length) return;
+    pIdx = i; var t = playing[i];
+    pBar.classList.remove('hidden'); document.body.classList.add('playing'); pTitle.textContent = 'Unlocking · ' + t.title;
+    getBlob(t.ref).then(function (buf) {
+      if (pIdx !== i) return;
+      if (pUrl) URL.revokeObjectURL(pUrl);
+      pUrl = URL.createObjectURL(new Blob([buf], { type:'audio/mpeg' }));
+      pAudio.src = pUrl; pTitle.textContent = '♪ ' + t.title + '  (' + (i + 1) + ' of ' + playing.length + ')';
+      return pAudio.play();
+    }).catch(function () { pTitle.textContent = 'Could not play ' + t.title; });
+    markNow();
+  }
+  pAudio.addEventListener('ended', function () { if (pIdx + 1 < playing.length) playAt(pIdx + 1); });
+  document.getElementById('pNext').onclick = function () { playAt(pIdx + 1); };
+  document.getElementById('pPrev').onclick = function () { playAt(Math.max(0, pIdx - 1)); };
+  function stopPlayer() { pAudio.pause(); pAudio.removeAttribute('src'); if (pUrl) { URL.revokeObjectURL(pUrl); pUrl = null; } pIdx = -1; pBar.classList.add('hidden'); document.body.classList.remove('playing'); markNow(); }
+  document.getElementById('pClose').onclick = stopPlayer;
 
   // ---------- tickets: a private GitHub repo, written straight from this page ----------
   // The key that may write there lives INSIDE the encrypted product list, so only signed-in people ever have it.
@@ -485,6 +554,7 @@
     var sn = e.target.closest('[data-stand]'); if (sn) { e.preventDefault(); sn.parentNode.nextElementSibling.classList.toggle('open'); return; }
     var nt = e.target.closest('[data-notes]'); if (nt) { document.getElementById(nt.getAttribute('data-notes')).classList.toggle('open'); return; }
     var rp = e.target.closest('[data-report]'); if (rp) return openTicket(rp.getAttribute('data-report'));
+    var pl = e.target.closest('[data-playi]'); if (pl) { playing = queue.slice(); return playAt(+pl.getAttribute('data-playi')); }
     var b = e.target.closest('[data-dl]'); if (b) return download(b);
     var sh = e.target.closest('[data-share]'); if (sh) return share(sh);
     var g = e.target.closest('[data-go]'); if (g) { saveScroll(); location.hash = g.getAttribute('data-go'); }
@@ -521,6 +591,11 @@
       '<rect x="-11" y="24" width="7" height="9" rx="2" fill="#35c6e8"/><rect x="4" y="24" width="7" height="9" rx="2" fill="#35c6e8"/></g>' +
       '<polygon points="34,30 98,18 98,128 34,112" fill="url(#gl)"/><polygon points="98,18 168,32 168,114 98,128" fill="url(#gl)"/>' +
       '<line x1="98" y1="18" x2="98" y2="128" stroke="#555" stroke-width="2"/></svg>';
+  }
+  function artMusic() {
+    return '<svg viewBox="0 0 200 140" aria-hidden="true"><polygon points="44,22 156,22 170,36 170,118 156,118 44,118 30,104 30,36" fill="#141416" stroke="#e63329" stroke-width="3"/>' +
+      '<path d="M86 96 V44 l46 -10 v52" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><ellipse cx="78" cy="96" rx="11" ry="8" fill="#e63329"/><ellipse cx="124" cy="86" rx="11" ry="8" fill="#e63329"/>' +
+      '<polyline points="40,70 52,70 57,58 63,82 68,70 76,70" fill="none" stroke="#c9c9c4" stroke-width="2.5" stroke-linejoin="round"/></svg>';
   }
   function artPuzzle() {
     return '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M60 40 h22 a12 12 0 1 1 24 0 h22 v22 a12 12 0 1 1 0 24 v22 h-22 a12 12 0 1 0 -24 0 h-22 v-22 a12 12 0 1 0 0 -24 z" fill="#e63329" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>' +

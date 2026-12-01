@@ -1,4 +1,4 @@
-<#
+﻿<#
   Watch-Builds.ps1 — the automatic back door. Runs on a farm machine every 2 minutes (Install-Watcher.ps1).
 
   Looks at the GitHub Releases on every jstetson-bit repo. A Release is the farm's "built and passed the
@@ -53,6 +53,7 @@ try {
   $cands = @{}   # "id|platform" -> list of candidates (every build found, for the history)
   $knownSources = @{}; foreach ($p in @($man.products)) { foreach ($d in @($p.downloads)) { if ($d -and $d.source) { $knownSources[[string]$d.source] = 1 } } }
   $extras = @{}  # id -> listing/pictures info
+  $musicPurpose = @{}  # music set id -> one-line purpose
   $newState = @{}
   foreach ($r in $repos) {
     if ($r -eq $SiteRepo) { continue }
@@ -69,12 +70,28 @@ try {
       if ($v.body -match '(?i)checks?\s*:\s*fail|failed (in-house )?checks') { Log "skip $r@$($rel.tagName): notes say checks failed"; continue }
       $names = @($v.assets | ForEach-Object { $_.name })
       $relIds = @()
+      # Music Releases carry pls-music.json: { "set": "...", "id": "...", "purpose": "...", "tracks": [ { "file", "version", "title", ...facts } ] }
+      $music = $null
+      if ($names -contains 'pls-music.json') {
+        $mdir = Join-Path $env:TEMP ('pls-music-' + [guid]::NewGuid().ToString('N')); New-Item -ItemType Directory -Force $mdir | Out-Null
+        gh release download $rel.tagName --repo $r --pattern 'pls-music.json' --dir $mdir --clobber | Out-Null
+        try { $music = Get-Content (Join-Path $mdir 'pls-music.json') -Raw | ConvertFrom-Json } catch { Log "bad pls-music.json in $r@$($rel.tagName): $_" }
+        Remove-Item -Recurse -Force $mdir -ErrorAction SilentlyContinue
+      }
       foreach ($a in $v.assets) {
         $plat = Get-PlsPlatform $a.name; if (-not $plat) { continue }
-        $k = Get-PlsProductKey $a.name; if (-not $k) { Log "skip $($a.name): no Name-vX.Y in the file name"; continue }
+        $meta = $null
+        if ($plat -eq 'music') {
+          $t = $(if ($music) { @($music.tracks) | Where-Object { $_.file -eq $a.name } | Select-Object -First 1 })
+          if ($t) {
+            $k = [pscustomobject]@{ id = [string]$music.id; name = [string]$music.set; version = [string]$t.version }
+            $meta = $t; if ($music.purpose) { $musicPurpose[[string]$music.id] = [string]$music.purpose }
+          } else { $k = Get-PlsProductKey $a.name }
+        } else { $k = Get-PlsProductKey $a.name }
+        if (-not $k) { Log "skip $($a.name): no Name-vX.Y in the file name"; continue }
         if ($a.size -ge 1.5GB) { Log "skip $($a.name): over 1.5 GB"; continue }
         $relIds += $k.id
-        $c = [pscustomobject]@{ id = $k.id; name = $k.name; version = $k.version; platform = $plat; repo = $r; tag = $rel.tagName; asset = $a.name; size = [long]$a.size; pub = $pub; body = [string]$v.body }
+        $c = [pscustomobject]@{ id = $k.id; name = $k.name; version = $k.version; platform = $plat; repo = $r; tag = $rel.tagName; asset = $a.name; size = [long]$a.size; pub = $pub; body = [string]$v.body; meta = $meta }
         $key = "$($k.id)|$plat"
         if (-not $cands[$key]) { $cands[$key] = New-Object Collections.ArrayList }
         [void]$cands[$key].Add($c)
@@ -107,7 +124,7 @@ try {
       $todo += $c
     }
   }
-  $extraIds = @($extras.Keys)
+  $extraIds = @($extras.Keys | Where-Object { $extras[$_] })
   if (-not $todo.Count -and -not $extraIds.Count) {
     foreach ($kv in $newState.GetEnumerator()) { $state[$kv.Key] = $kv.Value }
     if (-not $DryRun) { $state | ConvertTo-Json | Set-Content $StatePath }
@@ -129,7 +146,7 @@ try {
     if (-not $byId[$c.id]) { $byId[$c.id] = @{ id = $c.id; files = @() } }
     if (-not ($have.Keys | Where-Object { $_ -like "$($c.id)|*" })) { $byId[$c.id].name = $c.name }
     $byId[$c.id].files += @{ path = (Join-Path $dir $c.asset); platform = $c.platform; version = $c.version; archivedOnly = [bool]$c.archivedOnly; assetSize = $c.size; fileName = $c.asset
-      source = "$($c.repo)@$($c.tag)/$($c.asset)"; sourceUrl = "https://github.com/$($c.repo)/releases/tag/$($c.tag)"
+      meta = $c.meta; source = "$($c.repo)@$($c.tag)/$($c.asset)"; sourceUrl = "https://github.com/$($c.repo)/releases/tag/$($c.tag)"
       releasedAt = $c.pub.ToUniversalTime().ToString('o'); releaseDate = $c.pub.ToString('yyyy-MM-dd')
       notes = $(if ($c.body.Trim()) { $c.body.Trim().Substring(0, [Math]::Min(6000, $c.body.Trim().Length)) } else { "No changelog in release $($c.tag) on $($c.repo)." }) }
   }
@@ -160,6 +177,7 @@ try {
     if ($ic -and (Test-Path (Join-Path $dir $ic))) { $u.icon = (Join-Path $dir $ic) }
   }
 
+  foreach ($mid in $musicPurpose.Keys) { if ($byId[$mid]) { $byId[$mid].purpose = $musicPurpose[$mid] } }
   $updates = @($byId.Values | Where-Object { $_.files.Count -or $_.shots -or $_.icon -or $_.purpose -or $_.bullets })
   $msg = 'Vault: farm update (' + (($updates | ForEach-Object { $_.id }) -join ', ') + ')'
   $n = Invoke-PlsPublish -Updates $updates -RepoPath $RepoPath -MK $mk -Message $msg -Log { param($m) Log $m } `
