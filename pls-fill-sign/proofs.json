@@ -1,0 +1,46 @@
+{
+ "name": "PLS Fill & Sign",
+ "systems": [
+  "Android"
+ ],
+ "tagline": "Fill any form, sign it, send it. Free.",
+ "overview": "PLS Fill & Sign opens a PDF or a picture of a paper form, lets you fill it in and sign it, and saves and sends the finished PDF, all for free, with no account, no ads and no connection needed. It's in development, so the proofs below will come from the app once it's built.",
+ "capabilities": [
+  {
+   "id": "open",
+   "title": "Open or snap a form",
+   "text": "Open any PDF from your files, email or share menu, or take a picture of a paper form. The edges are found and the page is flattened and cleaned.",
+   "proofs": []
+  },
+  {
+   "id": "fill",
+   "title": "Fill it in on the real form",
+   "text": "Tap anywhere and type. Fillable fields fill in place, on the form itself, not in a list. Checkmarks, X's, dots, lines and dates.",
+   "proofs": []
+  },
+  {
+   "id": "sign",
+   "title": "Sign and initial",
+   "text": "Draw your signature and initials once. Place them, size them, color them. Keep more than one.",
+   "proofs": []
+  },
+  {
+   "id": "myinfo",
+   "title": "Your info in one tap",
+   "text": "Save your name, address, phone and email once and drop them onto any form with a tap.",
+   "proofs": []
+  },
+  {
+   "id": "send",
+   "title": "Save and send, free",
+   "text": "Save a finished PDF next to the original, then share, print or email it. No watermark, no paywall to export.",
+   "proofs": []
+  },
+  {
+   "id": "private",
+   "title": "Private and offline",
+   "text": "No account, no cloud, no ads. Your forms and your signature never leave your phone.",
+   "proofs": []
+  }
+ ]
+}
