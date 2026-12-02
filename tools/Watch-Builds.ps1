@@ -33,6 +33,42 @@ New-Item -ItemType Directory -Force (Split-Path $LogPath) | Out-Null
 if ((Test-Path $LogPath) -and (Get-Item $LogPath).Length -gt 1MB) { Move-Item -Force $LogPath "$LogPath.old" }
 function Log($m) { $line = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss') + '  ' + $m; Add-Content -Path $LogPath -Value $line; Write-Host $line }
 
+# PLS Notify (owner, 2026-12-02): every new farm build pings the owner's phone, "<Product> <version> ready", tap to open
+# it on the downloads page. Where to send lives in the private farm repo (docs/farm/notify.json on main), never in this
+# public repo; a copy is kept beside the watcher state so a GitHub hiccup doesn't drop a ping.
+function Send-PlsNotify($items) {
+  try {
+    $cfgPath = Join-Path (Split-Path $StatePath) 'notify.json'
+    $raw = gh api repos/jstetson-bit/gundam-farm-note20/contents/docs/farm/notify.json -H 'Accept: application/vnd.github.raw' 2>$null
+    if ($LASTEXITCODE -eq 0 -and $raw) { $raw = ($raw -join "`n"); [IO.File]::WriteAllText($cfgPath, $raw, (New-Object Text.UTF8Encoding $false)) }
+    elseif (Test-Path $cfgPath) { $raw = Get-Content $cfgPath -Raw }
+    else { return }
+    $cfg = $raw | ConvertFrom-Json
+    if (-not $cfg.server -or -not $cfg.topic -or $cfg.enabled -eq $false) { return }
+    $seen = @{}   # one ping per product + version, even when a Release carries two files of it
+    $items = @($items | Where-Object { $_.platform -in @('android', 'windows', 'chrome') } | Where-Object {
+      $k = "$($_.id)|$($_.platform)|$($_.version)"; if ($seen[$k]) { $false } else { $seen[$k] = 1; $true } })
+    if (-not $items.Count) { return }
+    $url = "$($cfg.server)/$($cfg.topic)"
+    if ($items.Count -gt 5) {   # a first scan on a new machine: one line, not a flood
+      $names = ($items | ForEach-Object { "$($_.name) $($_.version)" } | Select-Object -Unique) -join ', '
+      $h = @{ Title = "$($items.Count) farm builds ready"; Click = 'https://pulselabsstudio.com/downloads.html'; Tags = 'package' }
+      Invoke-RestMethod -Method Post -Uri $url -Headers $h -Body ([Text.Encoding]::UTF8.GetBytes($names)) -ContentType 'text/plain; charset=utf-8' -TimeoutSec 15 | Out-Null
+      Log "notify: $($items.Count) builds in one ping"; return
+    }
+    foreach ($c in $items) {
+      $link = "https://pulselabsstudio.com/downloads.html#$($c.platform)/$($c.id)"
+      $kind = switch ($c.platform) { 'android' { 'phone app' } 'windows' { 'PC program' } 'chrome' { 'Chrome extension' } default { $c.platform } }
+      $ver = $c.version -replace '[-_.]?vc\d+$', ''
+      $h = @{ Title = "$($c.name) $ver ready"; Click = $link; Tags = 'package'; Priority = '4'
+              Actions = "view, Open downloads, $link, clear=true" }
+      $body = "New farm build ($kind) passed the farm checks. Tap to open it on the downloads page."
+      Invoke-RestMethod -Method Post -Uri $url -Headers $h -Body ([Text.Encoding]::UTF8.GetBytes($body)) -ContentType 'text/plain; charset=utf-8' -TimeoutSec 15 | Out-Null
+      Log "notify: $($c.name) $ver ready"
+    }
+  } catch { Log "notify failed: $($_.Exception.Message)" }
+}
+
 # One run at a time.
 $mutex = New-Object Threading.Mutex($false, 'Local\PulseLabsSiteWatcher')
 if (-not $mutex.WaitOne(0)) { return }
@@ -190,6 +226,8 @@ try {
     if ($refs.Count) { $old = @(); if (Test-Path $fixedPath) { $old = @(Get-Content $fixedPath -Raw | ConvertFrom-Json) }
       [IO.File]::WriteAllText($fixedPath, (@($old) + $refs | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding $false)) }
   }
+  # ...and the phone ping for each new build (PLS Notify)
+  if (-not $DryRun -and $n) { Send-PlsNotify @($todo | Where-Object { -not $_.archivedOnly }) }
   foreach ($kv in $newState.GetEnumerator()) { $state[$kv.Key] = $kv.Value }
   if (-not $DryRun) { $state | ConvertTo-Json | Set-Content $StatePath }
 }

@@ -81,6 +81,17 @@
    "chrome": "",
    "edge": "",
    "listing": "pulse-dark"
+  },
+  {
+   "pid": "pls-notify",
+   "names": [
+    "PLS Notify"
+   ],
+   "play": "",
+   "microsoft": "",
+   "chrome": "",
+   "edge": "",
+   "listing": "pls-notify"
   }
  ]
 }
