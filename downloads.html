@@ -126,6 +126,21 @@
   .stand pre { white-space:pre-wrap; font:inherit; font-size:13px; background:var(--panel2); border-radius:8px; padding:8px 10px; margin:8px 0 0; display:none; }
   .stand pre.open { display:block; }
   .touched { font-size:12px; color:var(--cyan); }
+  /* Farm page (tools/Watch-Farm.ps1) */
+  .farmcard { margin-top:14px; }
+  .fm { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--line); border-radius:14px; padding:14px 16px; margin:0 0 14px; }
+  .fm.busy { border-left-color:var(--cyan); } .fm.idle { border-left-color:var(--green); } .fm.offline { border-left-color:var(--red); }
+  .fm h2 { margin:0; font-size:20px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .pill { font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; border:1px solid var(--line); }
+  .pill.busy { color:var(--cyan); border-color:var(--cyan); } .pill.idle { color:#6fe08a; border-color:var(--green); } .pill.offline { color:#ff8a80; border-color:var(--red); }
+  .fm .stats { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; font-size:13px; color:var(--dim); margin:10px 0; }
+  .fm .stats b { color:var(--text); font-weight:600; }
+  .fm .job { background:var(--panel2); border-radius:10px; padding:8px 10px; margin:6px 0; font-size:14px; }
+  .fm .job .t { color:var(--cyan); font-size:12px; }
+  .fm details { margin-top:8px; font-size:13px; } .fm summary { cursor:pointer; color:var(--cyan); }
+  .fm .h { padding:6px 0; border-top:1px solid var(--line); } .fm .h .r { color:var(--dim); }
+  .fm .warn { color:#ffd24d; font-size:13px; margin:2px 0; }
+  .wq { font-size:14px; } .wq li { margin:4px 0; }
   #manual { position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:30; display:none; overflow:auto; }
   #manual.open { display:grid; place-items:center; }
   #manual .box { max-width:540px; margin:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
@@ -306,6 +321,7 @@
   function route() {
     if (!manifest) return;
     var parts = location.hash.slice(1).split('/'), s = shelfOf(parts[0]);
+    if (parts[0] === 'farm') return viewFarm();
     if (!s) return viewShelves();
     if (parts[1]) return viewProduct(s, decodeURIComponent(parts[1]));
     viewShelf(s);
@@ -319,7 +335,7 @@
         var n = products(s.id).length;
         return '<button class="card shelf" data-go="' + s.id + '"><div class="art">' + s.art + '</div><div class="body"><div class="name">' + s.title +
           '</div><div class="count">' + s.blurb + ' · ' + (n ? n + (s.id === 'music' ? ' set' : ' app') + (n > 1 ? 's' : '') : 'nothing yet') + '</div></div></button>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' + farmCard();
     restoreScroll('top');
   }
   function viewShelf(s) {
@@ -339,6 +355,71 @@
       }).join('') : '<div class="empty">Nothing on this shelf yet.</div>') + '</div>';
     fillImages(app); restoreScroll(s.id);
   }
+  // ---------- Farm: what each machine is doing (tools/Watch-Farm.ps1, every 10 minutes) ----------
+  function farmCard() {
+    var f = manifest.farm; if (!f) return '';
+    var ms = f.machines || [], busy = ms.filter(function (m) { return m.state === 'busy'; }).length, off = ms.filter(function (m) { return m.state === 'offline'; }).length;
+    return '<div class="grid farmcard"><button class="card shelf" data-go="farm"><div class="art">' + artFarm() + '</div><div class="body"><div class="name">The Farm</div>' +
+      '<div class="count">' + ms.length + ' machines · ' + busy + ' busy · ' + (ms.length - busy - off) + ' idle' + (off ? ' · ' + off + ' offline' : '') + ' · ' + (f.waitingCount || 0) + ' waiting</div></div></button></div>';
+  }
+  function artFarm() {
+    return '<svg viewBox="0 0 120 80" width="100%" height="100%"><g fill="none" stroke="#e63329" stroke-width="3"><rect x="14" y="14" width="26" height="52" rx="3"/><rect x="47" y="14" width="26" height="52" rx="3"/><rect x="80" y="14" width="26" height="52" rx="3"/></g>' +
+      '<g fill="#fff"><circle cx="27" cy="24" r="3"/><circle cx="60" cy="24" r="3"/><circle cx="93" cy="24" r="3"/></g><g stroke="#c9c9c4" stroke-width="2"><path d="M20 36h14M20 44h14M53 36h14M53 44h14M86 36h14M86 44h14"/></g></svg>';
+  }
+  function span(min) { if (min == null || isNaN(min)) return '—'; min = Math.max(0, Math.round(min)); if (min < 1) return 'under 1 min'; if (min < 60) return min + ' min'; var h = Math.floor(min / 60); if (h < 48) return h + ' h ' + ('0' + (min % 60)).slice(-2) + ' min'; return Math.floor(h / 24) + ' days ' + (h % 24) + ' h'; }
+  function since(iso) { return iso ? (Date.now() - new Date(iso).getTime()) / 60000 : null; }
+  function clock(iso) { if (!iso) return '—'; var d = new Date(iso); return d.toLocaleTimeString([], { hour:'numeric', minute:'2-digit' }); }
+  function viewFarm() {
+    var f = manifest.farm;
+    if (!f) { app.innerHTML = '<div class="titlerow"><button class="back" data-go="" aria-label="Back">↶</button><h1>The Farm</h1></div><div class="empty">No farm report yet. It shows up within 10 minutes of the farm watcher running.</div>'; return; }
+    var ms = f.machines || [];
+    var html = '<div class="titlerow"><button class="back" data-go="" aria-label="Back">↶</button><h1>The Farm</h1><button id="farmRefresh" style="margin-left:auto;background:var(--panel2);color:#fff;border:1px solid var(--red);border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer">⟳ Refresh</button></div>' +
+      '<p class="sub">Checked ' + when(f.checkedAt) + '. Running times tick live. <a href="' + esc(f.boardUrl) + '" target="_blank" rel="noopener" style="color:var(--cyan)">Full guest list</a></p>';
+    ms.forEach(function (m) {
+      var hb = since(m.heartbeatAt), upH = m.uptimeHours != null ? +m.uptimeHours + (hb || 0) / 60 : null;
+      var state = m.state === 'busy' ? 'Busy' : m.state === 'idle' ? 'Idle' : 'Offline';
+      html += '<div class="fm ' + esc(m.state) + '"><h2>' + esc(m.display) + ' <span class="pill ' + esc(m.state) + '">' + state + '</span></h2>' +
+        '<div class="stats"><span>Connected</span><b>' + (m.up ? 'yes · last heard ' + span(hb) + ' ago' : 'no · last heard ' + (hb != null ? span(hb) + ' ago' : 'never')) + '</b>' +
+        '<span>Up for</span><b>' + (upH != null ? span(upH * 60) : '—') + '</b>' +
+        '<span>Jobs</span><b>' + (m.jobs || []).length + ' running · ' + (m.namedWaiting || 0) + ' queued for it · ' + (m.doneCount || 0) + ' done today</b>' +
+        '<span>CPU</span><b>' + esc(m.cpu || '—') + (m.cores ? ' · ' + m.cores + ' cores / ' + (m.threads || '?') + ' threads' : '') + '</b>' +
+        '<span>Memory</span><b>' + (m.ramGB ? m.ramGB + ' GB' : '—') + '</b>' +
+        '<span>Graphics</span><b>' + esc((m.gpus || []).join(', ') || '—') + '</b>' +
+        '<span>Drives</span><b>' + ((m.disks || []).map(function (d) { var low = d.freeGB != null && d.freeGB < 40; return (low ? '<span style="color:#ff8a80">' : '') + esc(d.drive) + ' ' + Math.round(d.freeGB) + ' GB free of ' + Math.round(d.sizeGB) + (low ? ' (low)</span>' : ''); }).join(' · ') || '—') + '</b>' +
+        (m.os ? '<span>System</span><b>' + esc(m.os) + '</b>' : '') + '</div>';
+      (m.jobs || []).forEach(function (j) {
+        var left = j.est != null && j.started ? +j.est - since(j.started) : null;
+        html += '<div class="job"><div>' + esc(j.project) + ' · ' + esc(j.what) + (j.stuck ? ' <span class="pill offline">stuck</span>' : '') + '</div>' +
+          '<div class="t">started ' + clock(j.started) + ' · running <span data-since="' + esc(j.started) + '">' + span(since(j.started)) + '</span>' +
+          (left != null ? (left > 0 ? ' · about ' + span(left) + ' left, done around ' + clock(new Date(Date.now() + left * 60000).toISOString()) : ' · past its ' + span(+j.est) + ' estimate') : '') +
+          (j.step ? ' · ' + esc(j.step) : '') + '</div></div>';
+      });
+      (m.alerts || []).slice(0, 4).forEach(function (a) { html += '<div class="warn">⚠ ' + esc(String(a).replace(/^(\(farm line\)\s*)+:?\s*/, '').slice(0, 220)) + '</div>'; });
+      var hist = m.doneToday || [];
+      html += '<details><summary>Done today (' + (m.doneCount || hist.length) + ')</summary>' + (hist.length ? hist.map(function (h) {
+        var took = h.started && h.finished ? (new Date(h.finished) - new Date(h.started)) / 60000 : null;
+        return '<div class="h">' + (h.state === 'done' ? '✔' : h.state === 'failed' ? '✘' : '–') + ' ' + esc(h.project) + ' · ' + esc(h.what) +
+          '<div class="r">' + clock(h.finished) + (took != null ? ' · took ' + span(took) : '') + (h.result ? ' · ' + esc(String(h.result).slice(0, 200)) : '') + '</div></div>';
+      }).join('') : '<div class="h r">Nothing yet today.</div>') + '</details></div>';
+    });
+    (f.otherRunning || []).forEach(function (j) {
+      html += '<div class="fm busy"><h2>' + esc(j.machine) + ' <span class="pill busy">Busy</span></h2><div class="job"><div>' + esc(j.project) + ' · ' + esc(j.what) +
+        '</div><div class="t">started ' + clock(j.started) + ' · running <span data-since="' + esc(j.started) + '">' + span(since(j.started)) + '</span></div></div></div>';
+    });
+    var w = f.waiting || [];
+    html += '<div class="fm"><h2>Waiting in line <span class="pill">' + (f.waitingCount || 0) + '</span></h2>' + (w.length ? '<ol class="wq">' + w.map(function (x) {
+      return '<li>' + esc(x.project) + ' · ' + esc(x.what) + ' <span class="count">(' + esc(x.machine) + (x.window ? ', runs only ' + esc(x.window) + ' Eastern' : '') + ', waiting ' + span(since(x.checkedIn)) + ')</span></li>';
+    }).join('') + '</ol>' + ((f.waitingCount || 0) > w.length ? '<p class="count">…and ' + (f.waitingCount - w.length) + ' more on the full guest list.</p>' : '') : '<p class="count">Nobody waiting.</p>') + '</div>';
+    app.innerHTML = html;
+    document.getElementById('farmRefresh').onclick = function () {
+      this.textContent = 'Refreshing…';
+      loadVault().then(function (v) { vault = v; return unlockWith(MK); }).then(viewFarm).catch(function () { viewFarm(); });
+    };
+    restoreScroll('farm');
+  }
+  setInterval(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-since]'), function (el) { el.textContent = span(since(el.getAttribute('data-since'))); });
+  }, 30000);
   // "Where it stands": kept fresh by the farm (tools/Watch-Status.ps1, every 30 minutes)
   function newestBuild(p) { return (p.downloads || [])[0] || {}; }
   function stand(p) {
