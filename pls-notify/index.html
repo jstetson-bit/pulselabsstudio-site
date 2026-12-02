@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLS Notify — alerts from your own computers and scripts, on your phone in seconds. Free. · Pulse Labs Studio</title>
+<meta name="description" content="PLS Notify is a free Android app: anything that can send one web request (a script, your PC, Home Assistant, Uptime Kuma) buzzes your phone within seconds. Works with every ntfy-compatible server. No account, no ads, no tracking.">
+<link rel="stylesheet" href="../assets/pls.css">
+<script src="../store-config.js"></script>
+<script src="../assets/pls-store.js"></script>
+<script src="../assets/proofs.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><polyline points="2,24 14,24 19,10 26,38 31,24 46,24" fill="none" stroke="#e63329" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Pulse Labs Studio</span></a>
+  <nav>
+    <a class="nav on" href="../products.html">Products</a>
+    <a class="nav" href="../cart.html">Cart<span class="badge-n" id="cartN" style="display:none">0</span></a>
+    <a class="nav" href="../account.html" id="acctLink">Sign in</a>
+    <button class="iconbtn" id="infoBtn" title="How this page works" aria-label="Information">i</button>
+    <button class="iconbtn" id="invBtn" title="Invert colors" aria-label="Invert colors">◐</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <h1 style="margin-bottom:4px;color:#e63329">PLS Notify</h1>
+  <div class="sys"><span class="badge">Android</span><span class="badge">Free</span></div>
+  <p class="sub" style="margin-top:12px"><b>Alerts from your own computers, scripts and servers, on your phone in seconds. Free.</b>
+  Send one web request to a topic, and every phone following it buzzes:<br><code>curl -d "Backup finished" ntfy.sh/your-topic</code></p>
+  <div class="soon" style="margin:14px 0">In testing.</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Any ntfy-compatible server</h2>
+      <p style="margin:0">Follow topics on Pulse's server, the free public ntfy.sh, or your own. Every existing ntfy integration works as it is: Home Assistant, Uptime Kuma, Grafana, Watchtower, cron, PowerShell.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Instant, without Google push</h2>
+      <p style="margin:0">One light connection per server, picked back up the moment your network returns. Nothing sent while you were offline is lost.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Priorities with their own sound</h2>
+      <p style="margin:0">Min, Low, Normal, High and Urgent, each with its own sound and buzz. Urgent can ring through Do Not Disturb if you allow it. Quiet hours for the night.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Rich alerts</h2>
+      <p style="margin:0">Title, emoji tags, a link that opens on tap, pictures right in the alert, files, and up to three buttons that open a page or send a web request.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Send from your phone</h2>
+      <p style="margin:0">Send to any topic now or later, with a live preview. Share text from any app to PLS Notify.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Private by design</h2>
+      <p style="margin:0">No account, no ads, no tracking. Your topics and alerts live on your phone, and nothing about you is sent anywhere for us.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:28px">Pro: alerts over your own network</h2>
+  <p>PLS Notify stays free, all of it. Pro comes with <a href="../pls-scale/">PLS Scale</a> Pro: alerts travel over your own
+  private network with no server to run and no topic to guess, and machine-offline, disk-low and job-done alerts come built in.
+  One payment, no subscription.</p>
+
+  <h2>Offline, no strings</h2>
+  <p>No account, no ads, no analytics. <a href="privacy.html">Privacy policy</a>.</p>
+  <div id="pf"></div>
+</div>
+
+<div id="manual" role="dialog" aria-modal="true"><div class="box">
+  <button class="ok-x" id="manualOk" aria-label="Close">✔</button>
+  <h2 style="margin-top:0">About this page</h2>
+  <p>This is PLS Notify's page. It's free and in testing; Android comes first.</p>
+  <p>Back to every product: <a href="../products.html">Products</a>.</p>
+  <p>◐ flips the colors.</p>
+</div></div>
+<footer class="wrap" style="padding-top:16px">© 2026 Pulse National LLC · Pulse Labs Studio. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all our orders. · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../refund.html">Refund policy</a></footer>
+<script>PLS.header(); PLSProofs.render();</script>
+<script src="../assets/store-links.js"></script>
+</body>
+</html>

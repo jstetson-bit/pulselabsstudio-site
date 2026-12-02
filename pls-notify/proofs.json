@@ -1,0 +1,46 @@
+{
+ "name": "PLS Notify",
+ "systems": [
+  "Android"
+ ],
+ "tagline": "Alerts from your own computers, scripts and servers, on your phone in seconds. Free.",
+ "overview": "PLS Notify follows topics on any ntfy-compatible server and shows their alerts the moment they're sent, with priority, title, tags, a tap link, pictures and action buttons. Free, no account, nothing about you leaves the phone. It's in testing; proofs come from the farm's test runs.",
+ "capabilities": [
+  {
+   "id": "servers",
+   "title": "Any ntfy-compatible server",
+   "text": "Follow topics on Pulse's server, the free public ntfy.sh, or your own. Every existing ntfy integration works as it is: Home Assistant, Uptime Kuma, Grafana, Watchtower, cron, PowerShell.",
+   "proofs": []
+  },
+  {
+   "id": "instant",
+   "title": "Instant, without Google push",
+   "text": "One light connection per server, picked back up the moment your network returns. Nothing sent while you were offline is lost.",
+   "proofs": []
+  },
+  {
+   "id": "priority",
+   "title": "Priorities with their own sound",
+   "text": "Min, Low, Normal, High and Urgent, each with its own sound and buzz. Urgent can ring through Do Not Disturb if you allow it. Quiet hours for the night.",
+   "proofs": []
+  },
+  {
+   "id": "rich",
+   "title": "Rich alerts",
+   "text": "Title, emoji tags, a link that opens on tap, pictures right in the alert, files, and up to three buttons that open a page or send a web request.",
+   "proofs": []
+  },
+  {
+   "id": "send",
+   "title": "Send from your phone",
+   "text": "Send to any topic now or later, with a live preview. Share text from any app to PLS Notify.",
+   "proofs": []
+  },
+  {
+   "id": "private",
+   "title": "Private by design",
+   "text": "No account, no ads, no tracking. Your topics and alerts live on your phone, and nothing about you is sent anywhere for us.",
+   "proofs": []
+  }
+ ]
+}
