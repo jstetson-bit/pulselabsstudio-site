@@ -93,6 +93,8 @@
   .mwin .mrow .n { width:28px; color:var(--dim); font-variant-numeric:tabular-nums; font-size:13px; }
   .mwin .mrow .t { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; }
   .mwin .mrow .l { color:var(--dim); font-size:13px; }
+  .mwin .mset { padding:10px 4px 4px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--red); }
+  .mwin .msel { flex:1; min-width:180px; height:42px; background:#000; color:#fff; border:2px solid var(--red); border-radius:12px / 50%; padding:0 12px; font:inherit; font-weight:700; }
   .mwin .mrow .dl { border:2px solid var(--red); background:#000; color:#fff; border-radius:12px / 50%; padding:4px 10px; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
   #player button { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:#fff; font-size:16px; cursor:pointer; }
   body.playing .wrap { padding-bottom:110px; }
@@ -400,7 +402,17 @@
   }
   function viewShelf(s) {
     var list = products(s.id);
-    app.innerHTML = alertBar() + '<div class="titlerow"><button class="back" data-go="" aria-label="Back">↶</button><h1>' + s.title + '</h1></div>' +
+    var top = '';
+    if (s.id === 'music') {   // the Pulse player, right on the shelf: every set's songs, newest set first
+      queue = [];
+      list.forEach(function (p) {
+        (p.downloads || []).filter(function (x) { return x.platform === 'music' && x.b; }).forEach(function (x) {
+          queue.push({ ref: x, set: p.name, title: p.name + ' · ' + ((x.meta && x.meta.title) || ('v' + x.version)) });
+        });
+      });
+      top = queue.length ? musicWindow() : '';
+    }
+    app.innerHTML = alertBar() + '<div class="titlerow"><button class="back" data-go="" aria-label="Back">↶</button><h1>' + s.title + '</h1></div>' + top +
       '<div class="grid jumpin">' + (list.length ? list.map(function (p) {
         var d = dlFor(p, s.id), shot = (p.shots || [])[0];
         return '<div class="card"><div data-go="' + s.id + '/' + encodeURIComponent(p.id) + '">' +
@@ -413,7 +425,7 @@
           '</b><span>Released</span><b>' + when(d.releasedAt || d.published || d.releaseDate) + '</b><span>Size</span><b>' + size(d.size) + '</b></div></div></div>' +
           '<div class="quick"><button class="qbtn" data-dl="' + handle(d) + '">Download</button><button class="qbtn share" data-share="' + handle(d) + '" data-pname="' + esc(p.name) + '">Share</button></div></div>';
       }).join('') : '<div class="empty">Nothing on this shelf yet.</div>') + '</div>';
-    fillImages(app); restoreScroll(s.id);
+    fillImages(app); if (s.id === 'music') mwDraw(); restoreScroll(s.id);
   }
   // ---------- Farm: what each machine is doing (tools/Watch-Farm.ps1, every 10 minutes) ----------
   function farmCard() {
@@ -598,10 +610,10 @@
   // ---------- the music window ----------
   // Every system we can play a song as, oldest first. A set can use any of these in meta.era; an unknown one shows meta.eraName.
   var ERA_LIST = [
-    ['nes', 'NES'], ['gb', 'Game Boy'], ['tg16', 'TurboGrafx-16'], ['genesis', 'Genesis'], ['arcade', 'Arcade FM'],
-    ['pc-fm', 'PC AdLib / Sound Blaster'], ['pc-gm', 'PC General MIDI (Roland-style)'], ['snes', 'Super Nintendo'], ['neogeo', 'Neo Geo'],
-    ['cd', 'CD-ROM era (Sega CD / TG-CD)'], ['ps1', 'PlayStation'], ['saturn', 'Sega Saturn'], ['n64', 'Nintendo 64'],
-    ['dreamcast', 'Dreamcast'], ['ps2', 'PlayStation 2'], ['gamecube', 'GameCube'], ['xbox', 'Xbox'], ['modern', 'Modern']
+    ['atari', 'Atari 8-bit'], ['nes', 'Nintendo 8-bit (NES)'], ['gb', 'Game Boy'], ['tg16', 'TurboGrafx-16'], ['genesis', 'Sega 16-bit (Genesis)'],
+    ['arcade', 'Arcade FM'], ['pc-fm', 'PC AdLib / Sound Blaster'], ['pc-gm', 'PC General MIDI (Roland-style)'], ['snes', 'Nintendo 16-bit (Super NES)'],
+    ['neogeo', 'SNK Neo Geo'], ['cd', 'CD-ROM era (Sega CD / TG-CD)'], ['ps1', 'PlayStation'], ['saturn', 'Sega 32-bit (Saturn)'],
+    ['n64', 'Nintendo 64'], ['dreamcast', 'Dreamcast'], ['ps2', 'PlayStation 2'], ['gamecube', 'GameCube'], ['xbox', 'Xbox'], ['modern', 'Modern']
   ];
   var ERAS = {}, ERA_ORDER = [];
   ERA_LIST.forEach(function (e) { ERAS[e[0]] = e[1]; ERA_ORDER.push(e[0]); });
@@ -618,10 +630,10 @@
         '<button class="mb" data-mw="speed" id="mwSpeed" aria-label="Speed">1×</button>' +
       '</div>' +
       '<div class="mpos"><input type="range" id="mwPos" min="0" max="1000" value="0" aria-label="Position"><span id="mwTime">0:00 / 0:00</span></div>' +
-      '<div class="meras" id="mwEras"></div>' +
+      '<div class="meras"><label for="mwEra" class="count" style="align-self:center">Now playing as</label><select id="mwEra" class="msel" aria-label="Now playing as"></select></div>' +
       '<div class="mlist">' + queue.map(function (q, i) {
-        var m = q.ref.meta || {};
-        return '<div class="mrow" data-mwi="' + i + '"><span class="n">' + esc(q.ref.version || i + 1) + '</span><span class="t">' + esc(m.title || ('v' + q.ref.version)) +
+        var m = q.ref.meta || {}, head = (q.set && (i === 0 || queue[i - 1].set !== q.set)) ? '<div class="mset">' + esc(q.set) + '</div>' : '';
+        return head + '<div class="mrow" data-mwi="' + i + '"><span class="n">' + esc(q.ref.version || i + 1) + '</span><span class="t">' + esc(m.title || ('v' + q.ref.version)) +
           (m.era ? ' · ' + esc(ERAS[m.era] || m.eraName || m.era) : '') + '</span><span class="l">' + esc(m.length || '') + '</span>' +
           '<button class="dl" data-dl="' + handle(q.ref) + '" aria-label="Download MP3">MP3</button></div>';
       }).join('') + '</div></div>';
@@ -639,15 +651,28 @@
     mwq('mwSpeed').textContent = pAudio.playbackRate + '×'; mwq('mwSpeed').classList.toggle('on', pAudio.playbackRate !== 1);
     Array.prototype.forEach.call(document.querySelectorAll('.mwin .mrow'), function (r) { var q = queue[+r.getAttribute('data-mwi')]; r.classList.toggle('now', !!(playingHere && q && q.ref === t.ref)); });
     // era switch: the same song made in other styles (same song number, meta.era set)
-    var box = mwq('mwEras'); box.innerHTML = '';
-    if (playingHere && t.ref.meta && t.ref.meta.era) {
-      var sibs = queue.filter(function (q) { return q.ref.meta && q.ref.meta.era && songKey(q.ref) === songKey(t.ref); });
-      function ord(e) { var i = ERA_ORDER.indexOf(e); return i < 0 ? ERA_ORDER.length - 1.5 : i; }   // unknown systems sit just before Modern
-      sibs.sort(function (a, b) { return ord(a.ref.meta.era) - ord(b.ref.meta.era); });
-      if (sibs.length > 1) box.innerHTML = '<span class="count" style="align-self:center">Play it as:</span>' + sibs.map(function (q) {
-        return '<button class="mb' + (q.ref === t.ref ? ' on' : '') + '" data-era="' + queue.indexOf(q) + '">' + esc(ERAS[q.ref.meta.era] || q.ref.meta.eraName || q.ref.meta.era) + '</button>';
-      }).join('');
+    // "Now playing as": every system; the ones this song has been made in are pickable, the rest say "not made yet".
+    // Same song = same set and same song number (the part before the dot); its era is meta.era (none = Modern).
+    var sel = mwq('mwEra'), have = {}, curEra = 'modern', cur = null;
+    if (playingHere) {
+      cur = queue.filter(function (z) { return z.ref === t.ref; })[0];
+      curEra = (t.ref.meta && t.ref.meta.era) || 'modern';
+      queue.forEach(function (q, i) {
+        if (q.set === cur.set && songKey(q.ref) === songKey(t.ref) && q.ref.meta && q.ref.meta.era) have[q.ref.meta.era] = i;
+      });
+      have[curEra] = queue.indexOf(cur);
     }
+    var extra = Object.keys(have).filter(function (e) { return !(e in ERAS); });
+    sel.innerHTML = ERA_LIST.concat(extra.map(function (e) { return [e, e]; })).map(function (e) {
+      var ok = e[0] in have;
+      return '<option value="' + esc(e[0]) + '"' + (ok ? '' : ' disabled') + (e[0] === curEra ? ' selected' : '') + '>' + esc(e[1]) + (ok || !playingHere ? '' : ' · not made yet') + '</option>';
+    }).join('');
+    sel.disabled = !playingHere;
+    sel.onchange = function () {
+      var j = have[sel.value]; if (j == null || !playing[pIdx] || queue[j].ref === playing[pIdx].ref) return;
+      var frac = pAudio.duration ? pAudio.currentTime / pAudio.duration : 0, len = parseLen(queue[j].ref.meta && queue[j].ref.meta.length);
+      mwStart(j, len ? frac * len : pAudio.currentTime);   // same spot in the song, new system
+    };
   }
   function mwTick() {
     if (mwq('mwin')) {
