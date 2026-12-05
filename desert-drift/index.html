@@ -30,7 +30,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="title">
   <h1>1992</h1>
   <h2>DESERT DRIFT</h2>
-  <div class="ver">concept v0.0.2 <span id="load"></span></div>
+  <div class="ver">concept v0.0.3 <span id="load"></span></div>
   <div class="cards">
     <button class="card" data-v="0"><canvas id="pv0" width="268" height="192"></canvas>HUMVEE<small>The 1992 Humvee. It drives itself, you steer.</small></button>
     <button class="card" data-v="1"><canvas id="pv1" width="268" height="192"></canvas>BAJA BUGGY<small>Stand-in, drawn in code. Gas, steer, drift.</small></button>
@@ -70,10 +70,10 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 
 <script>
 "use strict";
-const VERSION="v0.0.2";
+const VERSION="v0.0.3";
 const cv=document.getElementById('c'),ctx0=cv.getContext('2d');
 let ctx=ctx0,W=0,H=0,S=1,ox=0,oy=0,DPR=1;
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);S=Math.max(0.62,Math.min(W,H)/430);}
+function resize(){DPR=Math.min(1.5,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);S=Math.max(0.62,Math.min(W,H)/430);}
 addEventListener('resize',resize);resize();
 let camX=600,camY=2400,camA=0,cc=1,cs=0,cxS=0,cyS=0,TD=1;
 function P(x,y,z){const dx=x-camX,dy=y-camY,xr=dx*cc-dy*cs,yr=dx*cs+dy*cc;return [(xr-yr)*0.866*S+cxS,(xr+yr)*0.5*S-(z||0)*S+cyS];}
@@ -142,7 +142,7 @@ function drawSpriteCar(c){const im=IMG[c.spr.n],gh=groundH(c.idx),z=c.z+(c.bob||
   setG(gh);ctx.translate(c.x+(c.z-gh)*0.25,c.y+(c.z-gh)*0.25);ctx.rotate(c.a+Math.PI/2);ctx.fillStyle='rgba(0,0,0,0.3)';ctx.fillRect(-15,-28,30,56);
   if(!ok(im)){unG();drawBox(c.x,c.y,z+4,12,54,28,c.a,'#3a3a3a');return;}
   for(const q of[[17,13,1],[17,-13,1],[-17,13,0],[-17,-13,0]])gSprite(IMG.tire,c.x+q[0]*ca-q[1]*sa,c.y+q[0]*sa+q[1]*ca,z+1,c.a+(q[2]?c.steer*0.45:0),12,24);
-  const f=c.spr.L/c.spr.ch,w=im.naturalWidth*f,h=im.naturalHeight*f;for(let k=0;k<=8;k+=1)gSprite(im,c.x,c.y,z+5+k,c.a,w,h);
+  const f=c.spr.L/c.spr.ch,w=im.naturalWidth*f,h=im.naturalHeight*f;for(let k=0;k<=8;k+=2)gSprite(im,c.x,c.y,z+5+k,c.a,w,h);
   unG();
   if(c.player&&state==='race'){const t=P(c.x,c.y,z+50);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(t[0],t[1]);ctx.lineTo(t[0]-6*S,t[1]-10*S);ctx.lineTo(t[0]+6*S,t[1]-10*S);ctx.fill();}}
 function drawBox(cx,cy,z0,h,L,Wd,ang,col,topCol){
@@ -212,7 +212,7 @@ function stepRail(c,dt){
   else{for(const r of RAMPS){if(i<=r&&i2>r&&i2-i<20&&c.fw>150){c.z=RH;c.vz=235+c.fw*0.27;dust(c.x,c.y,RH,10,90);}}}
   const fx=Math.cos(c.a),fy=Math.sin(c.a);
   if(onG&&!town&&c.fw>50&&parts.length<420){const rate=0.3+(Math.abs(c.lv)>40?0.5:0)+(sf===2?0.4:0);if(Math.random()<rate){const sd=Math.random()<0.5?-1:1;parts.push({x:c.x-fx*24-fy*sd*11,y:c.y-fy*24+fx*sd*11,z:c.z+3,vx:-fx*(40+Math.random()*80)+(Math.random()-0.5)*50+c.vx*0.3,vy:-fy*(40+Math.random()*80)+(Math.random()-0.5)*50+c.vy*0.3,vz:30+Math.random()*80,life:0.5+Math.random()*0.5,max:1,s:3+Math.random()*6,c:'#e9cf96'});}}
-  if(onG&&Math.abs(c.lv)>70){const w=[[c.x-fx*22-fy*11,c.y-fy*22+fx*11],[c.x-fx*22+fy*11,c.y-fy*22-fx*11]];if(c.wl){for(let k=0;k<2;k++)skids.push([c.wl[k][0],c.wl[k][1],w[k][0],w[k][1],town?1:0]);if(skids.length>520)skids.splice(0,skids.length-520);}c.wl=w;}else c.wl=null;
+  if(onG&&Math.abs(c.lv)>70){const w=[[c.x-fx*22-fy*11,c.y-fy*22+fx*11],[c.x-fx*22+fy*11,c.y-fy*22-fx*11]];if(c.wl){for(let k=0;k<2;k++)skids.push([c.wl[k][0],c.wl[k][1],w[k][0],w[k][1],town?1:0]);if(skids.length>260)skids.splice(0,skids.length-260);}c.wl=w;}else c.wl=null;
 }
 function nearest(c){let best=c.idx,bd=1e12;for(let k=-6;k<=14;k++){const j=(c.idx+k+N)%N,d=(px[j]-c.x)*(px[j]-c.x)+(py[j]-c.y)*(py[j]-c.y);if(d<bd){bd=d;best=j;}}return [best,Math.sqrt(bd)];}
 function dust(x,y,z,n,spd,col){for(let i=0;i<n&&parts.length<420;i++){const an=Math.random()*6.283,v=spd*(0.3+Math.random());parts.push({x:x,y:y,z:z,vx:Math.cos(an)*v,vy:Math.sin(an)*v,vz:30+Math.random()*90,life:0.5+Math.random()*0.5,max:1,s:3+Math.random()*5,c:col||'#e9cf96'});}}
@@ -291,26 +291,43 @@ function drawProp(o){
   else if(o.t==='palm'){const im=IMG[o.n];if(ok(im)){gSprite(im,o.x,o.y,26,o.a,o.w,o.w*im.naturalHeight/im.naturalWidth);unG();}}
   else if(o.t==='bb'){bb(IMG[o.n],o.x,o.y,0,o.w);}
 }
-let sandPat=null,hits=0,hitT=0;
+let sandPat=null,hits=0,hitT=0,frameNo=0;
+/* The ground never changes, so it is painted once into 1024-unit squares and each frame just lays the visible squares down.
+   (v0.0.2 repainted the sand, about 130 road strips, the town and every bush each frame: that was the choppiness.) */
+const CH=1024,chunks=new Map();
+function buildChunk(cx,cy){
+  const c=document.createElement('canvas');c.width=c.height=CH;const g=c.getContext('2d'),x0=cx*CH,y0=cy*CH,x1=x0+CH,y1=y0+CH;
+  const near=(x,y,m)=>x>x0-m&&x<x1+m&&y>y0-m&&y<y1+m;
+  g.setTransform(1,0,0,1,-x0,-y0);
+  if(!sandPat){sandPat=g.createPattern(IMG.sand,'repeat');try{sandPat.setTransform(new DOMMatrix().scaleSelf(0.5));}catch(_){}}
+  g.fillStyle=sandPat;g.fillRect(x0,y0,CH,CH);
+  const spr=(im,x,y,a,w,h)=>{if(!im)return;g.save();g.translate(x,y);g.rotate(a+Math.PI/2);g.drawImage(im,-w/2,-h/2,w,h);g.restore();};
+  for(const t of cityT)if(near(t.x,t.y,430))spr(soft(t.n),t.x,t.y,t.a,600,600);
+  for(let i=0;i<N;i++){const j=(i+1)%N,mx=(px[i]+px[j])/2,my=(py[i]+py[j])/2;if(!near(mx,my,280))continue;const town=inTown(i),im=town?IMG.road1:IMG.track,TW=town?375:340,k=im.naturalHeight/TW,seg=sl[i],vh=seg*k;let sy=im.naturalHeight-(cd[i]%TW)*k-vh;if(sy<0)sy=0;
+    g.save();g.translate(mx,my);g.rotate(Math.atan2(py[j]-py[i],px[j]-px[i])+Math.PI/2);
+    const e=town?Math.min(i-T0,T1-i):9;if(e<5){const t2=IMG.track,k2=t2.naturalHeight/340,vh2=seg*k2;let sy2=t2.naturalHeight-(cd[i]%340)*k2-vh2;if(sy2<0)sy2=0;g.drawImage(t2,0,sy2,t2.naturalWidth,vh2,-170,-seg*0.66,340,seg*1.32);g.globalAlpha=(e+1)/6;}
+    g.drawImage(im,0,sy,im.naturalWidth,vh,-TW/2,-seg*0.66,TW,seg*1.32);g.restore();}
+  for(const r of RAMPS)if(near(px[r],py[r],480))spr(IMG['pc-dune'],px[r],py[r],Math.atan2(ty[r],tx[r]),375,750);
+  if(near(px[0],py[0],200)){for(let k=0;k<10;k++){const o1=-HW+k*(HW*2/10),o2=o1+HW*2/10;for(let r=0;r<2;r++){const i=r,j=r+1;g.fillStyle=(k+r)%2?'#111':'#fff';g.beginPath();g.moveTo(px[i]+nx[i]*o1,py[i]+ny[i]*o1);g.lineTo(px[i]+nx[i]*o2,py[i]+ny[i]*o2);g.lineTo(px[j]+nx[j]*o2,py[j]+ny[j]*o2);g.lineTo(px[j]+nx[j]*o1,py[j]+ny[j]*o1);g.fill();}}}
+  for(const q of gprops){if(!near(q.x,q.y,90))continue;const im=IMG[q.n];if(q.car){const sp=SPR[q.n],f=sp.L/sp.ch;spr(im,q.x,q.y,q.a,im.naturalWidth*f,im.naturalHeight*f);}else spr(im,q.x,q.y,q.a,q.w,q.w*im.naturalHeight/im.naturalWidth);}
+  return c;}
+function getChunk(cx,cy,mayBuild){const key=cx+','+cy;let c=chunks.get(key);if(!c&&mayBuild){c=buildChunk(cx,cy);chunks.set(key,c);}if(c)c.t=frameNo;return c;}
+function drawGround(){frameNo++;
+  const m11=0.866*S*(cc-cs),m12=-0.866*S*(cs+cc),m21=0.5*S*(cc+cs),m22=0.5*S*(cc-cs),det=m11*m22-m12*m21;
+  let ax=1e9,ay=1e9,bx=-1e9,by=-1e9;for(const q of[[0,0],[W,0],[0,H],[W,H]]){const u=q[0]-cxS,v=q[1]-cyS,wx=camX+(m22*u-m12*v)/det,wy=camY+(-m21*u+m11*v)/det;if(wx<ax)ax=wx;if(wx>bx)bx=wx;if(wy<ay)ay=wy;if(wy>by)by=wy;}
+  let built=0;setG(0);
+  for(let cy=Math.floor(ay/CH);cy<=Math.floor(by/CH);cy++)for(let cx=Math.floor(ax/CH);cx<=Math.floor(bx/CH);cx++){const c=getChunk(cx,cy,built<1&&!chunks.has(cx+','+cy)?(built++,true):false);if(c)ctx.drawImage(c,cx*CH,cy*CH,CH+1,CH+1);}
+  unG();
+  if(!built&&state!=='title'&&player){for(const d of[45,90]){const i=(player.idx+d)%N,cx=Math.floor(px[i]/CH),cy=Math.floor(py[i]/CH);if(!chunks.has(cx+','+cy)){getChunk(cx,cy,true);break;}}}
+  if(chunks.size>14){let ok_=null,ot=1e18;for(const [k,c] of chunks){if(c.t<ot){ot=c.t;ok_=k;}}if(ok_)chunks.delete(ok_);}
+}
 function render(){
   ctx=ctx0;TD=DPR;cc=Math.cos(camA);cs=Math.sin(camA);cxS=W/2;cyS=H*cyF;unG();
   ctx.fillStyle='#d9b064';ctx.fillRect(0,0,W,H);
-  if(ok(IMG.sand)){if(!sandPat){sandPat=ctx.createPattern(IMG.sand,'repeat');try{sandPat.setTransform(new DOMMatrix().scaleSelf(0.5));}catch(_){}}setG(0);ctx.fillStyle=sandPat;const R=(W+H)/S*0.95;ctx.fillRect(camX-R,camY-R,2*R,2*R);unG();}
-  for(const c of cityT){if(onScr(P(c.x,c.y,0),470*S)){const im=soft(c.n);if(im)gSprite(im,c.x,c.y,0,c.a,600,600);}}unG();
-  if(!ok(IMG.track)||!ok(IMG.road1)){ringPath(0,N,HW,-HW);ctx.fillStyle='#b98c4c';ctx.fill('evenodd');ringPath(T0,T1,HW,-HW);ctx.fillStyle='#57534e';ctx.fill();}
-  else{const M=270*S;for(let i=0;i<N;i++){const j=(i+1)%N,mx=(px[i]+px[j])/2,my=(py[i]+py[j])/2;if(!onScr(P(mx,my,0),M))continue;const town=inTown(i),im=town?IMG.road1:IMG.track,TW=town?375:340,k=im.naturalHeight/TW,seg=sl[i],vh=seg*k;let sy=im.naturalHeight-(cd[i]%TW)*k-vh;if(sy<0)sy=0;
-      setG(0);ctx.translate(mx,my);ctx.rotate(Math.atan2(py[j]-py[i],px[j]-px[i])+Math.PI/2);
-      const e=town?Math.min(i-T0,T1-i):9;if(e<5){const t2=IMG.track,k2=t2.naturalHeight/340,vh2=seg*k2;let sy2=t2.naturalHeight-(cd[i]%340)*k2-vh2;if(sy2<0)sy2=0;ctx.drawImage(t2,0,sy2,t2.naturalWidth,vh2,-170,-seg*0.66,340,seg*1.32);ctx.globalAlpha=(e+1)/6;}
-      ctx.drawImage(im,0,sy,im.naturalWidth,vh,-TW/2,-seg*0.66,TW,seg*1.32);ctx.globalAlpha=1;}unG();}
-  // dune jumps: 1992's dune road piece, or a code wedge until it loads
-  for(const r of RAMPS){if(!onScr(P(px[r],py[r],0),520*S))continue;const im=IMG['pc-dune'];if(ok(im)){gSprite(im,px[r],py[r],0,Math.atan2(ty[r],tx[r]),375,750);unG();}
-    else{const b=r-RLEN,q=(i,s,z)=>P(px[i]+nx[i]*s*HW,py[i]+ny[i]*s*HW,z),a=q(b,1,0),c=q(b,-1,0),d=q(r,-1,RH),f=q(r,1,RH);ctx.fillStyle='#e9cb8c';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.lineTo(f[0],f[1]);ctx.closePath();ctx.fill();}}
-  // start line
-  for(let k=0;k<10;k++){const o1=-HW+k*(HW*2/10),o2=o1+HW*2/10;for(let r=0;r<2;r++){const i=r,j=r+1;ctx.fillStyle=(k+r)%2?'#111':'#fff';const a=P(px[i]+nx[i]*o1,py[i]+ny[i]*o1),b=P(px[i]+nx[i]*o2,py[i]+ny[i]*o2),c=P(px[j]+nx[j]*o2,py[j]+ny[j]*o2),d=P(px[j]+nx[j]*o1,py[j]+ny[j]*o1);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.fill();}}
+  if(artLoaded>=ART.length){drawGround();}
+  else{ringPath(0,N,HW,-HW);ctx.fillStyle='#b98c4c';ctx.fill('evenodd');ringPath(T0,T1,HW,-HW);ctx.fillStyle='#57534e';ctx.fill();}
   // tire marks
   ctx.lineWidth=3*S;ctx.lineCap='butt';for(const s of skids){const a=P(s[0],s[1],0);if(!onScr(a,40))continue;const b=P(s[2],s[3],0);ctx.strokeStyle=s[4]?'rgba(10,10,10,0.5)':'rgba(95,62,24,0.4)';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
-  // flat desert props (bushes, rocks, parked trucks)
-  for(const g of gprops){if(!onScr(P(g.x,g.y,0),90*S))continue;const im=IMG[g.n];if(!ok(im))continue;if(g.car){const sp=SPR[g.n],f=sp.L/sp.ch;gSprite(im,g.x,g.y,3,g.a,im.naturalWidth*f,im.naturalHeight*f);}else gSprite(im,g.x,g.y,0,g.a,g.w,g.w*im.naturalHeight/im.naturalWidth);}unG();
   // sorted objects
   const list=[];for(const o of props){if(onScr(P(o.x,o.y,0),130*S))list.push({o:o,k:depth(o.x,o.y)+(o.t==='arch'?40:0)});}
   if(state!=='title'){for(const q of cogs){if(!q.on)continue;if(onScr(P(q.x,q.y,0),30))list.push({o:{t:'cog',x:q.x,y:q.y,i:q.i},k:depth(q.x,q.y)});}
@@ -319,7 +336,7 @@ function render(){
   list.sort((a,b)=>a.k-b.k);for(const it of list)drawProp(it.o);unG();
   for(const p of parts){const q=P(p.x,p.y,p.z),im=IMG['puff'+(1+((p.s*10)|0)%4)];ctx.globalAlpha=clamp(p.life/p.max,0,1)*0.85;if(ok(im)){const w=p.s*S*5.5;ctx.drawImage(im,q[0]-w/2,q[1]-w/2,w,w);}else{ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(q[0],q[1],p.s*S,0,6.283);ctx.fill();}}ctx.globalAlpha=1;
   if(state!=='title')hud();
-  ctx.fillStyle='rgba(255,255,255,0.85)';ctx.font='10px "Courier New",monospace';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('1992 Desert Drift concept '+VERSION,W-6,H-4);
+  ctx.fillStyle='rgba(255,255,255,0.85)';ctx.font='10px "Courier New",monospace';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('1992 Desert Drift concept '+VERSION+' · '+Math.round(fpsA)+' fps',W-6,H-4);
 }
 function panel(x,y,w,h){ctx.fillStyle='rgba(0,0,0,0.72)';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#c8102e';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);}
 function hud(){
@@ -350,8 +367,8 @@ function preview(id,si){const pc=$(id),c2=pc.getContext('2d');c2.setTransform(1,
   ctx=sv[0];S=sv[1];camX=sv[2];camY=sv[3];cc=sv[4];cs=sv[5];cxS=sv[6];cyS=sv[7];TD=sv[8];}
 
 /* ---------- loop + input ---------- */
-let last=performance.now();
-function frame(now){const dt=Math.min(0.033,(now-last)/1000);last=now;update(dt);render();if(state==='title'){preview('pv0',0);preview('pv1',1);$('load').textContent=artLoaded<ART.length?'· loading art '+artLoaded+'/'+ART.length:'';}requestAnimationFrame(frame);}
+let last=performance.now(),fpsA=60;
+function frame(now){const raw=(now-last)/1000,dt=Math.min(0.05,raw);last=now;fpsA+=(1/Math.max(raw,0.001)-fpsA)*0.05;update(dt);render();if(state==='title'){preview('pv0',0);preview('pv1',1);$('load').textContent=artLoaded<ART.length?'· loading art '+artLoaded+'/'+ART.length:'';}requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'g',w:'g',W:'g',ArrowDown:'b',s:'b',S:'b',' ':'d',Shift:'d'};
 addEventListener('keydown',e=>{const k=KM[e.key];if(k){inp[k]=1;e.preventDefault();}if(e.key==='Escape'&&state!=='title')toTitle();});
