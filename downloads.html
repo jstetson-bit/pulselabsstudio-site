@@ -72,6 +72,22 @@
   #player audio { flex:3 1 280px; height:40px; }
   #player button { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:#fff; font-size:16px; cursor:pointer; }
   body.playing .wrap { padding-bottom:110px; }
+  /* A/B compare: two takes (or a take vs the real recording) in sync, loudness-matched, one tap flips */
+  .abp { border:2px solid var(--red); background:#000; color:#fff; border-radius:12px / 50%; padding:6px 12px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-width:44px; }
+  .abp.on { background:var(--red); }
+  .abp.real { border-color:var(--cyan); }
+  #cmp { position:fixed; left:0; right:0; bottom:0; z-index:51; background:#0d0d0f; border-top:2px solid var(--red); padding:10px 12px 12px; }
+  #cmp .crow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  #cmp .side { flex:1 1 140px; min-width:0; border:2px solid var(--line); border-radius:12px / 30%; padding:8px 10px; background:#000; color:#fff; font:inherit; text-align:left; cursor:pointer; }
+  #cmp .side.live { border-color:var(--red); box-shadow:0 0 0 2px var(--red) inset; }
+  #cmp .side b { font-size:22px; margin-right:6px; }
+  #cmp .side span { font-size:13px; color:var(--dim); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #cmp .cbtn { width:48px; height:48px; border-radius:50%; border:2px solid var(--red); background:#000; color:#fff; font-size:20px; cursor:pointer; flex:0 0 48px; }
+  #cmp input[type=range] { flex:1 1 200px; accent-color:#fff; }
+  #cmp .copts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; font-size:13px; color:var(--dim); }
+  #cmp .copts .abp { font-size:13px; padding:5px 10px; }
+  #cmp .ctime { font-variant-numeric:tabular-nums; font-size:13px; color:var(--dim); min-width:90px; text-align:right; }
+  body.comparing .wrap { padding-bottom:190px; }
   .hash { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--dim); word-break:break-all; }
   .notes { white-space:pre-wrap; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:14px; }
   .sys { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
@@ -175,6 +191,26 @@
   <div id="app" class="hidden"></div>
 </div>
 <div id="player" class="hidden" aria-label="Music player"><button id="pPrev" aria-label="Previous track">⏮</button><button id="pNext" aria-label="Next track">⏭</button><div class="ptitle" id="pTitle"></div><audio id="pAudio" controls preload="none"></audio><button id="pClose" aria-label="Stop and close the player">✕</button></div>
+<div id="cmp" class="hidden" aria-label="Compare two sounds">
+  <div class="crow">
+    <button class="cbtn" id="cPlay" aria-label="Play or pause both">▶</button>
+    <button class="side" id="cA" aria-label="Listen to A"><b>A</b><span id="cAName">pick a take</span></button>
+    <button class="side" id="cB" aria-label="Listen to B"><b>B</b><span id="cBName">pick a take</span></button>
+  </div>
+  <div class="crow" style="margin-top:8px">
+    <input type="range" id="cPos" min="0" max="1000" value="0" aria-label="Position (both play from here)">
+    <span class="ctime" id="cTime">0:00.0</span>
+  </div>
+  <div class="copts">
+    <button class="abp on" id="cMatch" aria-label="Match loudness of A and B">Same loudness</button>
+    <button class="abp" id="cBlind" aria-label="Hide which is which">Blind test</button>
+    <button class="abp" id="cLoop" aria-label="Loop the 4 seconds around here">Loop 4 s here</button>
+    <button class="abp real" id="cFile" aria-label="Put a sound file from this phone or PC on B">Your file on B</button>
+    <span id="cNote"></span>
+    <button class="abp" id="cClose" aria-label="Close compare" style="margin-left:auto">✕ Close</button>
+  </div>
+  <input type="file" id="cPick" accept="audio/*" class="hidden">
+</div>
 
 <div id="ticket" role="dialog" aria-modal="true"><div class="box">
   <h2 style="margin:0 0 4px">Report a problem</h2>
@@ -496,10 +532,11 @@
         var m = x.meta || {};
         return '<div class="track" data-qi="' + qi + '"><div class="trow">' + (qi >= 0 ? '<button class="playb" data-playi="' + qi + '" aria-label="Play">▶</button>' : '') +
           '<div style="flex:1"><div class="tname">' + esc(m.title || ('v' + x.version)) + '</div><div class="tsub">' + esc(stamp(m.date || x.releasedAt || x.releaseDate)) + (m.length ? ' · ' + esc(m.length) : '') + ' · ' + size(x.size) + '</div></div>' +
+          (x.b ? cmpButtons(x, list) : '') +
           (x.b ? '<button class="mini" data-dl="' + handle(x) + '">MP3</button>' : (x.sourceUrl ? '<a class="mini ghost" href="' + esc(x.sourceUrl) + '" target="_blank" rel="noopener">Archived</a>' : '')) + '</div>' +
           '<div class="tinfo">' + musicMeta(x).map(function (kv) { return '<span>' + esc(kv[0]) + '</span><b>' + esc(kv[1]) + '</b>'; }).join('') + '</div></div>';
       }).join('') + '</div>' + (p.description ? '<p>' + esc(p.description) + '</p>' : '') + '</div>';
-    markNow(); scrollTo(0, 0);
+    markNow(); markCmp(); scrollTo(0, 0);
   }
   var queue = [], playing = [], pIdx = -1, pUrl = null;
   var pBar = document.getElementById('player'), pAudio = document.getElementById('pAudio'), pTitle = document.getElementById('pTitle');
@@ -526,6 +563,147 @@
   document.getElementById('pPrev').onclick = function () { playAt(Math.max(0, pIdx - 1)); };
   function stopPlayer() { pAudio.pause(); pAudio.removeAttribute('src'); if (pUrl) { URL.revokeObjectURL(pUrl); pUrl = null; } pIdx = -1; pBar.classList.add('hidden'); document.body.classList.remove('playing'); markNow(); }
   document.getElementById('pClose').onclick = stopPlayer;
+
+  // ---------- compare: A/B two takes, or a take vs the real recording (x.0 in a set), in sync ----------
+  // Both sounds play at once from the same spot; one tap flips which one you hear (12 ms crossfade, no gap),
+  // so the only thing that changes is the sound. "Same loudness" levels them first, because louder always sounds better.
+  function realOf(x, list) {   // in a set, N.0 is the real / current sound; N.1+ are the made ones
+    var v = String(x.version || ''), m = v.match(/^(\d+)\.(\d+)$/); if (!m || m[2] === '0') return null;
+    var r = list.filter(function (y) { return y.b && String(y.version) === m[1] + '.0'; })[0];
+    return r || null;
+  }
+  function cmpButtons(x, list) {
+    var h = handle(x), r = realOf(x, list);
+    return (r ? '<button class="abp real" data-vsreal="' + h + '" data-real="' + handle(r) + '" aria-label="Compare with the real sound">vs real</button>' : '') +
+      '<button class="abp" data-cmp="A" data-ref="' + h + '" aria-label="Put this on A">A</button>' +
+      '<button class="abp" data-cmp="B" data-ref="' + h + '" aria-label="Put this on B">B</button>';
+  }
+  var cmpBar = document.getElementById('cmp'), AC = null, cmp = { A:null, B:null, live:'A', playing:false, t0:0, off:0, match:true, blind:false, swap:false, loop:null, nodes:null };
+  function ctx() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); return AC; }
+  function decode(buf) {
+    var ab = buf instanceof ArrayBuffer ? buf.slice(0) : buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+    return new Promise(function (ok, no) { ctx().decodeAudioData(ab, ok, no); });
+  }
+  function loud(ab) {   // RMS over the loud part (skips silence), in linear gain terms
+    var n = 0, sum = 0, step = Math.max(1, Math.floor(ab.length / 400000));
+    for (var c = 0; c < ab.numberOfChannels; c++) { var d = ab.getChannelData(c); for (var i = 0; i < d.length; i += step) { var v = d[i]; if (Math.abs(v) > 0.003) { sum += v * v; n++; } } }
+    return Math.sqrt(sum / Math.max(1, n)) || 1e-4;
+  }
+  function cmpName(side) {
+    var s = cmp[side]; if (!s) return 'pick a take';
+    if (cmp.blind) return 'hidden (blind test)';
+    return s.title;
+  }
+  function cmpDraw() {
+    document.getElementById('cAName').textContent = cmpName(cmp.swap ? 'B' : 'A');
+    document.getElementById('cBName').textContent = cmpName(cmp.swap ? 'A' : 'B');
+    document.getElementById('cA').classList.toggle('live', cmp.live === 'A');
+    document.getElementById('cB').classList.toggle('live', cmp.live === 'B');
+    document.getElementById('cPlay').textContent = cmp.playing ? '⏸' : '▶';
+    document.getElementById('cMatch').classList.toggle('on', cmp.match);
+    document.getElementById('cBlind').classList.toggle('on', cmp.blind);
+    document.getElementById('cBlind').textContent = cmp.blind ? 'Reveal' : 'Blind test';
+    document.getElementById('cLoop').classList.toggle('on', !!cmp.loop);
+    var note = '';
+    if (cmp.A && cmp.B && cmp.match) {
+      var la = loud(cmp.A.ab), lb = loud(cmp.B.ab), db = 20 * Math.log10(la / lb);
+      note = Math.abs(db) < 0.3 ? 'already the same loudness' : 'levelled: ' + (db > 0 ? 'A' : 'B') + ' turned down ' + Math.abs(db).toFixed(1) + ' dB';
+    }
+    document.getElementById('cNote').textContent = cmp.blind ? '' : note;
+  }
+  function gains() {
+    if (!cmp.A || !cmp.B || !cmp.match) return { A:1, B:1 };
+    var la = loud(cmp.A.ab), lb = loud(cmp.B.ab), q = Math.min(la, lb);
+    return { A:q / la, B:q / lb };
+  }
+  function dur() { return Math.max(cmp.A ? cmp.A.ab.duration : 0, cmp.B ? cmp.B.ab.duration : 0) || 0; }
+  function now() { return cmp.playing ? cmp.off + (ctx().currentTime - cmp.t0) : cmp.off; }
+  function stopNodes() { if (cmp.nodes) { ['A', 'B'].forEach(function (k) { var n = cmp.nodes[k]; if (n) { try { n.src.stop(); } catch (e) {} n.src.disconnect(); n.g.disconnect(); } }); cmp.nodes = null; } }
+  function startAt(t) {
+    stopNodes(); var c = ctx(), g = gains(); cmp.nodes = {};
+    ['A', 'B'].forEach(function (k) {
+      var s = cmp[k]; if (!s || t >= s.ab.duration) return;
+      var src = c.createBufferSource(), gn = c.createGain(); src.buffer = s.ab;
+      var on = (cmp.swap ? { A:'B', B:'A' }[cmp.live] : cmp.live) === k;
+      gn.gain.value = on ? g[k] : 0; src.connect(gn).connect(c.destination); src.start(0, t);
+      cmp.nodes[k] = { src:src, g:gn };
+    });
+    cmp.t0 = c.currentTime; cmp.off = t;
+  }
+  function flip(side) {
+    cmp.live = side; var g = gains(), c = ctx();
+    if (cmp.nodes) ['A', 'B'].forEach(function (k) {
+      var n = cmp.nodes[k]; if (!n) return; var on = (cmp.swap ? { A:'B', B:'A' }[cmp.live] : cmp.live) === k;
+      n.g.gain.cancelScheduledValues(c.currentTime); n.g.gain.setTargetAtTime(on ? g[k] : 0, c.currentTime, 0.004);
+    });
+    cmpDraw();
+  }
+  function cmpPlay() {
+    if (!cmp.A && !cmp.B) return;
+    if (cmp.playing) { cmp.off = now(); stopNodes(); cmp.playing = false; }
+    else { if (cmp.off >= dur() - 0.05) cmp.off = cmp.loop ? cmp.loop[0] : 0; ctx().resume(); startAt(cmp.off); cmp.playing = true; }
+    cmpDraw();
+  }
+  function seek(t) { t = Math.max(0, Math.min(dur(), t)); if (cmp.playing) startAt(t); else cmp.off = t; }
+  function fmt(t) { var m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); }
+  (function tick() {
+    if (cmp.playing) {
+      var t = now(), d = dur();
+      if (cmp.loop && t >= cmp.loop[1]) seek(cmp.loop[0]);
+      else if (t >= d) { stopNodes(); cmp.playing = false; cmp.off = d; cmpDraw(); }
+    }
+    if (!cmpBar.classList.contains('hidden')) {
+      var dd = dur(); document.getElementById('cTime').textContent = fmt(Math.min(now(), dd)) + ' / ' + fmt(dd);
+      if (document.activeElement !== document.getElementById('cPos')) document.getElementById('cPos').value = dd ? Math.round(1000 * Math.min(now(), dd) / dd) : 0;
+    }
+    requestAnimationFrame(tick);
+  })();
+  function cmpOpen() {
+    if (pIdx >= 0) stopPlayer();
+    cmpBar.classList.remove('hidden'); document.body.classList.add('comparing'); cmpDraw();
+  }
+  function cmpLoad(side, ref, title) {
+    cmpOpen(); document.getElementById(side === 'A' ? 'cAName' : 'cBName').textContent = 'Unlocking · ' + title;
+    return getBlob(ref).then(decode).then(function (ab) { return setSide(side, ab, title); })
+      .catch(function () { document.getElementById(side === 'A' ? 'cAName' : 'cBName').textContent = 'Could not open ' + title; });
+  }
+  function setSide(side, ab, title) {
+    var was = cmp.playing, t = now(); if (was) { stopNodes(); cmp.playing = false; }
+    cmp[side] = { ab:ab, title:title }; cmp.off = Math.min(t, dur());
+    if (was) { startAt(cmp.off); cmp.playing = true; }
+    cmpDraw(); markCmp();
+  }
+  function markCmp() {
+    Array.prototype.forEach.call(app.querySelectorAll('[data-cmp]'), function (b) {
+      var s = cmp[b.getAttribute('data-cmp')]; b.classList.toggle('on', !!(s && s.h === b.getAttribute('data-ref')));
+    });
+  }
+  function titleOf(h) { var x = refs[h]; return (x && x.meta && x.meta.title) || (x ? 'v' + x.version : h); }
+  function cmpClose() { stopNodes(); cmp.playing = false; cmp.off = 0; cmp.A = cmp.B = null; cmp.loop = null; cmp.blind = false; cmp.swap = false; cmpBar.classList.add('hidden'); document.body.classList.remove('comparing'); markCmp(); }
+  document.getElementById('cPlay').onclick = cmpPlay;
+  document.getElementById('cA').onclick = function () { flip('A'); };
+  document.getElementById('cB').onclick = function () { flip('B'); };
+  document.getElementById('cPos').oninput = function () { seek(dur() * this.value / 1000); };
+  document.getElementById('cMatch').onclick = function () { cmp.match = !cmp.match; if (cmp.playing) startAt(now()); cmpDraw(); };
+  document.getElementById('cBlind').onclick = function () {
+    if (!cmp.blind) { cmp.blind = true; cmp.swap = Math.random() < 0.5; }   // A and B are shuffled; your guesses stay honest
+    else { cmp.blind = false; var s = cmp.swap; cmp.swap = false; if (s) { var tmp = cmp.A; cmp.A = cmp.B; cmp.B = tmp; } }
+    if (cmp.playing) startAt(now()); cmpDraw();
+  };
+  document.getElementById('cLoop').onclick = function () { var t = now(); cmp.loop = cmp.loop ? null : [Math.max(0, t - 2), Math.min(dur(), Math.max(0, t - 2) + 4)]; cmpDraw(); };
+  document.getElementById('cFile').onclick = function () { document.getElementById('cPick').click(); };
+  document.getElementById('cPick').onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return; cmpOpen();
+    f.arrayBuffer().then(decode).then(function (ab) { setSide('B', ab, 'Your file · ' + f.name); }).catch(function () { document.getElementById('cBName').textContent = 'Could not play ' + f.name; });
+    this.value = '';
+  };
+  document.getElementById('cClose').onclick = cmpClose;
+  document.addEventListener('keydown', function (e) {
+    if (cmpBar.classList.contains('hidden') || /INPUT|TEXTAREA/.test((e.target.tagName || ''))) return;
+    if (e.key === 'a' || e.key === 'A' || e.key === '1') flip('A');
+    else if (e.key === 'b' || e.key === 'B' || e.key === '2') flip('B');
+    else if (e.key === ' ') { e.preventDefault(); cmpPlay(); }
+  });
 
   // ---------- tickets: a private GitHub repo, written straight from this page ----------
   // The key that may write there lives INSIDE the encrypted product list, so only signed-in people ever have it.
@@ -635,7 +813,15 @@
     var sn = e.target.closest('[data-stand]'); if (sn) { e.preventDefault(); sn.parentNode.nextElementSibling.classList.toggle('open'); return; }
     var nt = e.target.closest('[data-notes]'); if (nt) { document.getElementById(nt.getAttribute('data-notes')).classList.toggle('open'); return; }
     var rp = e.target.closest('[data-report]'); if (rp) return openTicket(rp.getAttribute('data-report'));
-    var pl = e.target.closest('[data-playi]'); if (pl) { playing = queue.slice(); return playAt(+pl.getAttribute('data-playi')); }
+    var vr = e.target.closest('[data-vsreal]'); if (vr) {
+      var a = vr.getAttribute('data-vsreal'), r = vr.getAttribute('data-real');
+      return Promise.all([cmpLoad('A', refs[r], 'Real · ' + titleOf(r)), cmpLoad('B', refs[a], titleOf(a))]).then(function () { if (cmp.A) cmp.A.h = r; if (cmp.B) cmp.B.h = a; markCmp(); flip('A'); });
+    }
+    var cm = e.target.closest('[data-cmp]'); if (cm) {
+      var side = cm.getAttribute('data-cmp'), h = cm.getAttribute('data-ref');
+      return cmpLoad(side, refs[h], titleOf(h)).then(function () { if (cmp[side]) { cmp[side].h = h; markCmp(); } });
+    }
+    var pl = e.target.closest('[data-playi]'); if (pl) { if (!cmpBar.classList.contains('hidden')) cmpClose(); playing = queue.slice(); return playAt(+pl.getAttribute('data-playi')); }
     var b = e.target.closest('[data-dl]'); if (b) return download(b);
     var sh = e.target.closest('[data-share]'); if (sh) return share(sh);
     var g = e.target.closest('[data-go]'); if (g) { saveScroll(); location.hash = g.getAttribute('data-go'); }
