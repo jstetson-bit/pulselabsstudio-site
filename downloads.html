@@ -93,6 +93,35 @@
   .mwin .mrow .n { width:28px; color:var(--dim); font-variant-numeric:tabular-nums; font-size:13px; }
   .mwin .mrow .t { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; }
   .mwin .mrow .l { color:var(--dim); font-size:13px; }
+  /* song blocks */
+  body.musicpage #player { display:none !important; }
+  .song { background:#0d0d0f; border:2px solid var(--line); margin:16px 0; padding:14px;
+    clip-path:polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
+  .song.now { border-color:var(--red); }
+  .song .shead { display:flex; gap:12px; align-items:center; }
+  .song .snum { flex:0 0 52px; height:52px; display:grid; place-items:center; background:var(--red); color:#fff; font-weight:900; font-size:28px;
+    clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); border:2px solid #fff; }
+  .song .stitle { font-weight:900; font-size:19px; color:#fff; line-height:1.2; }
+  .song .ssub { font-size:13px; color:var(--dim); }
+  .song .splayer { margin-top:12px; }
+  .song .sstate { font-size:13px; color:var(--cyan); min-height:18px; }
+  .song .strans, .song .srow { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+  .song .sb { min-width:44px; height:44px; border:2px solid var(--line); background:#000; color:#fff; font:inherit; font-weight:800; font-size:15px; cursor:pointer; border-radius:12px / 50%; padding:0 12px; }
+  .song .sb.big { min-width:60px; height:60px; font-size:24px; border-color:var(--red); }
+  .song .sb.on { border-color:var(--red); background:var(--red); }
+  .song .sb.dl { border-color:var(--red); margin-left:auto; }
+  .song .spos { display:flex; gap:8px; align-items:center; }
+  .song .spos input { flex:1; accent-color:#fff; }
+  .song .spos span { font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums; min-width:96px; text-align:right; }
+  .song .sopts { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:12px; }
+  .song .sopt label, .song .sopt summary { display:block; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--red); margin-bottom:4px; cursor:pointer; }
+  .song .shint { font-size:12px; color:var(--dim); margin-top:4px; }
+  .song .msel { width:100%; height:44px; background:#000; color:#fff; border:2px solid var(--red); border-radius:12px / 50%; padding:0 12px; font:inherit; font-weight:700; }
+  .song .srow .msel { flex:1; width:auto; }
+  .song.addown { border-style:dashed; border-color:var(--red); }
+  .vmode { display:flex; gap:8px; margin:6px 0 0; }
+  .vmode .sb { min-width:44px; height:40px; border:2px solid var(--line); background:#000; color:#fff; font:inherit; font-weight:800; font-size:14px; cursor:pointer; border-radius:12px / 50%; padding:0 14px; }
+  .vmode .sb.on { border-color:var(--red); background:var(--red); }
   .mwin .mset { padding:10px 4px 4px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--red); }
   .mwin .msel { flex:1; min-width:180px; height:42px; background:#000; color:#fff; border:2px solid var(--red); border-radius:12px / 50%; padding:0 12px; font:inherit; font-weight:700; }
   .mwin .mrow .dl { border:2px solid var(--red); background:#000; color:#fff; border-radius:12px / 50%; padding:4px 10px; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
@@ -305,7 +334,7 @@
   }
   function loadVault() { return fetch('vault/vault.json', { cache:'no-cache' }).then(function (r) { if (!r.ok) throw new Error('novault'); return r.json(); }); }
   function unlockWith(mk) { return open(mk, b64(vault.manifest)).then(function (pt) { MK = mk; manifest = JSON.parse(dec.decode(pt)); }); }
-  function getBlob(ref) {   // ref = { b: file name, k: that file's own key }
+  function getBlob(ref) { if (ref.localBuf) return Promise.resolve(ref.localBuf);   // ref = { b: file name, k: that file's own key }
     if (!blobCache[ref.b]) blobCache[ref.b] = fetch('v/' + ref.b).then(function (r) { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); })
       .then(function (buf) { return open(b64(ref.k), buf); });
     return blobCache[ref.b];
@@ -391,6 +420,7 @@
   addEventListener('hashchange', route);
 
   function viewShelves() {
+    document.body.classList.remove('musicpage');
     var w = manifest.watcher;
     app.innerHTML = alertBar() + '<h1>Downloads</h1><p class="sub">Pick a shelf. Last updated ' + (w && w.ok ? when(w.ok) : when(manifest.updated)) + '.</p><div class="grid jumpin">' +
       SHELVES.map(function (s) {
@@ -410,8 +440,11 @@
           queue.push({ ref: x, set: p.name, title: p.name + ' · ' + ((x.meta && x.meta.title) || ('v' + x.version)) });
         });
       });
-      top = queue.length ? musicWindow() : '';
+      app.innerHTML = alertBar() + '<div class="titlerow"><button class="back" data-go="" aria-label="Back">↶</button><h1>' + s.title + '</h1></div>' +
+        '<div id="songs" class="jumpin">' + songBlocks() + '</div>';
+      document.body.classList.add('musicpage'); mwDraw(); restoreScroll(s.id); return;
     }
+    document.body.classList.remove('musicpage');
     app.innerHTML = alertBar() + '<div class="titlerow"><button class="back" data-go="" aria-label="Back">↶</button><h1>' + s.title + '</h1></div>' + top +
       '<div class="grid jumpin">' + (list.length ? list.map(function (p) {
         var d = dlFor(p, s.id), shot = (p.shots || [])[0];
@@ -507,6 +540,7 @@
   }
   function latestOf(p) { var seen = {}, out = []; (p.downloads || []).forEach(function (d) { if (!seen[d.platform]) { seen[d.platform] = 1; out.push(d); } }); return out; }
   function viewProduct(s, pid) {
+    document.body.classList.remove('musicpage');
     var p = (manifest.products || []).filter(function (x) { return x.id === pid; })[0];
     if (!p) return viewShelf(s);
     if (s.id === 'music') return viewMusic(s, p);
@@ -558,21 +592,12 @@
     return out;
   }
   function viewMusic(s, p) {
-    var list = (p.downloads || []).filter(function (x) { return x.platform === 'music'; });
-    queue = list.filter(function (x) { return x.b; }).map(function (x) { return { ref: x, title: p.name + ' · ' + ((x.meta && x.meta.title) || ('v' + x.version)) }; });
+    var list = (p.downloads || []).filter(function (x) { return x.platform === 'music' && x.b; });
+    queue = list.map(function (x) { return { ref: x, set: p.name, title: p.name + ' · ' + ((x.meta && x.meta.title) || ('v' + x.version)) }; });
     app.innerHTML = alertBar() + '<div class="jumpin"><div class="titlerow"><button class="back" data-go="' + s.id + '" aria-label="Back">↶</button><div><h1 style="margin:0">' + esc(p.name) + '</h1>' +
       '<div class="purpose">' + esc(p.purpose || 'Music made on the farm.') + '</div></div></div>' +
-      (queue.length ? musicWindow() : '') +
-      '<div class="tracks">' + list.map(function (x) {
-        var qi = -1; queue.forEach(function (q, i) { if (q.ref === x) qi = i; });
-        var m = x.meta || {};
-        return '<div class="track" data-qi="' + qi + '"><div class="trow">' + (qi >= 0 ? '<button class="playb" data-playi="' + qi + '" aria-label="Play">▶</button>' : '') +
-          '<div style="flex:1"><div class="tname">' + esc(m.title || ('v' + x.version)) + '</div><div class="tsub">' + esc(stamp(m.date || x.releasedAt || x.releaseDate)) + (m.length ? ' · ' + esc(m.length) : '') + ' · ' + size(x.size) + '</div></div>' +
-          (x.b ? cmpButtons(x, list) : '') +
-          (x.b ? '<button class="mini" data-dl="' + handle(x) + '">MP3</button>' : (x.sourceUrl ? '<a class="mini ghost" href="' + esc(x.sourceUrl) + '" target="_blank" rel="noopener">Archived</a>' : '')) + '</div>' +
-          '<div class="tinfo">' + musicMeta(x).map(function (kv) { return '<span>' + esc(kv[0]) + '</span><b>' + esc(kv[1]) + '</b>'; }).join('') + '</div></div>';
-      }).join('') + '</div>' + (p.description ? '<p>' + esc(p.description) + '</p>' : '') + '</div>';
-    markNow(); markCmp(); mwDraw(); scrollTo(0, 0);
+      '<div id="songs">' + songBlocks() + '</div>' + (p.description ? '<p>' + esc(p.description) + '</p>' : '') + '</div>';
+    document.body.classList.add('musicpage'); mwDraw(); scrollTo(0, 0);
   }
   var queue = [], playing = [], pIdx = -1, pUrl = null;
   var pBar = document.getElementById('player'), pAudio = document.getElementById('pAudio'), pTitle = document.getElementById('pTitle');
@@ -618,104 +643,145 @@
   var ERAS = {}, ERA_ORDER = [];
   ERA_LIST.forEach(function (e) { ERAS[e[0]] = e[1]; ERA_ORDER.push(e[0]); });
   var speeds = [1, 1.25, 1.5, 2, 0.75], mwState = '';
-  function musicWindow() {
-    return '<div class="mwin" id="mwin"><div class="mnow" id="mwNow">Pick a song below, or press play</div><div class="mstate" id="mwState"></div>' +
-      '<div class="mtrans">' +
-        '<button class="mb" data-mw="prev" aria-label="Previous song">⏮</button>' +
-        '<button class="mb" data-mw="back" aria-label="Back 10 seconds">↺ 10</button>' +
-        '<button class="mb big" data-mw="play" id="mwPlay" aria-label="Play or pause">▶</button>' +
-        '<button class="mb" data-mw="fwd" aria-label="Forward 10 seconds">10 ↻</button>' +
-        '<button class="mb" data-mw="next" aria-label="Next song">⏭</button>' +
-        '<button class="mb" data-mw="loop" id="mwLoop" aria-label="Loop">🔁 Off</button>' +
-        '<button class="mb" data-mw="speed" id="mwSpeed" aria-label="Speed">1×</button>' +
-      '</div>' +
-      '<div class="mpos"><input type="range" id="mwPos" min="0" max="1000" value="0" aria-label="Position"><span id="mwTime">0:00 / 0:00</span></div>' +
-      '<div class="meras"><label for="mwEra" class="count" style="align-self:center">Now playing as</label><select id="mwEra" class="msel" aria-label="Now playing as"></select></div>' +
-      '<div class="mlist">' + queue.map(function (q, i) {
-        var m = q.ref.meta || {}, head = (q.set && (i === 0 || queue[i - 1].set !== q.set)) ? '<div class="mset">' + esc(q.set) + '</div>' : '';
-        return head + '<div class="mrow" data-mwi="' + i + '"><span class="n">' + esc(q.ref.version || i + 1) + '</span><span class="t">' + esc(m.title || ('v' + q.ref.version)) +
-          (m.era ? ' · ' + esc(ERAS[m.era] || m.eraName || m.era) : '') + '</span><span class="l">' + esc(m.length || '') + '</span>' +
-          '<button class="dl" data-dl="' + handle(q.ref) + '" aria-label="Download MP3">MP3</button></div>';
-      }).join('') + '</div></div>';
-  }
-  function mwq(id) { return document.getElementById(id); }
+  // ---------- song blocks: every song is its own block - big red number, title, its own player, then its options ----------
+  function fmtT(x) { x = Math.max(0, x || 0); var m = Math.floor(x / 60), s = Math.floor(x % 60); return m + ':' + (s < 10 ? '0' : '') + s; }
+  function parseLen(s) { if (!s) return 0; var p = String(s).split(':'); return p.length === 2 ? (+p[0]) * 60 + parseFloat(p[1]) : parseFloat(s) || 0; }
   function songKey(ref) { var v = String(ref.version || ''); return v.split('.')[0]; }
-  function mwDraw() {
-    if (!mwq('mwin')) return;
-    var t = playing[pIdx], playingHere = t && queue.some(function (q) { return q.ref === t.ref; });
-    mwq('mwNow').textContent = playingHere ? ((t.ref.meta && t.ref.meta.title) || ('v' + t.ref.version)) : 'Pick a song below, or press play';
-    mwq('mwState').textContent = mwState;
-    mwq('mwPlay').textContent = (playingHere && !pAudio.paused) ? '⏸' : '▶';
-    mwq('mwLoop').textContent = loopMode === 'one' ? '🔂 This song' : loopMode === 'all' ? '🔁 All' : '🔁 Off';
-    mwq('mwLoop').classList.toggle('on', loopMode !== 'off');
-    mwq('mwSpeed').textContent = pAudio.playbackRate + '×'; mwq('mwSpeed').classList.toggle('on', pAudio.playbackRate !== 1);
-    Array.prototype.forEach.call(document.querySelectorAll('.mwin .mrow'), function (r) { var q = queue[+r.getAttribute('data-mwi')]; r.classList.toggle('now', !!(playingHere && q && q.ref === t.ref)); });
-    // era switch: the same song made in other styles (same song number, meta.era set)
-    // "Now playing as": every system; the ones this song has been made in are pickable, the rest say "not made yet".
-    // Same song = same set and same song number (the part before the dot); its era is meta.era (none = Modern).
-    var sel = mwq('mwEra'), have = {}, curEra = 'modern', cur = null;
-    if (playingHere) {
-      cur = queue.filter(function (z) { return z.ref === t.ref; })[0];
-      curEra = (t.ref.meta && t.ref.meta.era) || 'modern';
-      queue.forEach(function (q, i) {
-        if (q.set === cur.set && songKey(q.ref) === songKey(t.ref) && q.ref.meta && q.ref.meta.era) have[q.ref.meta.era] = i;
-      });
-      have[curEra] = queue.indexOf(cur);
-    }
-    var extra = Object.keys(have).filter(function (e) { return !(e in ERAS); });
-    sel.innerHTML = ERA_LIST.concat(extra.map(function (e) { return [e, e]; })).map(function (e) {
-      var ok = e[0] in have;
-      return '<option value="' + esc(e[0]) + '"' + (ok ? '' : ' disabled') + (e[0] === curEra ? ' selected' : '') + '>' + esc(e[1]) + (ok || !playingHere ? '' : ' · not made yet') + '</option>';
+  function eraSibs(i) {   // the same song made in other systems: same set, same song number, meta.era set
+    var q = queue[i], have = {}; if (!q) return have;
+    have[(q.ref.meta && q.ref.meta.era) || 'modern'] = i;
+    queue.forEach(function (z, j) { if (z.set === q.set && songKey(z.ref) === songKey(q.ref) && z.ref.meta && z.ref.meta.era && !(z.ref.meta.era in have)) have[z.ref.meta.era] = j; });
+    return have;
+  }
+  function songBlock(q, i) {
+    var m = q.ref.meta || {}, have = eraSibs(i), cur = m.era || 'modern';
+    var eraOpts = ERA_LIST.concat(Object.keys(have).filter(function (e) { return !(e in ERAS); }).map(function (e) { return [e, m.eraName || e]; })).map(function (e) {
+      var ok = e[0] in have; return '<option value="' + esc(e[0]) + '"' + (ok ? '' : ' disabled') + (e[0] === cur ? ' selected' : '') + '>' + esc(e[1]) + (ok ? '' : ' · not made yet') + '</option>';
     }).join('');
-    sel.disabled = !playingHere;
-    sel.onchange = function () {
-      var j = have[sel.value]; if (j == null || !playing[pIdx] || queue[j].ref === playing[pIdx].ref) return;
-      var frac = pAudio.duration ? pAudio.currentTime / pAudio.duration : 0, len = parseLen(queue[j].ref.meta && queue[j].ref.meta.length);
-      mwStart(j, len ? frac * len : pAudio.currentTime);   // same spot in the song, new system
-    };
+    var others = queue.map(function (z, j) { return j === i ? '' : '<option value="' + j + '">' + esc((j + 1) + '. ' + ((z.ref.meta && z.ref.meta.title) || ('v' + z.ref.version)) + (z.set ? ' (' + z.set + ')' : '')) + '</option>'; }).join('');
+    var facts = q.ref.local ? [['File', q.ref.file], ['Where', 'Only on this device. Nothing is uploaded.']] : musicMeta(q.ref);
+    return '<section class="song" id="song-' + i + '" data-si="' + i + '">' +
+      '<div class="shead"><span class="snum">' + (q.ref.local ? '★' : (i + 1)) + '</span><div class="sht"><div class="stitle">' + esc(m.title || ('v' + q.ref.version)) + '</div>' +
+        '<div class="ssub">' + esc([q.set, q.ref.version ? 'v' + q.ref.version : '', m.length, m.era ? (ERAS[m.era] || m.era) : ''].filter(Boolean).join(' · ')) + '</div></div></div>' +
+      '<div class="splayer">' +
+        '<div class="sstate" data-st="' + i + '"></div>' +
+        '<div class="strans">' +
+          '<button class="sb big" data-sp="play" data-si="' + i + '" aria-label="Play or pause">▶</button>' +
+          '<button class="sb" data-sp="back" data-si="' + i + '" aria-label="Back 10 seconds">↺ 10</button>' +
+          '<button class="sb" data-sp="fwd" data-si="' + i + '" aria-label="Forward 10 seconds">10 ↻</button>' +
+          '<button class="sb" data-sp="loop" data-si="' + i + '" aria-label="Loop">🔁 Off</button>' +
+          '<button class="sb" data-sp="speed" data-si="' + i + '" aria-label="Speed">1×</button>' +
+          (q.ref.local ? '' : '<button class="sb dl" data-dl="' + handle(q.ref) + '" aria-label="Download MP3">⬇ MP3</button>') +
+        '</div>' +
+        '<div class="spos"><input type="range" min="0" max="1000" value="0" data-pos="' + i + '" aria-label="Position"><span data-tm="' + i + '">0:00 / ' + esc(m.length || '0:00') + '</span></div>' +
+      '</div>' +
+      '<div class="sopts">' +
+        '<div class="sopt"><label>Now playing as</label><select class="msel" data-era="' + i + '" aria-label="Now playing as">' + eraOpts + '</select>' +
+          '<div class="shint">The same song in another console\'s sound. Greyed ones aren\'t made yet. Switching keeps your spot.</div></div>' +
+        (others ? '<div class="sopt"><label>Compare</label><div class="srow"><select class="msel" data-cmpwith="' + i + '" aria-label="Compare with">' + others + '</select>' +
+          '<button class="sb" data-sp="ab" data-si="' + i + '">A / B</button></div>' +
+          '<div class="shint">Plays this song (A) and the one you pick (B) together at the same loudness; tap A or B to flip and hear only the difference.</div></div>' : '') +
+        '<details class="sopt"><summary>How it was made</summary><div class="tinfo">' + facts.map(function (kv) { return '<span>' + esc(kv[0]) + '</span><b>' + esc(kv[1]) + '</b>'; }).join('') + '</div></details>' +
+      '</div></section>';
+  }
+  var viewMode = 'blocks', oneSel = 0;
+  try { viewMode = localStorage.getItem('pls.musicView') || 'blocks'; } catch (e) {}
+  function songBlocks() {
+    var head = '<div class="vmode"><button class="sb' + (viewMode === 'blocks' ? ' on' : '') + '" data-vmode="blocks">▦ Song blocks</button>' +
+      '<button class="sb' + (viewMode === 'one' ? ' on' : '') + '" data-vmode="one">▶ One player</button></div>';
+    if (viewMode === 'one' && queue.length) {
+      if (oneSel >= queue.length) oneSel = 0;
+      var pick = '<select class="msel songpick" id="songPick" aria-label="Pick a song">' + queue.map(function (z, j) {
+        return '<option value="' + j + '"' + (j === oneSel ? ' selected' : '') + '>' + esc((z.ref.local ? '★ ' : (j + 1) + '. ') + titleOfRef(z.ref) + (z.set ? ' · ' + z.set : '')) + '</option>';
+      }).join('') + '</select>';
+      return head + ownBlock() + songBlock(queue[oneSel], oneSel).replace('<div class="splayer">', '<div class="sopt" style="margin-top:12px"><label>Song</label>' + pick + '</div><div class="splayer">');
+    }
+    return head + ownBlock() + queue.map(songBlock).join('');
+  }
+  function ownBlock() {
+    return '<section class="song addown"><div class="shead"><span class="snum">+</span><div class="sht"><div class="stitle">Play your own file</div>' +
+      '<div class="ssub">MP3, WAV, OGG, M4A, FLAC from this phone or PC. It plays here only; nothing is uploaded.</div></div></div>' +
+      '<div class="strans"><button class="sb big" id="ownPick" aria-label="Pick a sound file">📂</button><span class="shint" style="align-self:center">Pick a file and it becomes block ★ at the top, with the same player and Compare.</span></div>' +
+      '<input type="file" id="ownFile" accept="audio/*" class="hidden"></section>';
+  }
+  function musicWindow() { return songBlocks(); }   // old name, same job
+  function activeIdx() { var t = playing[pIdx]; if (!t) return -1; for (var i = 0; i < queue.length; i++) if (queue[i].ref === t.ref) return i; return -1; }
+  function mwDraw() {
+    var a = activeIdx();
+    Array.prototype.forEach.call(app.querySelectorAll('.song[data-si]'), function (el) {
+      var i = +el.getAttribute('data-si'), on = i === a;
+      el.classList.toggle('now', on);
+      var pb = el.querySelector('[data-sp=play]'); if (pb) pb.textContent = (on && !pAudio.paused) ? '⏸' : '▶';
+      var st = el.querySelector('[data-st]'); if (st) st.textContent = on ? mwState : '';
+      var lp = el.querySelector('[data-sp=loop]'); if (lp) { lp.textContent = loopMode === 'one' ? '🔂 This song' : loopMode === 'all' ? '🔁 All' : '🔁 Off'; lp.classList.toggle('on', loopMode !== 'off'); }
+      var sp = el.querySelector('[data-sp=speed]'); if (sp) { sp.textContent = (on ? pAudio.playbackRate : 1) + '×'; sp.classList.toggle('on', on && pAudio.playbackRate !== 1); }
+    });
   }
   function mwTick() {
-    if (mwq('mwin')) {
-      var d = pAudio.duration || 0, c = pAudio.currentTime || 0;
-      function f(x) { x = Math.max(0, x || 0); var m = Math.floor(x / 60), s = Math.floor(x % 60); return m + ':' + (s < 10 ? '0' : '') + s; }
-      mwq('mwTime').textContent = f(c) + ' / ' + f(d);
-      if (document.activeElement !== mwq('mwPos')) mwq('mwPos').value = d ? Math.round(1000 * c / d) : 0;
+    var a = activeIdx();
+    if (a >= 0) {
+      var d = pAudio.duration || 0, c = pAudio.currentTime || 0, pos = app.querySelector('[data-pos="' + a + '"]'), tm = app.querySelector('[data-tm="' + a + '"]');
+      if (tm) tm.textContent = fmtT(c) + ' / ' + fmtT(d);
+      if (pos && document.activeElement !== pos) pos.value = d ? Math.round(1000 * c / d) : 0;
     }
     requestAnimationFrame(mwTick);
   }
   mwTick();
-  ['play', 'pause', 'ratechange', 'loadedmetadata'].forEach(function (ev) { pAudio.addEventListener(ev, function () { if (ev === 'play' || ev === 'playing') mwState = ''; mwDraw(); }); });
+  ['play', 'pause', 'ratechange', 'loadedmetadata'].forEach(function (ev) { pAudio.addEventListener(ev, function () { if (ev === 'play') mwState = ''; mwDraw(); }); });
   pAudio.addEventListener('waiting', function () { mwState = 'Buffering…'; mwDraw(); });
   pAudio.addEventListener('playing', function () { mwState = ''; mwDraw(); });
   function mwStart(i, at) {
     if (!cmpBar.classList.contains('hidden')) cmpClose();
-    playing = queue.slice(); mwState = 'Buffering…'; mwDraw();
     var rate = pAudio.playbackRate;
-    playAt(i);
-    if (at) pAudio.addEventListener('loadedmetadata', function once() { pAudio.removeEventListener('loadedmetadata', once); pAudio.currentTime = Math.min(at, (pAudio.duration || at) - 0.05); }, false);
-    pAudio.addEventListener('loadedmetadata', function once2() { pAudio.removeEventListener('loadedmetadata', once2); pAudio.playbackRate = rate; }, false);
+    playing = queue.slice(); mwState = 'Buffering…'; oneSel = i;
+    playAt(i); mwDraw();
+    pAudio.addEventListener('loadedmetadata', function once() {
+      pAudio.removeEventListener('loadedmetadata', once);
+      if (at) pAudio.currentTime = Math.min(at, (pAudio.duration || at) - 0.05);
+      pAudio.playbackRate = rate;
+    });
   }
   function mwClick(e) {
-    var dl = e.target.closest('.mwin [data-dl]'); if (dl) return false;
-    var era = e.target.closest('[data-era]'); if (era) {
-      var cur = playing[pIdx], frac = pAudio.duration ? pAudio.currentTime / pAudio.duration : 0, j = +era.getAttribute('data-era');
-      if (cur && queue[j].ref === cur.ref) return true;
-      var tgt = queue[j], len = parseLen(tgt.ref.meta && tgt.ref.meta.length);
-      mwStart(j, len ? frac * len : pAudio.currentTime); return true;   // same spot in the song, new style
-    }
-    var row = e.target.closest('.mwin .mrow'); if (row) { mwStart(+row.getAttribute('data-mwi')); return true; }
-    var b = e.target.closest('[data-mw]'); if (!b) return false;
-    var a = b.getAttribute('data-mw'), t = playing[pIdx], here = t && queue.some(function (q) { return q.ref === t.ref; });
-    if (a === 'play') { if (!here) mwStart(0); else if (pAudio.paused) pAudio.play(); else pAudio.pause(); }
-    else if (a === 'prev') { if (here && pAudio.currentTime > 3) pAudio.currentTime = 0; else if (here) playAt(Math.max(0, pIdx - 1)); }
-    else if (a === 'next') { if (here) playAt(pIdx + 1 < playing.length ? pIdx + 1 : (loopMode === 'all' ? 0 : pIdx)); }
+    var b = e.target.closest('[data-sp]'); if (!b) return false;
+    var a = b.getAttribute('data-sp'), i = +b.getAttribute('data-si'), here = activeIdx() === i;
+    if (a === 'play') { if (!here) mwStart(i); else if (pAudio.paused) pAudio.play(); else pAudio.pause(); }
     else if (a === 'back') { if (here) pAudio.currentTime = Math.max(0, pAudio.currentTime - 10); }
     else if (a === 'fwd') { if (here) pAudio.currentTime = Math.min((pAudio.duration || 0) - 0.1, pAudio.currentTime + 10); }
     else if (a === 'loop') pLoop.onclick();
-    else if (a === 'speed') { pAudio.playbackRate = speeds[(speeds.indexOf(pAudio.playbackRate) + 1) % speeds.length]; }
+    else if (a === 'speed') { if (!here) return true; pAudio.playbackRate = speeds[(speeds.indexOf(pAudio.playbackRate) + 1) % speeds.length]; }
+    else if (a === 'ab') {
+      var sel = app.querySelector('[data-cmpwith="' + i + '"]'), j = +sel.value;
+      Promise.all([cmpLoad('A', queue[i].ref, (i + 1) + '. ' + titleOfRef(queue[i].ref)), cmpLoad('B', queue[j].ref, (j + 1) + '. ' + titleOfRef(queue[j].ref))]).then(function () { flip('A'); });
+    }
     mwDraw(); return true;
   }
-  function parseLen(s) { if (!s) return 0; var p = String(s).split(':'); return p.length === 2 ? (+p[0]) * 60 + parseFloat(p[1]) : parseFloat(s) || 0; }
+  function reSongs() { var w = app.querySelector('#songs'); if (w) { w.innerHTML = songBlocks(); mwDraw(); } }
+  function titleOfRef(r) { return (r.meta && r.meta.title) || ('v' + r.version); }
+  app.addEventListener('change', function (e) {
+    var es = e.target.closest('[data-era]'); if (es && es.tagName === 'SELECT') {
+      var i = +es.getAttribute('data-era'), have = eraSibs(i), j = have[es.value];
+      if (j == null || j === i) return;
+      var a = activeIdx(), frac = (a >= 0 && pAudio.duration) ? pAudio.currentTime / pAudio.duration : 0, len = parseLen(queue[j].ref.meta && queue[j].ref.meta.length);
+      mwStart(j, a >= 0 ? (len ? frac * len : pAudio.currentTime) : 0);   // same spot, other console
+      if (viewMode === 'one') { oneSel = j; reSongs(); }
+      else { es.value = (queue[i].ref.meta && queue[i].ref.meta.era) || 'modern'; var el = document.getElementById('song-' + j); if (el) el.scrollIntoView({ block:'start', behavior:'smooth' }); }
+      return;
+    }
+    if (e.target.id === 'songPick') { oneSel = +e.target.value; reSongs(); mwStart(oneSel); return; }
+    var pos = e.target.closest('[data-pos]'); if (pos && +pos.getAttribute('data-pos') === activeIdx() && pAudio.duration) pAudio.currentTime = pAudio.duration * pos.value / 1000;
+    if (e.target.id === 'ownFile') {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      f.arrayBuffer().then(function (buf) {
+        var ref = { local:true, localBuf:buf, b:null, file:f.name, version:'', meta:{ title:f.name, length:'' } };
+        queue.unshift({ ref:ref, set:'Your file', title:'Your file · ' + f.name });
+        oneSel = 0;   // re-number: rebuild all blocks so indexes stay right
+        var wrap = app.querySelector('#songs'); if (wrap) wrap.innerHTML = songBlocks();
+        mwStart(0);
+      });
+      e.target.value = '';
+    }
+  });
+  app.addEventListener('input', function (e) { var pos = e.target.closest('[data-pos]'); if (pos && +pos.getAttribute('data-pos') === activeIdx() && pAudio.duration) pAudio.currentTime = pAudio.duration * pos.value / 1000; });
   pAudio.preservesPitch = true;   // 2x stays in key
   pAudio.addEventListener('ended', function () {
     if (pIdx + 1 < playing.length) playAt(pIdx + 1);
@@ -983,6 +1049,8 @@
       var side = cm.getAttribute('data-cmp'), h = cm.getAttribute('data-ref');
       return cmpLoad(side, refs[h], titleOf(h)).then(function () { if (cmp[side]) { cmp[side].h = h; markCmp(); } });
     }
+    var vm = e.target.closest('[data-vmode]'); if (vm) { viewMode = vm.getAttribute('data-vmode'); try { localStorage.setItem('pls.musicView', viewMode); } catch (x) {} reSongs(); return; }
+    if (e.target.closest('#ownPick')) { document.getElementById('ownFile').click(); return; }
     if (mwClick(e)) return;
     var tn = e.target.closest('.track .tname'); if (tn) { var row = tn.closest('.track'), qi = +row.getAttribute('data-qi'); if (qi >= 0) { if (!cmpBar.classList.contains('hidden')) cmpClose(); playing = queue.slice(); return playAt(qi); } }
     var pl = e.target.closest('[data-playi]'); if (pl) { if (!cmpBar.classList.contains('hidden')) cmpClose(); playing = queue.slice(); return playAt(+pl.getAttribute('data-playi')); }
