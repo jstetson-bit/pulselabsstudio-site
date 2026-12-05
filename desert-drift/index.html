@@ -30,7 +30,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="title">
   <h1>1992</h1>
   <h2>DESERT DRIFT</h2>
-  <div class="ver">concept v0.0.5 <span id="load"></span></div>
+  <div class="ver">concept v0.0.6 <span id="load"></span></div>
   <div class="cards">
     <button class="card" data-v="0"><canvas id="pv0" width="268" height="192"></canvas>HUMVEE<small>The 1992 Humvee. It drives itself, you steer.</small></button>
     <button class="card" data-v="1"><canvas id="pv1" width="268" height="192"></canvas>BAJA BUGGY<small>Stand-in, drawn in code. Gas, steer, drift.</small></button>
@@ -70,7 +70,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 
 <script>
 "use strict";
-const VERSION="v0.0.5";
+const VERSION="v0.0.6";
 const cv=document.getElementById('c'),ctx0=cv.getContext('2d');
 let ctx=ctx0,W=0,H=0,S=1,ox=0,oy=0,DPR=1,U=1;
 function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(1.5,window.devicePixelRatio||1);const cap=Math.sqrt(2300000/(W*H));if(DPR>cap)DPR=Math.max(0.75,cap);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
@@ -185,7 +185,7 @@ const drag={px:null,x0:0,n:0};
 const inp={l:0,r:0,g:0,d:0};
 const RSPEC={name:'RIVAL',acc:165,drag:0.6,offDrag:1.0,turn:2.4,grip:7,L:56,Wd:28};
 function makeCar(kind,slot,isP){const i=(N-12-Math.floor(slot/2)*13+N)%N,lat=(slot%2?1:-1)*30;
-  const c={x:px[i]+nx[i]*lat,y:py[i]+ny[i]*lat,a:Math.atan2(ty[i],tx[i]),vx:0,vy:0,z:0,vz:0,idx:i,lap:0,off:false,player:isP,steer:0,gas:0,hand:0,lane:lat*0.7,skill:0.93+slot*0.02,done:false,vl:0,vf:0,stuck:0,wl:null,bob:0};
+  const c={x:px[i]+nx[i]*lat,y:py[i]+ny[i]*lat,a:Math.atan2(ty[i],tx[i]),vx:0,vy:0,z:0,vz:0,idx:i,lap:0,off:false,player:isP,steer:0,gas:0,hand:0,lane:lat*0.7,skill:0.93+slot*0.02,done:false,vl:0,vf:0,stuck:0,wl:null,bob:0,klat:0,cd:0,shove:0};
   if(kind==='rail'){c.rail=true;c.spr=SPR.hb0;c.spec={name:'HUMVEE',L:54,Wd:28};c.s=i;c.lat=lat;c.fw=0;c.lv=0;}
   else if(kind==='buggy'){c.spec=SPECS[1];c.parts=SPECS[1].parts('#c8102e');}
   else{c.spr=SPR[kind];c.spec=Object.assign({},RSPEC);}
@@ -212,7 +212,7 @@ function stepRail(c,dt){
   const vmax=[330,275,190][sf];
   if(state==='race'&&onG){c.z=g;c.fw+=(brake?-260:(c.fw<vmax?90:-(c.fw-vmax)*1.6))*dt;c.fw=Math.max(brake&&!c.done?20:0,c.fw);}
   const tgt=c.steer*[150+c.fw*0.32,130,100][sf]*Math.min(1,0.35+c.fw/140);
-  c.lv+=(tgt-c.lv)*clamp(dt*(onG?[18,13,9][sf]:2),0,1);c.lat+=c.lv*dt;
+  c.lv+=(tgt-c.lv)*clamp(dt*(onG?[18,13,9][sf]:2),0,1);c.lat+=(c.lv+c.klat)*dt;c.klat*=Math.exp(-2.2*dt);
   if(town&&Math.abs(c.lat)>HW-16){c.lat=Math.sign(c.lat)*(HW-16);c.lv=0;c.fw*=1-0.6*dt;}
   if(Math.abs(c.lat)>HW+300){c.lat=Math.sign(c.lat)*(HW+300);c.lv=0;}
   c.s+=c.fw*dt/sl[i]*clamp(1/(1-c.lat*kap[i]),0.75,1.4);if(c.s>=N){c.s-=N;c.lap++;if(c.player){cogs.forEach(q=>q.on=true);haz.forEach(q=>q.on=true);}}
@@ -220,7 +220,7 @@ function stepRail(c,dt){
   const ux=tx[i2]+(tx[j2]-tx[i2])*t,uy=ty[i2]+(ty[j2]-ty[i2])*t,ra=Math.atan2(uy,ux),ul=Math.hypot(ux,uy)||1;
   c.x=px[i2]+(px[j2]-px[i2])*t+(-uy/ul)*c.lat;c.y=py[i2]+(py[j2]-py[i2])*t+(ux/ul)*c.lat;
   if(dt>0){c.vx=(c.x-ox_)/dt;c.vy=(c.y-oy_)/dt;}
-  c.ra=ra;c.a=ra+Math.atan2(c.lv,Math.max(c.fw,60))*0.9;c.idx=i2;c.off=sf===2;c.vl=c.lv;c.vf=c.fw;c.bob*=Math.pow(0.02,dt);
+  c.ra=ra;c.a=ra+Math.atan2(c.lv+c.klat,Math.max(c.fw,60))*0.9;c.idx=i2;c.off=sf===2;c.vl=c.lv+c.klat;c.vf=c.fw;c.bob*=Math.pow(0.02,dt);
   if(!onG){c.z+=c.vz*dt;c.vz-=900*dt;const g2=groundH(i2);if(c.z<=g2&&c.vz<0){c.z=g2;c.vz=0;c.bob=-5;dust(c.x,c.y,g2,16,130);}}
   else{for(const r of RAMPS){if(i<=r&&i2>r&&i2-i<20&&c.fw>150){c.z=RH;c.vz=235+c.fw*0.27;dust(c.x,c.y,RH,10,90);}}}
   const fx=Math.cos(c.a),fy=Math.sin(c.a);
@@ -237,8 +237,8 @@ function stepCar(c,dt){
     vf+=c.gas*sp.acc*c.skill*dt*(c.off?0.75:1);
     if(c.gas<0&&vf>0)vf-=sp.acc*0.8*dt;
     vf-=vf*((c.off?sp.offDrag:sp.drag)+(c.hand?0.45:0))*dt;
-    c.a+=c.steer*sp.turn*(c.hand?1.35:1)*dt*clamp(vf/170,-1,1);
-    let grip=sp.grip*(town?1.25:1)*(c.off?0.8:1);if(c.hand)grip=1.3;
+    c.a+=c.steer*sp.turn*(c.hand?1.35:1)*(c.shove>0?0.3:1)*dt*clamp(vf/170,-1,1);
+    let grip=sp.grip*(town?1.25:1)*(c.off?0.8:1);if(c.hand||c.shove>0)grip=1.3;
     vl*=Math.exp(-grip*dt);
   }else{vf-=vf*0.08*dt;}
   const fx2=Math.cos(c.a),fy2=Math.sin(c.a);
@@ -271,16 +271,18 @@ function update(dt){
     const gp=readPad();
     if(!player.done&&!player.rail){let s=inp.r-inp.l,g=inp.g,d=inp.d,br=inp.b||0;if(gp){if(Math.abs(gp.s)>Math.abs(s))s=gp.s;g=Math.max(g,gp.g);d=Math.max(d,gp.d>0.4?1:0);br=Math.max(br,gp.br);}
       player.steer+=(clamp(s,-1,1)-player.steer)*Math.min(1,dt*12);player.gas=br>0.3?-1:g;player.hand=d;}
-    for(const c of cars){if(c.rail){stepRail(c,dt);continue;}if(!c.player||c.done)aiDrive(c);stepCar(c,dt);}
-    for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){const a=cars[i],b=cars[j];if(Math.abs(a.z-b.z)>18)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<36&&d>0.01){const o=(36-d)/2;dx/=d;dy/=d;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o;const rv=(b.vx-a.vx)*dx+(b.vy-a.vy)*dy;if(rv<0){a.vx+=dx*rv*0.5;a.vy+=dy*rv*0.5;b.vx-=dx*rv*0.5;b.vy-=dy*rv*0.5;}for(const q of[a,b])if(q.rail){q.lat=(q.x-px[q.idx])*nx[q.idx]+(q.y-py[q.idx])*ny[q.idx];q.fw*=0.99;}}}
+    for(const c of cars){c.cd-=dt;c.shove-=dt;if(c.rail){stepRail(c,dt);continue;}if(!c.player||c.done)aiDrive(c);stepCar(c,dt);}
+    for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){const a=cars[i],b=cars[j];if(Math.abs(a.z-b.z)>18)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<36&&d>0.01){const o=(36-d)/2;dx/=d;dy/=d;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o;if(a.cd<=0&&b.cd<=0){const rv=(b.vx-a.vx)*dx+(b.vy-a.vy)*dy,imp=175+Math.min(130,Math.abs(rv)*0.7);shoveCar(a,-dx,-dy,imp);shoveCar(b,dx,dy,imp);a.cd=b.cd=0.3;dust((a.x+b.x)/2,(a.y+b.y)/2,6,12,130);if(a.player||b.player)bumpT=0.7;}for(const q of[a,b])if(q.rail)q.lat=(q.x-px[q.idx])*nx[q.idx]+(q.y-py[q.idx])*ny[q.idx];}}
     for(const q of cogs){if(q.on&&player.z<20&&Math.abs(q.x-player.x)<30&&Math.abs(q.y-player.y)<30){q.on=false;salvage++;}}
-    for(const q of haz){if(q.on&&player.z<14&&Math.abs(q.x-player.x)<24&&Math.abs(q.y-player.y)<24){q.on=false;hits++;hitT=0.9;if(player.rail){player.fw*=0.45;player.bob=-4;}else{player.vx*=0.45;player.vy*=0.45;}dust(q.x,q.y,4,18,150);}}hitT-=dt;
+    for(const q of haz){if(q.on&&player.z<14&&Math.abs(q.x-player.x)<24&&Math.abs(q.y-player.y)<24){q.on=false;hits++;hitT=0.9;if(player.rail){player.fw*=0.45;player.bob=-4;}else{player.vx*=0.45;player.vy*=0.45;}dust(q.x,q.y,4,18,150);}}hitT-=dt;bumpT-=dt;
     for(const c of cars){if(!c.done&&c.lap>LAPS){c.done=true;finishOrder.push(c);if(c.player){state='fin';showFinish();}}}
   }
   const pa=player.rail?(player.ra==null?player.a:player.ra):player.a;let tA=viewChase?(-2.35619-pa):0,dA=tA-camA;while(dA>Math.PI)dA-=6.283185;while(dA<-Math.PI)dA+=6.283185;camA+=dA*Math.min(1,dt*(player.rail?4:2.2));
   cyF+=((viewChase?0.68:0.52)-cyF)*Math.min(1,dt*3);
   const lx=viewChase?Math.cos(pa)*60:player.vx*0.28,ly=viewChase?Math.sin(pa)*60:player.vy*0.28;camX+=((player.x+lx)-camX)*Math.min(1,dt*6);camY+=((player.y+ly)-camY)*Math.min(1,dt*6);
 }
+/* Contact shoves both trucks apart, hard enough to put either one off the road (owner 2026-12-04: "contact should push the cars off the road also, and same for me"). */
+function shoveCar(c,dx,dy,imp){if(c.rail){const i=c.idx;c.klat+=(dx*nx[i]+dy*ny[i])*imp;c.fw=Math.max(0,c.fw+(dx*tx[i]+dy*ty[i])*imp*0.3);c.bob=-3;}else{c.vx+=dx*imp;c.vy+=dy*imp;c.shove=0.55;}}
 function ord(n){return n+(['th','st','nd','rd'][n>3?0:n]);}
 function place(){const s=cars.slice().sort((a,b)=>{if(a.done||b.done){if(a.done&&b.done)return finishOrder.indexOf(a)-finishOrder.indexOf(b);return a.done?-1:1;}return (b.lap*N+b.idx)-(a.lap*N+a.idx);});return s.indexOf(player)+1;}
 function fmtT(t){const m=(t/60)|0,s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1);}
@@ -304,7 +306,7 @@ function drawProp(o){
   else if(o.t==='palm'){const im=IMG[o.n];if(ok(im)){gSprite(im,o.x,o.y,26,o.a,o.w,o.w*im.naturalHeight/im.naturalWidth);unG();}}
   else if(o.t==='bb'){bb(IMG[o.n],o.x,o.y,0,o.w);}
 }
-let sandPat=null,hits=0,hitT=0,frameNo=0,mapCv=null;
+let sandPat=null,hits=0,hitT=0,bumpT=0,frameNo=0,mapCv=null;
 /* The ground never changes, so it is painted once into 1024-unit squares and each frame just lays the visible squares down.
    (v0.0.2 repainted the sand, about 130 road strips, the town and every bush each frame: that was the choppiness.) */
 const CH=1024,chunks=new Map();
@@ -372,6 +374,7 @@ function hud(){
     if(player.z>RH+8){ctx.font='bold 22px "Courier New",monospace';ctx.fillStyle='#fff';ctx.fillText('AIR!',W/2,H*0.36);}
     else if(Math.abs(player.vl)>120&&player.z<=RH){ctx.font='bold 20px "Courier New",monospace';ctx.fillStyle='#e0a800';ctx.fillText('DRIFT',W/2,H*0.36);}
     if(hitT>0){ctx.font='bold 20px "Courier New",monospace';ctx.fillStyle='#c8102e';ctx.fillText('HIT!',W/2,H*0.44);}
+    else if(bumpT>0){ctx.font='bold 20px "Courier New",monospace';ctx.fillStyle='#fff';ctx.fillText('BUMP!',W/2,H*0.44);}
     if(player.off&&!inTown(player.idx)){ctx.font='bold 12px "Courier New",monospace';ctx.fillStyle='#fff';ctx.fillText('DEEP SAND',W/2,H*0.4);}}
 }
 function preview(id,si){const pc=$(id),c2=pc.getContext('2d');c2.setTransform(1,0,0,1,0,0);c2.clearRect(0,0,pc.width,pc.height);
