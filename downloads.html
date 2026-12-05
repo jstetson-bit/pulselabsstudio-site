@@ -596,8 +596,15 @@
   drawLoop();
 
   // ---------- the music window ----------
-  var ERAS = { nes:'NES 8-bit', snes:'Super Nintendo', tg16:'TurboGrafx-16', genesis:'Genesis', n64:'Nintendo 64', modern:'Modern' };
-  var ERA_ORDER = ['nes', 'tg16', 'genesis', 'snes', 'n64', 'modern'];
+  // Every system we can play a song as, oldest first. A set can use any of these in meta.era; an unknown one shows meta.eraName.
+  var ERA_LIST = [
+    ['nes', 'NES'], ['gb', 'Game Boy'], ['tg16', 'TurboGrafx-16'], ['genesis', 'Genesis'], ['arcade', 'Arcade FM'],
+    ['pc-fm', 'PC AdLib / Sound Blaster'], ['pc-gm', 'PC General MIDI (Roland-style)'], ['snes', 'Super Nintendo'], ['neogeo', 'Neo Geo'],
+    ['cd', 'CD-ROM era (Sega CD / TG-CD)'], ['ps1', 'PlayStation'], ['saturn', 'Sega Saturn'], ['n64', 'Nintendo 64'],
+    ['dreamcast', 'Dreamcast'], ['ps2', 'PlayStation 2'], ['gamecube', 'GameCube'], ['xbox', 'Xbox'], ['modern', 'Modern']
+  ];
+  var ERAS = {}, ERA_ORDER = [];
+  ERA_LIST.forEach(function (e) { ERAS[e[0]] = e[1]; ERA_ORDER.push(e[0]); });
   var speeds = [1, 1.25, 1.5, 2, 0.75], mwState = '';
   function musicWindow() {
     return '<div class="mwin" id="mwin"><div class="mnow" id="mwNow">Pick a song below, or press play</div><div class="mstate" id="mwState"></div>' +
@@ -615,7 +622,7 @@
       '<div class="mlist">' + queue.map(function (q, i) {
         var m = q.ref.meta || {};
         return '<div class="mrow" data-mwi="' + i + '"><span class="n">' + esc(q.ref.version || i + 1) + '</span><span class="t">' + esc(m.title || ('v' + q.ref.version)) +
-          (m.era && ERAS[m.era] ? ' · ' + esc(ERAS[m.era]) : '') + '</span><span class="l">' + esc(m.length || '') + '</span>' +
+          (m.era ? ' · ' + esc(ERAS[m.era] || m.eraName || m.era) : '') + '</span><span class="l">' + esc(m.length || '') + '</span>' +
           '<button class="dl" data-dl="' + handle(q.ref) + '" aria-label="Download MP3">MP3</button></div>';
       }).join('') + '</div></div>';
   }
@@ -635,9 +642,10 @@
     var box = mwq('mwEras'); box.innerHTML = '';
     if (playingHere && t.ref.meta && t.ref.meta.era) {
       var sibs = queue.filter(function (q) { return q.ref.meta && q.ref.meta.era && songKey(q.ref) === songKey(t.ref); });
-      sibs.sort(function (a, b) { return ERA_ORDER.indexOf(a.ref.meta.era) - ERA_ORDER.indexOf(b.ref.meta.era); });
+      function ord(e) { var i = ERA_ORDER.indexOf(e); return i < 0 ? ERA_ORDER.length - 1.5 : i; }   // unknown systems sit just before Modern
+      sibs.sort(function (a, b) { return ord(a.ref.meta.era) - ord(b.ref.meta.era); });
       if (sibs.length > 1) box.innerHTML = '<span class="count" style="align-self:center">Play it as:</span>' + sibs.map(function (q) {
-        return '<button class="mb' + (q.ref === t.ref ? ' on' : '') + '" data-era="' + queue.indexOf(q) + '">' + esc(ERAS[q.ref.meta.era] || q.ref.meta.era) + '</button>';
+        return '<button class="mb' + (q.ref === t.ref ? ' on' : '') + '" data-era="' + queue.indexOf(q) + '">' + esc(ERAS[q.ref.meta.era] || q.ref.meta.eraName || q.ref.meta.era) + '</button>';
       }).join('');
     }
   }
