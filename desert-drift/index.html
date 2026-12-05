@@ -30,7 +30,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="title">
   <h1>1992</h1>
   <h2>DESERT DRIFT</h2>
-  <div class="ver">concept v0.0.6 <span id="load"></span></div>
+  <div class="ver">concept v0.0.7 <span id="load"></span></div>
   <div class="cards">
     <button class="card" data-v="0"><canvas id="pv0" width="268" height="192"></canvas>HUMVEE<small>The 1992 Humvee. It drives itself, you steer.</small></button>
     <button class="card" data-v="1"><canvas id="pv1" width="268" height="192"></canvas>BAJA BUGGY<small>Stand-in, drawn in code. Gas, steer, drift.</small></button>
@@ -70,7 +70,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 
 <script>
 "use strict";
-const VERSION="v0.0.6";
+const VERSION="v0.0.7";
 const cv=document.getElementById('c'),ctx0=cv.getContext('2d');
 let ctx=ctx0,W=0,H=0,S=1,ox=0,oy=0,DPR=1,U=1;
 function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(1.5,window.devicePixelRatio||1);const cap=Math.sqrt(2300000/(W*H));if(DPR>cap)DPR=Math.max(0.75,cap);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
@@ -83,7 +83,7 @@ function depth(x,y){const dx=x-camX,dy=y-camY;return dx*(cc+cs)+dy*(cc-cs);}
 function setG(z){const m11=0.866*S*(cc-cs),m12=-0.866*S*(cs+cc),m21=0.5*S*(cc+cs),m22=0.5*S*(cc-cs);ctx.setTransform(TD*m11,TD*m21,TD*m12,TD*m22,TD*(cxS-m11*camX-m12*camY),TD*(cyS-m21*camX-m22*camY-(z||0)*S));}
 function unG(){ctx.setTransform(TD,0,0,TD,0,0);}
 /* art: the desert-run sprites and tiles from 1992 (owned art), loaded from art/ */
-const ART=['sand','track','road1','pc-dune','hb0','tb0','pk0','wg0','tk0','tire','palm1','palm2','palm3','palm4','bush1','bush2','bush3','rock1','rock2','rock3','rock4','rock5','sandbag1','drum1','tires1','crate1','puff1','puff2','puff3','puff4','tdust3','city-01','city-02','city-05'];
+const ART=['sand','track','road1','pc-dune','hb0','tb0','pk0','wg0','tk0','tire','palm1','palm2','palm3','palm4','bush1','bush2','bush3','rock1','rock2','rock3','rock4','rock5','sandbag1','drum1','tires1','crate1','puff1','puff2','puff3','puff4','tdust3','city-01','city-02','city-05','rally'];
 const IMG={};let artLoaded=0;for(const n of ART){const im=new Image();im.onload=()=>{artLoaded++;};im.src='art/'+n+'.webp';IMG[n]=im;}
 const ok=im=>!!im&&im.complete&&im.naturalWidth>0;
 const SOFT={};function soft(n){if(SOFT[n])return SOFT[n];const im=IMG[n];if(!ok(im))return null;const c=document.createElement('canvas'),w=c.width=im.naturalWidth,h=c.height=im.naturalHeight,x=c.getContext('2d'),m=Math.round(w*0.13);x.drawImage(im,0,0);x.globalCompositeOperation='destination-out';
@@ -150,11 +150,11 @@ const SPECS=[
   parts:c=>[{dx:15,dy:12,z:0,h:9,L:11,W:6,c:'#1c1a18'},{dx:15,dy:-12,z:0,h:9,L:11,W:6,c:'#1c1a18'},{dx:-14,dy:14,z:0,h:13,L:15,W:8,c:'#1c1a18'},{dx:-14,dy:-14,z:0,h:13,L:15,W:8,c:'#1c1a18'},
    {dx:0,dy:0,z:6,h:6,L:40,W:15,c:c},{dx:15,dy:0,z:12,h:2,L:12,W:11,c:c},{dx:-3,dy:0,z:12,h:9,L:15,W:14,c:'#26282b',roof:c},{dx:-19,dy:0,z:9,h:6,L:8,W:12,c:'#8d9196'}],buggy:1}
 ];
-const SPR={hb0:{n:'hb0',L:54,ch:259},tb0:{n:'tb0',L:54,ch:271},pk0:{n:'pk0',L:58,ch:283},wg0:{n:'wg0',L:55,ch:277},tk0:{n:'tk0',L:62,ch:254}};
+const SPR={hb0:{n:'hb0',L:54,ch:259},tb0:{n:'tb0',L:54,ch:271},pk0:{n:'pk0',L:58,ch:283},wg0:{n:'wg0',L:55,ch:277},tk0:{n:'tk0',L:62,ch:254},rally:{n:'rally',L:50,ch:466,whole:1}};
 function drawSpriteCar(c){const im=IMG[c.spr.n],gh=groundH(c.idx),z=c.z+(c.bob||0),ca=Math.cos(c.a),sa=Math.sin(c.a);
   setG(gh);ctx.translate(c.x+(c.z-gh)*0.25,c.y+(c.z-gh)*0.25);ctx.rotate(c.a+Math.PI/2);ctx.fillStyle='rgba(0,0,0,0.3)';ctx.fillRect(-15,-28,30,56);
   if(!ok(im)){unG();drawBox(c.x,c.y,z+4,12,54,28,c.a,'#3a3a3a');return;}
-  for(const q of[[17,13,1],[17,-13,1],[-17,13,0],[-17,-13,0]])gSprite(IMG.tire,c.x+q[0]*ca-q[1]*sa,c.y+q[0]*sa+q[1]*ca,z+1,c.a+(q[2]?c.steer*0.45:0),12,24);
+  if(!c.spr.whole)for(const q of[[17,13,1],[17,-13,1],[-17,13,0],[-17,-13,0]])gSprite(IMG.tire,c.x+q[0]*ca-q[1]*sa,c.y+q[0]*sa+q[1]*ca,z+1,c.a+(q[2]?c.steer*0.45:0),12,24);
   const f=c.spr.L/c.spr.ch,w=im.naturalWidth*f,h=im.naturalHeight*f;for(let k=0;k<=8;k+=2)gSprite(im,c.x,c.y,z+5+k,c.a,w,h);
   unG();
   if(c.player&&state==='race'){const t=P(c.x,c.y,z+50);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(t[0],t[1]);ctx.lineTo(t[0]-6*S,t[1]-10*S);ctx.lineTo(t[0]+6*S,t[1]-10*S);ctx.fill();}}
@@ -192,7 +192,7 @@ function makeCar(kind,slot,isP){const i=(N-12-Math.floor(slot/2)*13+N)%N,lat=(sl
   return c;}
 const $=id=>document.getElementById(id);
 function viewLabel(){$('view').textContent=viewChase?'( VIEW: CHASE )':'( VIEW: FIXED )';}
-function startRace(si){lastPick=si;const hum=si===0;cars=[makeCar(hum?'rail':'buggy',3,true),makeCar('tb0',0,false),makeCar('pk0',1,false),makeCar('wg0',2,false)];
+function startRace(si){lastPick=si;const hum=si===0;cars=[makeCar(hum?'rail':'buggy',3,true),makeCar('tb0',0,false),makeCar('pk0',1,false),makeCar('rally',2,false)];
   for(const c of cars)if(!c.player)c.spec.acc=hum?165:255;
   player=cars[0];viewChase=hum;viewLabel();parts=[];skids=[];salvage=0;raceT=0;countT=3.4;finishOrder=[];cogs.forEach(c=>c.on=true);haz.forEach(c=>c.on=true);hits=0;state='count';camX=player.x;camY=player.y;camA=viewChase?(-2.35619-player.a):0;drag.px=null;drag.n=0;
   $('title').classList.add('hide');$('fin').classList.add('hide');$('menu').classList.remove('hide');$('view').classList.remove('hide');
