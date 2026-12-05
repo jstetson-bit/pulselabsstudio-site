@@ -70,6 +70,9 @@
   #player { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#0d0d0f; border-top:2px solid var(--red); padding:8px 12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   #player .ptitle { font-weight:700; font-size:14px; min-width:140px; flex:1 1 200px; }
   #player audio { flex:3 1 280px; height:40px; }
+  #player .loopb { width:auto; min-width:40px; border-radius:12px / 50%; padding:0 10px; font-size:13px; font-weight:800; border:2px solid var(--line); }
+  #player .loopb.on { border-color:var(--red); background:var(--red); }
+  .track .tname { cursor:pointer; }
   #player button { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:#fff; font-size:16px; cursor:pointer; }
   body.playing .wrap { padding-bottom:110px; }
   /* A/B compare: two takes (or a take vs the real recording) in sync, loudness-matched, one tap flips */
@@ -190,7 +193,7 @@
   </form>
   <div id="app" class="hidden"></div>
 </div>
-<div id="player" class="hidden" aria-label="Music player"><button id="pPrev" aria-label="Previous track">⏮</button><button id="pNext" aria-label="Next track">⏭</button><div class="ptitle" id="pTitle"></div><audio id="pAudio" controls preload="none"></audio><button id="pClose" aria-label="Stop and close the player">✕</button></div>
+<div id="player" class="hidden" aria-label="Music player"><button id="pPrev" aria-label="Previous track">⏮</button><button id="pNext" aria-label="Next track">⏭</button><button id="pLoop" class="loopb" aria-label="Loop: off">🔁</button><div class="ptitle" id="pTitle"></div><audio id="pAudio" controls preload="none"></audio><button id="pClose" aria-label="Stop and close the player">✕</button></div>
 <div id="cmp" class="hidden" aria-label="Compare two sounds">
   <div class="crow">
     <button class="cbtn" id="cPlay" aria-label="Play or pause both">▶</button>
@@ -558,7 +561,22 @@
     }).catch(function () { pTitle.textContent = 'Could not play ' + t.title; });
     markNow();
   }
-  pAudio.addEventListener('ended', function () { if (pIdx + 1 < playing.length) playAt(pIdx + 1); });
+  // Loop: off -> this song over and over -> the whole set over and over. Remembered on this device.
+  var LOOPS = ['off', 'one', 'all'], loopMode = 'off';
+  try { loopMode = localStorage.getItem('pls.musicLoop') || 'off'; } catch (e) {}
+  var pLoop = document.getElementById('pLoop');
+  function drawLoop() {
+    pLoop.classList.toggle('on', loopMode !== 'off');
+    pLoop.textContent = loopMode === 'one' ? '🔂 This song' : loopMode === 'all' ? '🔁 All' : '🔁 Off';
+    pLoop.setAttribute('aria-label', 'Loop: ' + (loopMode === 'one' ? 'this song' : loopMode === 'all' ? 'the whole set' : 'off'));
+    pAudio.loop = loopMode === 'one';
+  }
+  pLoop.onclick = function () { loopMode = LOOPS[(LOOPS.indexOf(loopMode) + 1) % 3]; try { localStorage.setItem('pls.musicLoop', loopMode); } catch (e) {} drawLoop(); };
+  drawLoop();
+  pAudio.addEventListener('ended', function () {
+    if (pIdx + 1 < playing.length) playAt(pIdx + 1);
+    else if (loopMode === 'all' && playing.length) playAt(0);
+  });
   document.getElementById('pNext').onclick = function () { playAt(pIdx + 1); };
   document.getElementById('pPrev').onclick = function () { playAt(Math.max(0, pIdx - 1)); };
   function stopPlayer() { pAudio.pause(); pAudio.removeAttribute('src'); if (pUrl) { URL.revokeObjectURL(pUrl); pUrl = null; } pIdx = -1; pBar.classList.add('hidden'); document.body.classList.remove('playing'); markNow(); }
@@ -821,6 +839,7 @@
       var side = cm.getAttribute('data-cmp'), h = cm.getAttribute('data-ref');
       return cmpLoad(side, refs[h], titleOf(h)).then(function () { if (cmp[side]) { cmp[side].h = h; markCmp(); } });
     }
+    var tn = e.target.closest('.track .tname'); if (tn) { var row = tn.closest('.track'), qi = +row.getAttribute('data-qi'); if (qi >= 0) { if (!cmpBar.classList.contains('hidden')) cmpClose(); playing = queue.slice(); return playAt(qi); } }
     var pl = e.target.closest('[data-playi]'); if (pl) { if (!cmpBar.classList.contains('hidden')) cmpClose(); playing = queue.slice(); return playAt(+pl.getAttribute('data-playi')); }
     var b = e.target.closest('[data-dl]'); if (b) return download(b);
     var sh = e.target.closest('[data-share]'); if (sh) return share(sh);
