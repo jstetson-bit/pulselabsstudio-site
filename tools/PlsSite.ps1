@@ -124,11 +124,9 @@ function Invoke-PlsPublish {
       $kept = @()
       foreach ($pl in @($all | ForEach-Object { $_.platform } | Select-Object -Unique)) {
         $i = 0
-        # Music sets keep every song playable (a set is one piece of work, not old builds); other shelves keep the newest $Keep
-        $lim = $(if ($pl -eq 'music') { [Math]::Max($Keep, 200) } else { $Keep })
         foreach ($d in @($all | Where-Object { $_.platform -eq $pl })) {
           $i++
-          if ($i -gt $lim -and $d.b) {
+          if ($i -gt $Keep -and $d.b) {
             [void]$retire.Add($d.b)
             $d.b = $null; $d.k = $null
             if ($d.PSObject.Properties['archived']) { $d.archived = $true } else { $d | Add-Member -NotePropertyName archived -NotePropertyValue $true }
