@@ -291,7 +291,7 @@
     <p><b>Phone apps</b> download as an APK. Open it and allow the install. It installs over the old version, so settings stay. <b>PC apps</b> download as an exe or zip.</p>
     <p>Every file has a fingerprint (SHA-256), and the page checks each download is untouched before handing it over.</p>
     <p><b>Every build</b> (on each app page) lists every version ever made, newest on top. Tap a date to read that build's changelog. The newest builds download right here. Older ones say "Archived" and link to the farm's copy on GitHub, so nothing is ever lost.</p>
-    <p><b>Report a problem</b> (on each app page) sends a ticket: what happened, the pasted log and a screenshot. The farm picks it up within a couple of minutes. The ticket's status shows on the app page: New, Being fixed, Fixed in v…, or Needs Jason.</p>
+    <p><b>Report a problem</b> (on each app page) sends a ticket: what happened, the pasted log and a screenshot. The farm picks it up within a couple of minutes. The ticket's status shows on the app page: New, Being fixed, Fixed in v…, or Needs James.</p>
     <p>◐ flips the colors. ⏻ signs you out.</p>
   </div>
 </div>
@@ -944,7 +944,7 @@
   }
   function u8b64(u8) { var s = '', CH = 0x8000; for (var i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH)); return btoa(s); }
   function textB64(t) { return u8b64(enc.encode(t)); }
-  var STATUS = { 'new': 'New', queued: 'Being fixed', working: 'Being fixed', fixed: 'Fixed', owner: 'Needs Jason', closed: 'Closed' };
+  var STATUS = { 'new': 'New', queued: 'Being fixed', working: 'Being fixed', fixed: 'Fixed', owner: 'Needs James', closed: 'Closed' };
   var mine = [];
   function loadTickets(p) {
     var box = document.getElementById('tkList'); if (!box) return;
