@@ -5,7 +5,7 @@ Public home of Pulse Labs Studio (Pulse National LLC). Lists every finished Puls
 "jump card" on the Downloads page, with direct downloads. Later: user accounts, forums, profiles.
 
 ## Who it's for
-PRIVATE. The downloads page is for Jason and the people he hands a name + password to (testers like
+PRIVATE. The downloads page is for James and the people he hands a name + password to (testers like
 Katy). The public home page only has a small "Sign in" link in the footer. The page is marked noindex.
 
 ## How the lock works (v0.2)
@@ -69,7 +69,7 @@ history from the last 30 Releases of every repo.
   Without the token the form falls back to an email to support@pulselabsstudio.com.
 - `tools/Watch-Tickets.ps1` (same 2-minute task, token-free): new ticket → mailbox ticket on the farm repo's
   `orders` branch (the seat's poll) → status "Being fixed"; runs `C:\PulseLabs\wake-seat.cmd` ONLY when there was a
-  new ticket. A seat sets "Needs Jason" with `tickets/<id>/status.json`. A Release whose notes say "Fixes T-..." marks
+  new ticket. A seat sets "Needs James" with `tickets/<id>/status.json`. A Release whose notes say "Fixes T-..." marks
   the ticket "Fixed in v<version>" automatically. `index.json` in the tickets repo is what the page shows.
 
 ## Where it stands (v0.6)

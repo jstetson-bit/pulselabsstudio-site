@@ -255,7 +255,7 @@
   download, share and fingerprint; newest 8 per shelf stored on the site, older ones "Archived · farm copy" links.
   First watcher run backfills history from the farm's existing Releases.
 - Tickets: "Report a problem" form (build picker, text, pasted log, screenshot pick/paste) writing to the private
-  pls-tickets repo; ticket list with status on each app page (New / Being fixed / Fixed in v… / Needs Jason).
+  pls-tickets repo; ticket list with status on each app page (New / Being fixed / Fixed in v… / Needs James).
 - New `tools/Watch-Tickets.ps1` (ticket → seat mailbox, wake only on new tickets, "Fixes T-..." → fixed) and
   `tools/Set-TicketKey.ps1`; `run-hidden.vbs` runs builds then tickets every 2 minutes.
 - Tested on Linux/PowerShell 7 + headless Chrome against a fake farm: 3 builds → 2 downloadable + 1 archived, then a
