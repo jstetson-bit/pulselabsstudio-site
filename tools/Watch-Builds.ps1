@@ -156,7 +156,8 @@ try {
     $i = 0
     foreach ($c in $list) {
       $i++
-      $c | Add-Member -Force -NotePropertyName archivedOnly -NotePropertyValue ($i -gt $Keep)
+      $lim = $(if ($c.platform -eq 'music') { [Math]::Max($Keep, 200) } else { $Keep })   # every song of a music set stays playable
+      $c | Add-Member -Force -NotePropertyName archivedOnly -NotePropertyValue ($i -gt $lim)
       $todo += $c
     }
   }
