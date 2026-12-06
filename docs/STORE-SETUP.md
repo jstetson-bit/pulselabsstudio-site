@@ -1,7 +1,7 @@
-# Store setup — the accounts only Jason can open
+# Store setup — the accounts only James can open
 
 The store code is built and tested (see CHANGELOG v0.5). It stays "opening soon" until these exist. HQ does
-everything after each step; Jason only does the sign-ups and hands over the keys named below.
+everything after each step; James only does the sign-ups and hands over the keys named below.
 
 ## 1. Supabase (accounts, verification email, cart, orders, keys) — free plan
 1. supabase.com → sign up → New project "pulselabs-store" (region: US East). Save the database password somewhere safe.
@@ -36,10 +36,10 @@ Supabase's built-in email sends only 2 emails an hour from a generic address and
 - Play promo codes (500 per quarter per app) cover buyers who want the purchase on their Play account.
 
 ## 5. Pulse Dark Pro + "Report this page" (after Supabase exists)
-HQ does all of this once Supabase is up; nothing new for Jason except signing up on the site once.
+HQ does all of this once Supabase is up; nothing new for James except signing up on the site once.
 1. Run `supabase/migrations/002_pulse_dark.sql`: adds the product `pulse-dark-pro` ($14.99), the admins list,
    page reports, Pulse Labs' site-fix list and the private `reports` picture bucket.
-2. Jason signs up on pulselabsstudio.com with his email; HQ runs the one line at the bottom of 002 to make that account
+2. James signs up on pulselabsstudio.com with his email; HQ runs the one line at the bottom of 002 to make that account
    the admin. The admin page is `pulselabsstudio.com/admin/reports.html` (not linked anywhere, signed-in admins only).
 3. Deploy `page-report` and `key-status` (both `--no-verify-jwt`). Secrets: `REPORT_SALT` (random text) and, so every
    report also lands as a farm ticket, `GITHUB_TICKETS_TOKEN` (fine-grained token: contents read/write on pls-tickets only).
