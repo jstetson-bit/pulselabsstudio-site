@@ -79,7 +79,7 @@ try {
   $state = @{}
   if (Test-Path $StatePath) { (Get-Content $StatePath -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $state[$_.Name] = $_.Value } }
 
-  $vault = $null; Push-Location $RepoPath; try { git pull --ff-only -q 2>$null | Out-Null; $vault = Read-PlsVault $RepoPath } finally { Pop-Location }
+  $vault = $null; Push-Location $RepoPath; try { git pull --rebase -q 2>$null | Out-Null; $vault = Read-PlsVault $RepoPath } finally { Pop-Location }
   $man = Get-PlsManifest $vault $mk
   $have = @{}   # "id|platform" -> current entry
   foreach ($p in @($man.products)) { foreach ($d in @($p.downloads)) { if ($d -and -not $have["$($p.id)|$($d.platform)"]) { $have["$($p.id)|$($d.platform)"] = $d } } }

@@ -66,7 +66,7 @@ function Invoke-PlsPublish {
   }
   Push-Location $RepoPath
   try {
-    git pull --ff-only -q 2>$null | Out-Null
+    git pull --rebase -q 2>$null | Out-Null
     $vault = Read-PlsVault $RepoPath
     $man = Get-PlsManifest $vault $MK
     $list = New-Object Collections.ArrayList; foreach ($x in @($man.products)) { if ($x) { [void]$list.Add($x) } }
