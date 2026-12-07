@@ -13,7 +13,9 @@ $log = "$kit\keeper.log"; $strikes = "$kit\keeper-strikes.txt"; $started = "$kit
 function Say($m) { $l = "$(Get-Date -f s) $m"; try { [IO.File]::AppendAllText($log, "$l`r`n") } catch { try { Add-Content "$kit\keeper-$(Get-Date -f yyyyMMdd).log" $l } catch { } } }
 $sdk = @($env:ANDROID_HOME, [Environment]::GetEnvironmentVariable('ANDROID_HOME','Machine'), [Environment]::GetEnvironmentVariable('ANDROID_HOME','User'), 'C:\Android\Sdk', "$env:LOCALAPPDATA\Android\Sdk") | Where-Object { $_ -and (Test-Path "$_\platform-tools\adb.exe") } | Select-Object -First 1
 function StartBench { Say 'starting bench'; Set-Content $started (Get-Date -f o); Remove-Item $strikes -ErrorAction SilentlyContinue
-  if ($sdk) { try { Start-Process "$sdk\platform-tools\adb.exe" -ArgumentList 'start-server' -WindowStyle Hidden -Wait -ErrorAction Stop } catch { Say "adb start-server: $($_.Exception.Message)" } }
+  # Wait on the adb CLIENT only (WaitForExit). Start-Process -Wait in PS 5.1 waits for the whole tree, i.e. the daemon
+  # start-server forks, forever (live test on Snow White 2026-12-07 02:23: the keeper hung until it was killed).
+  if ($sdk) { try { $a = Start-Process "$sdk\platform-tools\adb.exe" -ArgumentList 'start-server' -WindowStyle Hidden -PassThru -ErrorAction Stop; if (-not $a.WaitForExit(15000)) { Say 'adb start-server: no answer in 15 s' } } catch { Say "adb start-server: $($_.Exception.Message)" } }
   $runLog = "$kit\keeper-start-last.log"
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$kit\Start-Bench.ps1" *> $runLog
   try { Say ("start-bench: " + ((Get-Content $runLog -ErrorAction Stop | Where-Object { $_ -match '\S' } | Select-Object -Last 2) -join ' | ')) } catch { } }
