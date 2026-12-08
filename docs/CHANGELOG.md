@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.10.0 — 2026-12-08 (on branch home-storefront-20261208, NOT live yet)
+- **Front page rebuilt to the owner's Storefront Concept** (PDF sent 5:15 PM ET, saved in `docs/concepts/`): header with
+  the PULSE / LABS STUDIO mark, menu, info, invert eye, Storefront / Games & tools, product search and Log in; icon strip
+  of 8; Pulse Dark as the big feature with the steel crescent ("Free core / Pro $14.99 one time / Paddle checkout coming
+  soon"); On Google Play cards with the keyboard and clock pictures; More from the studio (every other product, with its
+  state); footer with Support / Privacy / Terms / Refunds and the company line.
+- **Log in** drops down from the header (email, password, Forgot password, Create an account). The store keys in
+  `store-config.js` are still empty, so today it answers "Accounts open with the store. Coming soon."; it logs in for
+  real the moment the keys are filled in.
+- **Games & tools** drop-down holds 1992 and Editor of Doom (that is where the Doom editor link lives now).
+- **Search products**: type a few letters, pick from the list (every product on the page + the two games & tools).
+- Art from the concept PDF saved in `assets/home/` (hero, phone hero, keyboard and clock banners, about 135 KB together).
+- Kept from the standing rules where the concept differs: the v3 red-outline icons (decision 2026-12-06) instead of the
+  framed PLS ones; buttons as black plates with a red rim instead of filled red capsules; panels close with the red undo
+  arrow instead of an X; the invert eye stays beside the "i".
+- Held off main: another lane (GPT, farm repo branch `design/studio-homepage-faceplate-20261208`) may be building the
+  same page. Goes live on the owner's word.
+- Checked in headless Chromium at 1600 px (PC) and 432 px (phone): no script errors, no missing pictures, no sideways
+  scroll, all 26 links on the page open, log-in message, both drop-downs, search and invert work.
+
 ## v0.9.0 — 2026-12-08
 - **New front page ("faceplate").** Asked 2026-12-08 4:54 PM ET, built and added the same day. The old page still said
   "First release: EVA Clock, coming soon to Google Play" and linked the Doom editor from the footer.
