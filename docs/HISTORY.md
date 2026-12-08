@@ -2,6 +2,18 @@
 
 The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
 
+## 2026-12-08 · Storefront concept
+James, 5:15 PM ET, sending "Pulse-Labs-Studio-Storefront-Concept.pdf": "check this shit out. I'm really liking this."
+Then 5:20 PM: "Be careful. I think GPT is working on it too."
+Decided: the front page is rebuilt to the concept on branch home-storefront-20261208 (site v0.10.0) and held off the
+live site until James says whose build lands. v0.9.0 (icon grid) stays live meanwhile.
+James, 5:25 PM ET: "I told GPT I didn't want anything published until I see it yet. So in the meantime, I think yours
+looks great." On the games: "the games aren't live to anybody yet. Nobody can see them... I want those to be able to be
+accessible... Doom... the racing game, Desert Drift... 1992... 1992 Blender." And: "We had 3 doors originally... PC,
+Android, and extensions. But I really like this presentation."
+Decided: v0.10.0 goes live with all four in Games & tools. The three doors (private downloads) keep working as they
+are under Menu → Tester sign in; restyling that page to this look is the next job.
+
 ## 2026-12-08 · New front page
 James, 4:54 PM ET, while Paddle was reviewing the business for Pulse Dark sales: "I think we need to do a better Pulse
 Lab Studio faceplate. I think now that we have a bunch of different icons for all of our different projects, maybe those

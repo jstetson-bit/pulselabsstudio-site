@@ -3,116 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulse Labs Studio — Apps, Games & Audio</title>
-<meta name="description" content="Pulse Labs Studio makes apps for Android, Windows and Chrome: Keyboard Studio and PLS Clock HUD on Google Play, Pulse Dark, PLS PDF and more. No ads, no subscriptions. Buy once, keep it.">
+<title>Pulse Labs Studio — Apps, Games & Tools</title>
+<meta name="description" content="Pulse Labs Studio makes apps for Android, Windows and Chrome: Pulse Dark, Keyboard Studio and PLS Clock HUD on Google Play, PLS PDF and more. No ads, no subscriptions. Buy once, keep it.">
 <link rel="stylesheet" href="assets/pls.css">
 <script src="store-config.js"></script>
 <script src="assets/pls-store.js"></script>
 <style>
-  /* Front page. Choppies = the chamfered corners. Pills = black plate, red rim, white lettering. */
-  .chop { clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px); }
-  .hero { background:var(--red); padding:2px; margin-top:6px; }
-  .hero > div { background:linear-gradient(160deg,#1a0706 0%,#0a0a0b 55%); padding:30px 22px 26px; text-align:center; }
-  .hero svg { width:100%; max-width:520px; height:46px; display:block; margin:0 auto 6px; }
-  .hero h1 { font-size:clamp(30px,7vw,52px); margin:0; letter-spacing:.5px; line-height:1.1; }
-  .hero h1 em { font-style:normal; color:var(--red); }
-  .hero p { color:var(--dim); font-size:17px; margin:10px auto 18px; max-width:560px; }
-  .pill { display:inline-block; background:#000; color:#fff; border:2px solid var(--red); border-radius:9px; padding:10px 18px; font-weight:700; text-decoration:none; margin:4px; }
-  .pill:hover, .tile:hover, .live:hover { box-shadow:0 0 14px rgba(230,51,41,.55); }
-  h2.sec { font-size:21px; margin:34px 0 12px; padding-left:10px; border-left:4px solid var(--red); }
-  .lives { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
-  .live { display:flex; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--red); border-radius:14px; padding:14px; color:#fff; text-decoration:none; }
-  .live img { width:96px; height:96px; flex:0 0 96px; }
-  .live b { font-size:19px; display:block; }
-  .live span { color:var(--dim); font-size:14px; display:block; margin:2px 0 8px; }
-  .live i { font-style:normal; display:inline-block; background:#000; border:2px solid var(--red); border-radius:9px; padding:5px 12px; font-weight:700; font-size:14px; }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px; }
-  .tile { display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 10px 12px; color:#fff; text-decoration:none; }
-  .tile .ico { width:112px; height:112px; }
-  .tile b { font-size:16px; margin-top:4px; }
-  .tile .line { font-size:13px; color:var(--dim); min-height:3.9em; }
-  .tile .sys { justify-content:center; margin:2px 0; }
-  .tile .badge { font-size:11px; padding:2px 7px; }
-  .tile .st { font-size:12px; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:.6px; }
-  .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
-  .rules div { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
-  .rules b { color:var(--red); display:block; margin-bottom:2px; }
-  .rules span { color:var(--dim); font-size:14px; }
+  /* Front page (storefront), built to the owner's concept of 2026-12-08 (docs/concepts/). */
+  body { background:#101014; }
+  .in { max-width:1476px; margin:0 auto; padding:0 62px; }
+  /* header */
+  header.top { display:block; padding:0; background:#17171c; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+  .bar { display:flex; align-items:center; gap:14px; height:84px; }
+  .logo { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; margin-right:42px; }
+  .logo svg { width:44px; height:44px; }
+  .logo b { display:block; font-size:28px; font-weight:800; line-height:1; letter-spacing:.5px; }
+  .logo small { display:block; font-size:10px; font-weight:700; letter-spacing:2.2px; color:#d6d6d2; margin-top:3px; }
+  .hbtn { width:40px; height:40px; background:none; border:none; color:#fff; cursor:pointer; display:grid; place-items:center; border-radius:9px; padding:0; }
+  .hbtn:hover { background:#24242b; }
+  .hbtn svg { width:24px; height:24px; }
+  .sepr { width:1px; height:30px; background:#3a3a42; margin:0 14px; }
+  .tabn { background:none; border:none; color:#d6d6d2; font:inherit; font-size:17px; cursor:pointer; padding:10px 0; margin-right:28px; text-decoration:none; border-bottom:3px solid transparent; }
+  .tabn.on { color:#fff; font-weight:800; border-bottom-color:var(--red); }
+  .search { margin-left:auto; position:relative; width:360px; max-width:34vw; }
+  .search input { width:100%; height:44px; border-radius:9px; border:1px solid #3a3a42; background:#1d1d23; color:#fff; font:inherit; font-size:16px; padding:0 14px 0 50px; }
+  .search svg { position:absolute; left:18px; top:12px; width:20px; height:20px; pointer-events:none; }
+  #hits { position:absolute; left:0; right:0; top:50px; background:#1b1b21; border:1px solid #4a4a54; border-radius:10px; overflow:hidden; display:none; z-index:30; }
+  #hits a { display:flex; align-items:center; gap:10px; padding:8px 12px; color:#fff; text-decoration:none; }
+  #hits a:hover, #hits a.on { background:#2a2a32; }
+  #hits img { width:36px; height:36px; }
+  #hits span { color:var(--dim); font-size:13px; display:block; }
+  #hits p { margin:0; padding:12px; color:var(--dim); }
+  /* plates: black, red rim, white lettering (house rule) */
+  .plate { display:inline-flex; align-items:center; gap:9px; background:#000; color:#fff; border:2px solid var(--red); border-radius:9px; padding:10px 18px; font:inherit; font-weight:800; font-size:17px; text-decoration:none; cursor:pointer; }
+  .plate:hover { box-shadow:0 0 14px rgba(230,51,41,.55); }
+  .plate svg { width:20px; height:20px; }
+  /* icon strip */
+  .strip { background:#1a1a20; border-bottom:1px solid var(--line); }
+  .strip .in { display:flex; justify-content:space-between; gap:8px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:none; }
+  .strip a { flex:0 0 auto; width:132px; text-align:center; color:#fff; text-decoration:none; font-size:15px; }
+  .strip img { width:72px; height:72px; display:block; margin:0 auto 6px; }
+  .strip a:hover img { filter:drop-shadow(0 0 8px rgba(230,51,41,.8)); }
+  /* hero */
+  .hero { background:#000 url(assets/home/pulse-dark-hero.webp) right center / auto 100% no-repeat; }
+  .hero .in { padding-top:54px; padding-bottom:40px; min-height:404px; }
+  .kick { color:#ff5a55; font-weight:800; font-size:13px; letter-spacing:2.6px; }
+  .kick i { font-style:normal; letter-spacing:-1px; margin-right:12px; }
+  .hero h1 { font-size:clamp(46px,7.4vw,104px); font-weight:800; line-height:1.02; margin:8px 0 16px; letter-spacing:-1px; }
+  .hero p.big { font-size:clamp(19px,2vw,26px); line-height:1.3; margin:0 0 20px; color:#fff; }
+  .facts { margin:22px 0 0; font-size:15px; color:#d6d6d2; }
+  .facts b { color:#fff; } .facts s { text-decoration:none; color:#77777f; margin:0 10px; }
+  .hero-ph { display:none; }
+  /* sections */
+  .sec { display:flex; align-items:baseline; margin:38px 0 16px; }
+  .sec h2 { font-size:34px; font-weight:800; margin:0; padding-left:13px; border-left:4px solid #ff4d4d; line-height:1; }
+  .sec a { margin-left:auto; color:#d6d6d2; text-decoration:none; font-size:15px; }
+  .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; }
+  .gp { background:#1b1b21; border:1px solid #33333b; color:#fff; text-decoration:none; display:block; min-width:0; overflow:hidden; }
+  .gp:hover, .row2:hover { border-color:var(--red); }
+  .gp .ban { height:118px; overflow:hidden; display:grid; place-items:center; }
+  .gp .ban img { height:178px; width:auto; max-width:none; transform:perspective(600px) rotateX(8deg) rotate(-3deg); box-shadow:0 0 0 3px #2c2c33; }
+  .gp .txt { padding:10px 18px 22px; }
+  .gp b { font-size:27px; font-weight:800; display:block; }
+  .gp span { color:#c9c9c4; display:block; margin:2px 0 16px; }
+  .gp i { font-style:normal; font-weight:800; font-size:15px; display:inline-flex; align-items:center; gap:8px; }
+  .gp i svg { width:16px; height:16px; }
+  .rows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; }
+  .row2 { display:flex; align-items:center; gap:12px; background:#17171c; border:1px solid #3a3a42; padding:9px 12px; color:#fff; text-decoration:none; }
+  .row2 img { width:48px; height:48px; flex:0 0 48px; }
+  .row2 b { display:block; font-size:16px; } .row2 span { color:#c9c9c4; font-size:15px; }
+  .row2 em { margin-left:auto; font-style:normal; font-size:11px; font-weight:800; letter-spacing:.6px; color:#ff5a55; text-transform:uppercase; white-space:nowrap; padding-left:8px; }
+  /* footer */
+  footer.foot { margin-top:26px; border-top:1px solid var(--line); padding:0; font-size:15px; color:#c9c9c4; }
+  .foot .in { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-top:18px; padding-bottom:6px; }
+  .foot b { color:#fff; } .foot nav { margin-left:auto; display:flex; gap:44px; } .foot a { color:#c9c9c4; text-decoration:none; }
+  .foot .legal { display:block; font-size:12.5px; color:#8f8f97; padding-top:4px; padding-bottom:22px; }
+  .foot .legal a { text-decoration:underline; }
+  /* drop-down panels */
+  #shade { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:25; display:none; }
+  .pop { position:fixed; top:78px; background:#1b1b21; border:1px solid #6a6a74; border-radius:10px; padding:20px 26px 24px; z-index:40; display:none; box-shadow:0 12px 40px rgba(0,0,0,.6); }
+  .pop.open, #shade.open { display:block; }
+  .pop h3 { font-size:28px; font-weight:800; margin:0 0 6px; }
+  .pop .undo { position:absolute; right:16px; top:14px; width:40px; height:40px; border-radius:50%; border:none; background:var(--red); color:#fff; font-size:22px; cursor:pointer; line-height:1; }
+  #popLog { right:max(62px,calc((100vw - 1476px)/2 + 62px)); width:422px; }
+  #popLog label { display:block; font-weight:800; font-size:14px; margin:14px 0 8px; }
+  #popLog input { width:100%; height:46px; border-radius:7px; border:1px solid #6a6a74; background:#101014; color:#fff; font:inherit; font-size:17px; padding:0 14px; }
+  #popLog .fg { text-align:right; margin:14px 0 16px; } #popLog .fg a { color:#ff7a75; text-decoration:none; font-size:14px; }
+  #popLog .plate { width:100%; justify-content:center; height:48px; }
+  #popLog .mk { display:block; text-align:center; margin-top:18px; color:#fff; text-decoration:none; }
+  #popGames { left:max(62px,calc((100vw - 1476px)/2 + 455px)); width:524px; }
+  #popMenu { left:max(62px,calc((100vw - 1476px)/2 + 250px)); width:300px; }
+  .pop .item { display:flex; align-items:center; gap:18px; padding:10px 0 12px; border-top:1px solid #3a3a42; color:#fff; text-decoration:none; }
+  .pop .item img { width:62px; height:62px; } .pop .item b { font-size:21px; display:block; } .pop .item span { color:#c9c9c4; }
+  .pop .li { display:block; padding:12px 0; border-top:1px solid #3a3a42; color:#fff; text-decoration:none; font-weight:700; }
+  @media (max-width:900px) {
+    .in { padding:0 16px; }
+    .bar { flex-wrap:wrap; height:auto; padding:10px 0 12px; gap:6px; }
+    .logo { margin-right:6px; } .logo svg { width:36px; height:36px; } .logo b { font-size:21px; } .logo small { font-size:8.5px; letter-spacing:1.6px; }
+    .sepr, .tabn.on { display:none; } .tabn { margin:0 4px; font-size:15px; }
+    #logBtn { margin-left:auto; padding:8px 13px; font-size:15px; order:5; }
+    .search { order:9; width:100%; max-width:none; margin:4px 0 0; }
+    .strip .in { justify-content:flex-start; } .strip a { width:92px; font-size:13px; } .strip img { width:52px; height:52px; }
+    .hero { background:#000; } .hero .in { padding-top:14px; padding-bottom:26px; min-height:0; }
+    .hero-ph { display:block; width:100%; height:auto; }
+    .kick { font-size:11px; letter-spacing:2px; }
+    .facts s.br { display:block; height:0; overflow:hidden; margin:0; }
+    .two, .rows { grid-template-columns:minmax(0,1fr); gap:14px; } .rows { gap:8px; }
+    .sec h2 { font-size:28px; } .sec { margin:26px 0 14px; } .sec a { font-size:13px; }
+    .gp .ban { height:98px; } .gp .ban img { height:140px; } .gp b { font-size:24px; }
+    .foot nav { margin-left:0; gap:20px; width:100%; }
+    .pop { left:10px !important; right:10px !important; width:auto !important; top:64px; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><polyline points="2,24 14,24 19,10 26,38 31,24 46,24" fill="none" stroke="#e63329" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Pulse Labs Studio</span></a>
-  <nav>
-    <a class="nav" href="products.html">Products</a>
-    <a class="nav" href="cart.html">Cart<span class="badge-n" id="cartN" style="display:none">0</span></a>
-    <a class="nav" href="account.html" id="acctLink">Sign in</a>
-    <button class="iconbtn" id="infoBtn" title="How this site works" aria-label="Information">👻</button>
-    <button class="iconbtn" id="invBtn" title="Invert colors" aria-label="Invert colors">◐</button>
-  </nav>
-</header>
+<header class="top"><div class="in bar">
+  <a class="logo" href="index.html" aria-label="Pulse Labs Studio home"><svg viewBox="0 0 48 48" aria-hidden="true"><polyline points="2,26 13,26 20,6 28,44 34,22 46,22" fill="none" stroke="#ff3b3b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>PULSE</b><small>LABS STUDIO</small></span></a>
+  <button class="hbtn" id="menuBtn" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <button class="hbtn" id="infoBtn" aria-label="Information" title="How this site works"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.6" stroke-linecap="round" stroke-width="2.4"/></svg></button>
+  <button class="hbtn" id="invBtn" aria-label="Invert colors" title="Invert colors"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19z" fill="#fff" opacity=".75"/><circle cx="12" cy="12" r="3" fill="#000" stroke="#fff" stroke-width="1.2"/></svg></button>
+  <span class="sepr"></span>
+  <a class="tabn on" href="index.html">Storefront</a>
+  <button class="tabn" id="gamesBtn">Games &amp; tools</button>
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search products" autocomplete="off" aria-label="Search products"><div id="hits"></div></div>
+  <button class="plate" id="logBtn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.500 8 6"/></svg><span id="logTxt">Log in</span></button>
+</div></header>
 
-<div class="wrap">
+<div class="strip"><div class="in">
+  <a href="pulse-dark/"><img src="assets/icons/pulse-dark.webp" width="72" height="72" alt="">Pulse Dark</a>
+  <a href="keyboard-studio/"><img src="assets/icons/keyboard-studio.webp" width="72" height="72" alt="">Keyboard Studio</a>
+  <a href="pls-clock-hud/"><img src="assets/icons/pls-clock-hud.webp" width="72" height="72" alt="">Clock HUD</a>
+  <a href="pls-pdf/"><img src="assets/icons/pls-pdf.webp" width="72" height="72" alt="">PLS PDF</a>
+  <a href="pls-authenticator/"><img src="assets/icons/pls-authenticator.webp" width="72" height="72" alt="">Authenticator</a>
+  <a href="pls-file-explorer/"><img src="assets/icons/pls-file-explorer.webp" width="72" height="72" alt="">File Explorer</a>
+  <a href="pls-notify/"><img src="assets/icons/pls-notify.webp" width="72" height="72" alt="">PLS Notify</a>
+  <a href="1992/about.html"><img src="assets/icons/1992.webp" width="72" height="72" alt="">1992</a>
+</div></div>
 
-  <div class="hero chop"><div class="chop">
-    <svg viewBox="0 0 520 46" aria-hidden="true"><polyline points="0,23 190,23 205,23 216,4 232,42 244,23 258,23 266,14 274,23 520,23" fill="none" stroke="#e63329" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    <h1>Pulse <em>Labs</em> Studio</h1>
-    <p>Apps for your phone, your PC and your browser. No ads. No subscriptions. Buy once, keep it.</p>
-    <a class="pill" href="products.html">See all products</a>
-    <a class="pill" href="account.html">Sign in / Create account</a>
-  </div></div>
-
-  <h2 class="sec">Live on Google Play</h2>
-  <div class="lives">
-    <a class="live" href="https://play.google.com/store/apps/details?id=com.pulselabs.mechakeyboards" rel="noopener"><img src="assets/icons/keyboard-studio.webp" width="96" height="96" alt=""><div><b>Keyboard Studio</b><span>Design and use your own themed Android keyboard.</span><i>Get it on Google Play</i></div></a>
-    <a class="live" href="https://play.google.com/store/apps/details?id=com.pulselabs.hud" rel="noopener"><img src="assets/icons/pls-clock-hud.webp" width="96" height="96" alt=""><div><b>PLS Clock HUD</b><span>An always-on heads-up display: clock, weather, status and messages.</span><i>Get it on Google Play</i></div></a>
+<section class="hero">
+  <img class="hero-ph" src="assets/home/pulse-dark-hero-phone.webp" width="650" height="322" alt="">
+  <div class="in">
+    <div class="kick"><i>////</i>DIRECT FROM PULSE &nbsp;/&nbsp; CHROME EXTENSION</div>
+    <h1>Pulse Dark</h1>
+    <p class="big">Give every website a dark mode.<br>Keep photos and buttons in color.</p>
+    <a class="plate" href="pulse-dark/">Explore Pulse Dark</a>
+    <p class="facts"><b>Free core</b><s>/</s>Pro $14.99 one time<s class="br">/</s><span id="payLine">Paddle checkout coming soon</span></p>
   </div>
-  <p class="sub" style="margin:10px 0 0">More about each: <a href="keyboard-studio/">Keyboard Studio</a> · <a href="pls-clock-hud/">PLS Clock HUD</a></p>
+</section>
 
-  <h2 class="sec">The lineup</h2>
-  <div class="tiles">
-    <a class="tile" href="pulse-dark/"><img class="ico" src="assets/icons/pulse-dark.webp" width="112" height="112" alt="" loading="lazy"><b>Pulse Dark</b><span class="line">Dark mode for every website. Free, with a one-time Pro.</span><span class="sys"><span class="badge">Chrome / Edge</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pls-pdf/"><img class="ico" src="assets/icons/pls-pdf.webp" width="112" height="112" alt="" loading="lazy"><b>PLS PDF</b><span class="line">Read, sign, merge and build PDFs.</span><span class="sys"><span class="badge">Android</span><span class="badge">Windows PC</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pls-authenticator/"><img class="ico" src="assets/icons/pls-authenticator.webp" width="112" height="112" alt="" loading="lazy"><b>PLS Authenticator</b><span class="line">Offline password vault and 2FA codes.</span><span class="sys"><span class="badge">Android</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pls-file-explorer/"><img class="ico" src="assets/icons/pls-file-explorer.webp" width="112" height="112" alt="" loading="lazy"><b>PLS File Explorer</b><span class="line">A fast, private file manager for phone and PC.</span><span class="sys"><span class="badge">Android</span><span class="badge">Windows PC</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pulsemark/"><img class="ico" src="assets/icons/pulsemark.webp" width="112" height="112" alt="" loading="lazy"><b>PulseMark</b><span class="line">Snip the screen and mark it up.</span><span class="sys"><span class="badge">Windows PC</span><span class="badge">Android</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pulse-128/"><img class="ico" src="assets/icons/pulse-128.webp" width="112" height="112" alt="" loading="lazy"><b>Pulse 128</b><span class="line">Everything inside your phone or PC, live.</span><span class="sys"><span class="badge">Android</span><span class="badge">Windows PC</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pulse-meds/"><img class="ico" src="assets/icons/pulse-meds.webp" width="112" height="112" alt="" loading="lazy"><b>Pulse Meds</b><span class="line">Offline medication reminders.</span><span class="sys"><span class="badge">Android</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pls-zip/"><img class="ico" src="assets/icons/pls-zip.webp" width="112" height="112" alt="" loading="lazy"><b>PLS Zip</b><span class="line">Open any zip or archive, old or new.</span><span class="sys"><span class="badge">Windows PC</span><span class="badge">Android</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pls-launcher/"><img class="ico" src="assets/icons/pls-launcher.webp" width="112" height="112" alt="" loading="lazy"><b>PLS Launcher</b><span class="line">Open the whole Pulse family in one tap.</span><span class="sys"><span class="badge">Android</span></span><span class="st">Coming soon</span></a>
-    <a class="tile" href="pls-notify/"><img class="ico" src="assets/icons/pls-notify.webp" width="112" height="112" alt="" loading="lazy"><b>PLS Notify</b><span class="line">Alerts from your own computers, on your phone in seconds.</span><span class="sys"><span class="badge">Android</span></span><span class="st">In testing</span></a>
-    <a class="tile" href="pls-sound/"><img class="ico" src="assets/icons/pls-sound.webp" width="112" height="112" alt="" loading="lazy"><b>PLS Sound</b><span class="line">Play it, or record what your PC plays straight to MP3.</span><span class="sys"><span class="badge">Windows PC</span></span><span class="st">In testing</span></a>
-    <a class="tile" href="pls-fill-sign/"><img class="ico" src="assets/icons/pls-fill-sign.webp" width="112" height="112" alt="" loading="lazy"><b>PLS Fill &amp; Sign</b><span class="line">Fill any form, sign it, send it. Free.</span><span class="sys"><span class="badge">Android</span></span><span class="st">In development</span></a>
-    <a class="tile" href="pls-glb-editor/"><img class="ico" src="assets/icons/pulse-cad.webp" width="112" height="112" alt="" loading="lazy"><b>Pulse CAD</b><span class="line">Sketch, extrude, cut and fix 3D models. Offline.</span><span class="sys"><span class="badge">Windows PC</span></span><span class="st">In development</span></a>
-    <a class="tile" href="1992/about.html"><img class="ico" src="assets/icons/1992.webp" width="112" height="112" alt="" loading="lazy"><b>1992</b><span class="line">Arcade jet combat, Desert Storm era.</span><span class="sys"><span class="badge">Android</span><span class="badge">Windows PC</span></span><span class="st">In development</span></a>
-  </div>
-
-  <h2 class="sec">How we do it</h2>
-  <div class="rules">
-    <div><b>Free means free</b><span>The core of every app is free. No ads paying for it.</span></div>
-    <div><b>Buy once</b><span>Extras are one fair one-time price. No subscriptions, ever.</span></div>
-    <div><b>Yours stays yours</b><span>Our apps work offline and never send your data to us.</span></div>
-    <div><b>30-day refund</b><span>No questions. See the <a href="refund.html">refund policy</a>.</span></div>
+<div class="in">
+  <div class="sec"><h2>On Google Play</h2><a href="products.html">Browse all products</a></div>
+  <div class="two">
+    <a class="gp" href="https://play.google.com/store/apps/details?id=com.pulselabs.mechakeyboards" rel="noopener">
+      <div class="ban" style="background:#4a1220"><img src="assets/home/keyboard-studio-banner.webp" alt="" loading="lazy"></div>
+      <div class="txt"><b>Keyboard Studio</b><span>Design your own Android keyboard.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 3l16 9-16 9z M4 3l11 12 M4 21L15 9"/></svg>View on Google Play</i></div>
+    </a>
+    <a class="gp" href="https://play.google.com/store/apps/details?id=com.pulselabs.hud" rel="noopener">
+      <div class="ban" style="background:#0f2e2e"><img src="assets/home/pls-clock-hud-banner.webp" alt="" loading="lazy"></div>
+      <div class="txt"><b>PLS Clock HUD</b><span>A clock, weather and status display for your cab.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 3l16 9-16 9z M4 3l11 12 M4 21L15 9"/></svg>View on Google Play</i></div>
+    </a>
   </div>
 
-  <h2 class="sec">About</h2>
-  <p>Pulse Labs Studio is the software studio of <strong>Pulse National LLC</strong> (Florida, USA): built on the road by a working trucker, finished at home. Give people the service and the money will follow.</p>
-  <p>
-    Pulse National LLC · 25941 SW 132 Ave, Homestead, FL 33032, USA<br>
-    Email: <a href="mailto:support@pulselabsstudio.com">support@pulselabsstudio.com</a>
-  </p>
+  <div class="sec"><h2>More from the studio</h2></div>
+  <div class="rows" id="more">
+    <a class="row2" href="pls-pdf/"><img src="assets/icons/pls-pdf.webp" alt="" loading="lazy"><div><b>PLS PDF</b><span>Read, sign and merge PDFs offline.</span></div><em>Coming soon</em></a>
+    <a class="row2" href="pulsemark/"><img src="assets/icons/pulsemark.webp" alt="" loading="lazy"><div><b>PulseMark</b><span>Capture your screen and mark it up.</span></div><em>Coming soon</em></a>
+    <a class="row2" href="pls-authenticator/"><img src="assets/icons/pls-authenticator.webp" alt="" loading="lazy"><div><b>PLS Authenticator</b><span>Offline password vault and 2FA codes.</span></div><em>Coming soon</em></a>
+    <a class="row2" href="pls-file-explorer/"><img src="assets/icons/pls-file-explorer.webp" alt="" loading="lazy"><div><b>PLS File Explorer</b><span>A fast, private file manager for phone and PC.</span></div><em>Coming soon</em></a>
+    <a class="row2" href="pulse-128/"><img src="assets/icons/pulse-128.webp" alt="" loading="lazy"><div><b>Pulse 128</b><span>Everything inside your phone or PC, live.</span></div><em>Coming soon</em></a>
+    <a class="row2" href="pulse-meds/"><img src="assets/icons/pulse-meds.webp" alt="" loading="lazy"><div><b>Pulse Meds</b><span>Offline medication reminders.</span></div><em>Coming soon</em></a>
+    <a class="row2" href="pls-zip/"><img src="assets/icons/pls-zip.webp" alt="" loading="lazy"><div><b>PLS Zip</b><span>Open any zip or archive, old or new.</span></div><em>Coming soon</em></a>
+    <a class="row2" href="pls-launcher/"><img src="assets/icons/pls-launcher.webp" alt="" loading="lazy"><div><b>PLS Launcher</b><span>Open the whole Pulse family in one tap.</span></div><em>Coming soon</em></a>
+    <a class="row2" href="pls-notify/"><img src="assets/icons/pls-notify.webp" alt="" loading="lazy"><div><b>PLS Notify</b><span>Alerts from your own computers, on your phone.</span></div><em>In testing</em></a>
+    <a class="row2" href="pls-sound/"><img src="assets/icons/pls-sound.webp" alt="" loading="lazy"><div><b>PLS Sound</b><span>Play it, or record what your PC plays to MP3.</span></div><em>In testing</em></a>
+    <a class="row2" href="pls-fill-sign/"><img src="assets/icons/pls-fill-sign.webp" alt="" loading="lazy"><div><b>PLS Fill &amp; Sign</b><span>Fill any form, sign it, send it. Free.</span></div><em>In development</em></a>
+    <a class="row2" href="pls-glb-editor/"><img src="assets/icons/pulse-cad.webp" alt="" loading="lazy"><div><b>Pulse CAD</b><span>Sketch, extrude, cut and fix 3D models. Offline.</span></div><em>In development</em></a>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="in"><b>Pulse Labs Studio</b> Built on the road, finished at home.
+    <nav><a href="mailto:support@pulselabsstudio.com">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></nav></div>
+  <div class="in legal">© 2026 Pulse National LLC · 25941 SW 132 Ave, Homestead, FL 33032, USA · support@pulselabsstudio.com. Pulse Labs Studio is the developer name of Pulse National LLC on Google Play. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all our orders. No ads, no subscriptions; 30-day refunds, see the <a href="refund.html">refund policy</a>.</div>
+</footer>
+
+<div id="shade"></div>
+
+<div class="pop" id="popLog" role="dialog" aria-label="Log in">
+  <button class="undo" data-close aria-label="Back">↶</button>
+  <h3>Log in</h3>
+  <div>Your Pulse Labs Studio account</div>
+  <form id="logForm">
+    <label for="lEmail">Email address</label><input id="lEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <label for="lPass">Password</label><input id="lPass" type="password" placeholder="••••••••••" autocomplete="current-password" required>
+    <div class="fg"><a href="account.html">Forgot password?</a></div>
+    <button class="plate" type="submit">Log in</button>
+    <div class="msg" id="logMsg"></div>
+  </form>
+  <a class="mk" href="account.html">Create an account</a>
+</div>
+
+<div class="pop" id="popGames" role="dialog" aria-label="Games and tools">
+  <button class="undo" data-close aria-label="Back">↶</button>
+  <h3 style="margin-bottom:14px">Games &amp; tools</h3>
+  <a class="item" href="1992/"><img src="assets/icons/1992.webp" alt=""><div><b>1992</b><span>Play the arcade jet shooter test build.</span></div></a>
+  <a class="item" href="1992/blender/"><img src="assets/icons/1992-blender.webp" alt=""><div><b>1992 Blender Test</b><span>The jet shooter with the clean Blender models.</span></div></a>
+  <a class="item" href="desert-drift/"><img src="assets/icons/desert-drift.webp" alt=""><div><b>1992 Desert Drift</b><span>Race a buggy across the desert.</span></div></a>
+  <a class="item" href="EOD/"><img src="assets/icons/eod.webp" alt=""><div><b>Editor of Doom</b><span>Build a Doom map in your browser.</span></div></a>
+</div>
+
+<div class="pop" id="popMenu" role="dialog" aria-label="Menu">
+  <button class="undo" data-close aria-label="Back">↶</button>
+  <h3 style="margin-bottom:14px">Menu</h3>
+  <a class="li" href="products.html">All products</a>
+  <a class="li" href="cart.html">Cart<span class="badge-n" id="cartN" style="display:none">0</span></a>
+  <a class="li" href="account.html">My account</a>
+  <a class="li" href="mailto:support@pulselabsstudio.com">Support</a>
+  <a class="li" href="downloads.html">Tester sign in</a>
 </div>
 
 <div id="manual" role="dialog" aria-modal="true"><div class="box">
   <button class="ok-x" id="manualOk" aria-label="Close">✔</button>
   <h2 style="margin-top:0">How this site works</h2>
   <p><b>Tap any icon</b> to open that app's page: what it does, with pictures of it doing it.</p>
-  <p><b>Products</b> is the store: prices, cart and checkout.</p>
-  <p><b>Sign in</b>: your account holds what you bought and your Pulse keys. Make one with your email and a password.</p>
+  <p><b>Search products</b>: type a few letters and pick from the list.</p>
+  <p><b>Games &amp; tools</b>: things you can play or use right here in the browser.</p>
+  <p><b>Log in</b>: your account holds what you bought and your Pulse keys.</p>
   <p><b>Paying</b>: the payment window comes from Paddle, our reseller. Your card number never reaches us.</p>
-  <p>◐ flips the colors.</p>
+  <p>The eye flips the colors.</p>
 </div></div>
-<footer class="wrap" style="padding-top:16px">© 2026 Pulse National LLC · Pulse Labs Studio is the developer name of Pulse National LLC on Google Play. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all our orders. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="downloads.html">Tester sign in</a></footer>
-<script>PLS.header();</script>
+
+<script>
+(function () {
+  PLS.header();
+  var $ = function (id) { return document.getElementById(id); };
+  // drop-down panels: one open at a time; the red undo arrow, the dark area or Esc closes
+  var shade = $('shade'), pops = ['popLog', 'popGames', 'popMenu'];
+  function closeAll() { pops.forEach(function (p) { $(p).classList.remove('open'); }); shade.classList.remove('open'); }
+  function open(id) { closeAll(); $(id).classList.add('open'); shade.classList.add('open'); var f = $(id).querySelector('input'); if (f) f.focus(); }
+  shade.onclick = closeAll;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); hide(); } });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) { b.onclick = closeAll; });
+  $('gamesBtn').onclick = function () { open('popGames'); };
+  $('menuBtn').onclick = function () { open('popMenu'); };
+  // log in
+  if (PLS.user()) $('logTxt').textContent = 'Account';
+  $('logBtn').onclick = function () { if (PLS.user()) { location.href = 'account.html'; return; } open('popLog'); };
+  $('logForm').onsubmit = function (e) {
+    e.preventDefault(); var m = $('logMsg');
+    if (!PLS.ready) { m.className = 'msg'; m.textContent = 'Accounts open with the store. Coming soon.'; return; }
+    m.className = 'msg'; m.textContent = 'Logging in…';
+    PLS.signIn($('lEmail').value.trim(), $('lPass').value).then(function () { location.href = 'account.html'; })
+      .catch(function (err) { m.className = 'msg err'; m.textContent = /invalid/i.test(err.message) ? 'That email and password don\'t match.' : (/confirm/i.test(err.message) ? 'Check your email and tap the link we sent first.' : 'Could not log in right now. Try again.'); });
+  };
+  // product search: the list is what's on this page plus the two games & tools
+  var list = [];
+  function add(name, line, href, icon) { if (!list.some(function (p) { return p.href === href; })) list.push({ name: name, line: line, href: href, icon: icon }); }
+  add('Pulse Dark', 'Dark mode for every website. Chrome and Edge.', 'pulse-dark/', 'assets/icons/pulse-dark.webp');
+  add('Keyboard Studio', 'Design your own Android keyboard.', 'keyboard-studio/', 'assets/icons/keyboard-studio.webp');
+  add('PLS Clock HUD', 'A clock, weather and status display.', 'pls-clock-hud/', 'assets/icons/pls-clock-hud.webp');
+  Array.prototype.forEach.call(document.querySelectorAll('#more .row2'), function (a) { add(a.querySelector('b').textContent, a.querySelector('span').textContent, a.getAttribute('href'), a.querySelector('img').getAttribute('src')); });
+  add('1992', 'Arcade jet shooter. Play the test build.', '1992/about.html', 'assets/icons/1992.webp');
+  add('1992 Blender Test', 'The jet shooter with the clean Blender models.', '1992/blender/', 'assets/icons/1992-blender.webp');
+  add('1992 Desert Drift', 'Race a buggy across the desert.', 'desert-drift/', 'assets/icons/desert-drift.webp');
+  add('Editor of Doom', 'Build a Doom map in your browser.', 'EOD/', 'assets/icons/eod.webp');
+  var q = $('q'), hits = $('hits');
+  function hide() { hits.style.display = 'none'; }
+  function show() {
+    var t = q.value.trim().toLowerCase(); if (!t) { hide(); return; }
+    var found = list.filter(function (p) { return (p.name + ' ' + p.line).toLowerCase().indexOf(t) >= 0; }).slice(0, 8);
+    hits.innerHTML = found.length ? found.map(function (p, i) { return '<a href="' + p.href + '"' + (i ? '' : ' class="on"') + '><img src="' + p.icon + '" alt=""><div><b>' + PLS.esc(p.name) + '</b><span>' + PLS.esc(p.line) + '</span></div></a>'; }).join('') : '<p>Nothing by that name. <a href="products.html">Browse all products</a></p>';
+    hits.style.display = 'block';
+  }
+  q.addEventListener('input', show); q.addEventListener('focus', show);
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = hits.querySelector('a'); if (a && hits.style.display === 'block') location.href = a.getAttribute('href'); } });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.search')) hide(); });
+})();
+</script>
 </body>
 </html>
