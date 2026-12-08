@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 .eye:hover{opacity:.85}
 </style>
 <div class="top">
-  <div class="brand">PLS <b>SVG</b> Tracer</div><div class="ver">v0.2.0</div>
+  <div class="brand">PLS <b>SVG</b> Tracer</div><div class="ver">v0.3.0</div>
   <label class="pill" for="file">Open picture</label><input id="file" type="file" accept="image/*" hidden>
   <button class="pill" id="dl">Download SVG</button><button class="pill" id="cp">Copy SVG</button>
   <button class="pill round" id="info" title="Manual and About">i</button><button class="eye" id="inv" title="Invert colors (3 looks)" aria-label="Invert colors"></button>
@@ -52,7 +52,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
   <div class="pane"><div class="ph">Your picture<div class="sp"><button class="tab on" data-v="orig">Original</button><button class="tab" data-v="mask">Silhouette</button><button class="tab" data-v="over">Trace over it</button></div></div>
    <div class="view" id="lv"><img id="limg" alt="Your picture"><canvas id="lcan"></canvas><svg id="lsvg"></svg></div>
    <div class="stats" id="istats"></div></div>
-  <div class="pane"><div class="ph">The SVG<div class="sp"><button class="tab on" data-r="fill">Filled</button><button class="tab" data-r="nodes">Lines and nodes</button></div></div>
+  <div class="pane"><div class="ph">The SVG<div class="sp"><button class="tab" data-m="hand" title="Straight lines first, then 3-point arcs">Hand</button><button class="tab" data-m="arc" title="Lines and arcs, automatic">Auto</button><button class="tab" data-m="dense" title="A point every few pixels, like the pen tool">Pen</button><button class="tab on" data-r="fill">Filled</button><button class="tab" data-r="nodes">Lines and nodes</button></div></div>
    <div class="view" id="rv"><svg id="rsvg"></svg></div>
    <div class="stats" id="ostats"></div></div>
  </div>
@@ -87,7 +87,8 @@ dialog::backdrop{background:#000a}dialog h2{font:700 24px Rajdhani,sans-serif;ma
   <div class="row"><label for="sm">Smooth</label><input id="sm" type="range" min="0" max="8" value="3"><span id="smv"></span><small>Irons out jaggies before tracing.</small></div>
   <div class="row"><label for="tol">Detail</label><input id="tol" type="range" min="2" max="60" value="15"><span id="tolv"></span><small>Left: follows every bump. Right: fewer, cleaner pieces.</small></div>
   <div class="row"><label for="cor">Corners</label><input id="cor" type="range" min="15" max="120" value="45"><span id="corv"></span><small>How sharp a turn must be to stay a hard corner.</small></div>
-  <div class="row"><label for="cur">Curves</label><select id="cur"><option value="hand">Hand method: straight lines first, then arcs</option><option value="arc">Auto: lines and 3-point arcs</option><option value="line">Straight lines only</option></select><small>Hand method lays every straight line first, then bridges each gap with a sharp corner or one 3-point arc.</small></div>
+  <div class="row"><label for="cur">Curves</label><select id="cur"><option value="hand">Hand method: straight lines first, then arcs</option><option value="arc">Auto: lines and 3-point arcs</option><option value="line">Straight lines only</option><option value="dense">Pen trace: a point every few pixels (hand-drawn art)</option></select><small>Hand method lays every straight line first, then bridges each gap with a sharp corner or one 3-point arc.</small></div>
+  <div class="row"><label for="dsp">Point every</label><input id="dsp" type="range" min="1" max="12" step="0.5" value="3"><span id="dspv"></span><small>Pen trace only: how far apart the outline points sit. Smaller = more points, tighter fit.</small></div>
   <div class="row"><label for="mlen">Shortest line</label><input id="mlen" type="range" min="4" max="80" value="14"><span id="mlenv"></span><small>Straight stretches at least this long (pixels) become lines.</small></div>
   <div class="row"><label for="eq">Match angles</label><input id="eq" type="range" min="0" max="5" step="0.5" value="1.5"><span id="eqv"></span><small>Lines this close to parallel or mirrored (both legs of an A) get the exact same angle.</small></div>
   <div class="row"><label for="sq">Square up</label><input id="sq" type="range" min="0" max="15" value="4"><span id="sqv"></span><small>Lines this close to level or plumb become exactly level or plumb.</small></div>
@@ -100,8 +101,9 @@ dialog::backdrop{background:#000a}dialog h2{font:700 24px Rajdhani,sans-serif;ma
  </div>
 </div>
 <dialog id="man"><h2>PLS SVG Tracer</h2>
-<p>Version 0.2.0 · Pulse Labs Studio · support@pulselabsstudio.com</p>
+<p>Version 0.3.0 · Pulse Labs Studio · support@pulselabsstudio.com</p>
 <p><b>How it works.</b> Your picture is flattened onto white and turned into a pure black silhouette (color and shading are dropped). Specks and pinholes are cleaned, the art is made thinner or thicker if you ask, then every edge is traced and rebuilt from straight lines and three-point arcs. Hard corners stay sharp, near-level lines are squared up.</p>
+<p><b>Three ways to trace</b> (buttons over the SVG): <b>Hand</b> lays the straight lines first, then one 3-point arc or a sharp corner in each gap. <b>Auto</b> fits lines and arcs everywhere. <b>Pen</b> walks the edge and drops a point every few pixels, like cutting out with the pen tool: best for hand-drawn art.</p>
 <p><b>Tips.</b> Logos and lettering: raise Detail and Square up. Hand sketches: lower Detail, more Smooth. Colored art on white: "Anything not background". Dark art on a busy photo: "Dark parts only".</p>
 <p><b>Your picture never leaves this page.</b> Tracing runs in your browser; nothing is uploaded or kept.</p>
 <p><b>Check for updates:</b> this page is always the newest version.</p>
@@ -110,12 +112,12 @@ dialog::backdrop{background:#000a}dialog h2{font:700 24px Rajdhani,sans-serif;ma
 {
 const $=id=>document.getElementById(id);
 const S={img:null,W:0,H:0,mask:null,loops:[],svg:'',lv:'orig',rv:'fill'};
-const CTRL=['mode','thr','invm','spk','hol','wt','sm','tol','cor','cur','mlen','eq','sq','col','wbg','dec'];
+const CTRL=['mode','thr','invm','spk','hol','wt','sm','tol','cor','cur','dsp','mlen','eq','sq','col','wbg','dec'];
 const DEF={};CTRL.forEach(k=>{const e=$(k);DEF[k]=e.type==='checkbox'?e.checked:e.value});
 try{const s=JSON.parse(localStorage.getItem('plstrace')||'{}');for(const k in s){const e=$(k);if(e){if(e.type==='checkbox')e.checked=s[k];else e.value=s[k]}}}catch(e){}
 const lab=()=>{$('thrv').textContent=$('thr').value;$('spkv').textContent=$('spk').value;$('holv').textContent=$('hol').value;
  const w=+$('wt').value;$('wtv').textContent=(w>0?'+':'')+w+' px';$('smv').textContent=$('sm').value;$('tolv').textContent=(+$('tol').value/10).toFixed(1)+' px';
- $('corv').textContent=$('cor').value+'°';$('sqv').textContent=$('sq').value+'°';$('mlenv').textContent=$('mlen').value+' px';$('eqv').textContent=$('eq').value+'°';$('decv').textContent=$('dec').value};
+ $('corv').textContent=$('cor').value+'°';$('sqv').textContent=$('sq').value+'°';$('mlenv').textContent=$('mlen').value+' px';$('dspv').textContent=$('dsp').value+' px';$('eqv').textContent=$('eq').value+'°';$('decv').textContent=$('dec').value};
 let tm=0,stage=0;const later=(from)=>{stage=Math.min(stage||9,from);clearTimeout(tm);tm=setTimeout(run,110)};
 CTRL.forEach(k=>$(k).addEventListener('input',()=>{lab();try{const s={};CTRL.forEach(c=>{const e=$(c);s[c]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem('plstrace',JSON.stringify(s))}catch(e){}
  later(['mode','thr','invm','spk','hol','wt'].includes(k)?1:['col','wbg','dec'].includes(k)?3:2)}));
@@ -230,10 +232,15 @@ function handLoop(p,tol,minLen,sq,eq){const L=p.length,V=dpIdx(p,Math.min(tol,0.
   const sub=[];fitRun([E,...inner,S2],tol,true,sub);let prev=E;for(const s of sub){s.a=prev;prev=s.p;segs.push(s)}}
  for(let k=0;k<segs.length;k++)segs[k].a=k?segs[k-1].p:segs[segs.length-1].p;
  return segs}
+function denseLoop(p,step){const L=p.length;let acc=0;const pts=[p[0]];for(let i=1;i<=L;i++){const a=p[i-1],b=p[i%L];let d=Math.hypot(b[0]-a[0],b[1]-a[1]);let t0=0;
+  while(acc+d*(1-t0)>=step){const need=step-acc,t=t0+need/d;pts.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);t0=t;acc=0}acc+=d*(1-t0)}
+ if(pts.length>3&&Math.hypot(pts[pts.length-1][0]-pts[0][0],pts[pts.length-1][1]-pts[0][1])<step*0.5)pts.pop();
+ if(pts.length<3)return null;return pts.map((q,i)=>({t:'L',a:pts[(i-1+pts.length)%pts.length],p:q}))}
 function trace(){const tol=+$('tol').value/10,sm=+$('sm').value,cd=+$('cor').value,arcs=$('cur').value!=='line',sq=+$('sq').value*Math.PI/180;
  const raw=loopsOf(S.mask,S.W,S.H);S.loops=[];let nodes=0,nL=0,nA=0;
  const hm=$('cur').value==='hand',mlen=+$('mlen').value,eq=+$('eq').value;
  for(const l0 of raw){const p=smooth(l0,sm),L=p.length,k=Math.max(2,Math.min(Math.floor(L/6),3+sm));
+  if($('cur').value==='dense'){const ds=denseLoop(p,+$('dsp').value);if(ds){S.loops.push(ds);nodes+=ds.length;nL+=ds.length}continue}
   if(hm){const hs=handLoop(p,tol,mlen,sq,eq);if(hs&&hs.length){S.loops.push(hs);nodes+=hs.length;for(const q of hs)q.t==='L'?nL++:nA++;continue}}
   const turn=new Float32Array(L);for(let i=0;i<L;i++){const a=p[(i-k+L)%L],b=p[i],c=p[(i+k)%L];
    let t=Math.atan2(c[1]-b[1],c[0]-b[0])-Math.atan2(b[1]-a[1],b[0]-a[0]);while(t>Math.PI)t-=2*Math.PI;while(t<-Math.PI)t+=2*Math.PI;turn[i]=Math.abs(t)}
@@ -266,6 +273,9 @@ function render(){const dec=+$('dec').value,d=pathD(dec),col=$('col').value,{W,H
 function run(){if(!S.px)return;const st=stage;stage=0;if(st<=1)buildMask();if(st<=2)trace();render();showLeft()}
 function showLeft(){$('limg').style.display=S.lv==='mask'?'none':'';$('lcan').style.display=S.lv==='mask'?'':'none';$('lsvg').style.display=S.lv==='over'?'':'none'}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));S.lv=b.dataset.v;render();showLeft()});
+const markM=()=>document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===$('cur').value));markM();
+$('cur').addEventListener('input',markM);
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$('cur').value=b.dataset.m;$('cur').dispatchEvent(new Event('input'))});
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));S.rv=b.dataset.r;render()});
 /* ---------- in / out ---------- */
 const take=f=>{if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{loadImage(r.result,f.name.replace(/\.[^.]+$/,''));$('note').textContent='Traced in your browser. Nothing is uploaded.'};r.readAsDataURL(f)};
