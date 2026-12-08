@@ -1,0 +1,13 @@
+{
+  "about": "Internal Lab tools shown first on the private downloads page after sign-in. Watch-Lab.ps1 seals each page with its own key (owner, 2026-12-08: \"This is all internal stuff\"). Add a tool here: id, name, blurb, and where its single-file page lives.",
+  "tools": [
+    {
+      "id": "svg-tracer",
+      "name": "SVG Tracer",
+      "blurb": "Picture in, clean SVG out · runs in your browser",
+      "repo": "jstetson-bit/gundam-farm-note20",
+      "ref": "svg-tracer-20261208",
+      "path": "projects/svg-tracer/web/index.html"
+    }
+  ]
+}

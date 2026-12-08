@@ -34,3 +34,8 @@ the header and hero, the Doom editor link off the footer. Site v0.9.0.
 James: "Pulse Labs, SVG Tracer, and the TTF editor. Those need to be available when I log in to the website on the back
 end. So when I log in as the behind the security check, that needs to be on the main page."
 Decided: a "The Lab" row at the top of the private downloads page (SVG Tracer, TTF Factory, the Lab page). Site v0.10.2.
+
+## 2026-12-08 5:51 PM ET — Lab tools locked behind the sign-in
+James: "Yes, obviously I want them locked the way the downloads list is locked. This is all internal stuff."
+Decided: Lab pages are sealed in the vault by the farm (Watch-Lab.ps1, tools/lab.json) and opened only after sign-in;
+the public /lab/ folder is removed from the site. Site v0.11.0.
