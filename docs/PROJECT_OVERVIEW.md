@@ -4,6 +4,11 @@
 Public home of Pulse Labs Studio (Pulse National LLC). Lists every finished Pulse Labs app as a
 "jump card" on the Downloads page, with direct downloads. Later: user accounts, forums, profiles.
 
+## Front page (v0.9.0)
+`index.html`: hero, "Live on Google Play" strip, the lineup of product icons (`assets/icons/<slug>.webp`, one per
+product, made from the farm repo's `art/icons-v3-insides/rim/`), how-we-do-it, company block. A new product gets a tile
+here and an icon in `assets/icons/` when its page goes up.
+
 ## Who it's for
 PRIVATE. The downloads page is for James and the people he hands a name + password to (testers like
 Katy). The public home page only has a small "Sign in" link in the footer. The page is marked noindex.

@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.9.0 — 2026-12-08
+- **New front page ("faceplate").** Asked 2026-12-08 4:54 PM ET, built and added the same day. The old page still said
+  "First release: EVA Clock, coming soon to Google Play" and linked the Doom editor from the footer.
+- The front page now shows the product icons (v3 set: the symbol inside the thin red chamfered outline, from the farm
+  repo's `art/icons-v3-insides/rim/`, saved small in `assets/icons/`, 256 px webp, 16 files, about 150 KB together).
+  Tap an icon to open that product's page.
+- **Live on Google Play** strip on top: Keyboard Studio and PLS Clock HUD with their store links.
+- **Sign in** is in the header and in the hero ("Sign in / Create account" → account.html). The private downloads
+  sign-in stays in the footer as "Tester sign in".
+- Header is now the same one as Products (Products, Cart, Sign in, ghost manual, invert).
+- EOD link removed from the footer (the /EOD/ page itself is untouched). "On the horizon" audiobook lines removed.
+- Company block kept: Pulse National LLC, Homestead address, support email, Privacy / Terms / Refund links, Paddle line.
+- Pulse CAD is shown under its new name with its own mark; its product page and products.html still say
+  "PLS GLB Editor" (to be renamed by the Pulse CAD lane).
+- Checked in headless Chromium at 1280 px (PC) and 412 px (phone): no script errors, no missing pictures.
+
 ## v0.8.0 — 2026-11-25
 - Paddle-ready legal pages: **Terms** (terms.html), **Refund policy** (refund.html: 30 days, no questions), and a rewritten
   **Privacy** page that tells the truth about the store, accounts and reports (EVA Clock / PLS Clock HUD section kept as it was).
