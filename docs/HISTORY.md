@@ -29,3 +29,8 @@ bottom, and like that probably shouldn't be there. With a login and ... maybe no
 items we have."
 Decided: the front page leads with the icons (v3 red-outline set), the two apps live on Google Play on top, sign-in in
 the header and hero, the Doom editor link off the footer. Site v0.9.0.
+
+## 2026-12-08 5:38 PM ET — The Lab on the main page after sign-in
+James: "Pulse Labs, SVG Tracer, and the TTF editor. Those need to be available when I log in to the website on the back
+end. So when I log in as the behind the security check, that needs to be on the main page."
+Decided: a "The Lab" row at the top of the private downloads page (SVG Tracer, TTF Factory, the Lab page). Site v0.10.2.
