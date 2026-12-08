@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.10.2 — 2026-12-08
+- **The Lab is first thing after sign-in** (owner, 5:38 PM ET). The private downloads page now opens with a "The Lab"
+  row above the shelves: SVG Tracer (opens /lab/svg-tracer/), TTF Factory (opens its PC download card with the
+  version; the web version is still being built), and the Lab page. Site PR #117. The /lab/ pages themselves are
+  unlisted and kept out of search engines; the sign-in guards the downloads list, not those page addresses.
+
 ## v0.10.1 — 2026-12-08
 - **Log in takes a name, not only an email** (owner, 5:32 PM ET, after the box refused "Elfuego": "I don't have an email
   when I log in. It's just my name, my game name"). The box now says "Name or email". A name (no @) is handed to the
