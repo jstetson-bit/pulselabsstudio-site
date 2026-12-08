@@ -93,7 +93,7 @@
   #popLog .mk { display:block; text-align:center; margin-top:18px; color:#fff; text-decoration:none; }
   #popGames { left:max(62px,calc((100vw - 1476px)/2 + 455px)); width:524px; }
   #popMenu { left:max(62px,calc((100vw - 1476px)/2 + 250px)); width:300px; }
-  .pop .item { display:flex; align-items:center; gap:18px; padding:12px 0 18px; border-top:1px solid #3a3a42; color:#fff; text-decoration:none; }
+  .pop .item { display:flex; align-items:center; gap:18px; padding:10px 0 12px; border-top:1px solid #3a3a42; color:#fff; text-decoration:none; }
   .pop .item img { width:62px; height:62px; } .pop .item b { font-size:21px; display:block; } .pop .item span { color:#c9c9c4; }
   .pop .li { display:block; padding:12px 0; border-top:1px solid #3a3a42; color:#fff; text-decoration:none; font-weight:700; }
   @media (max-width:900px) {
@@ -207,6 +207,8 @@
   <button class="undo" data-close aria-label="Back">↶</button>
   <h3 style="margin-bottom:14px">Games &amp; tools</h3>
   <a class="item" href="1992/"><img src="assets/icons/1992.webp" alt=""><div><b>1992</b><span>Play the arcade jet shooter test build.</span></div></a>
+  <a class="item" href="1992/blender/"><img src="assets/icons/1992-blender.webp" alt=""><div><b>1992 Blender Test</b><span>The jet shooter with the clean Blender models.</span></div></a>
+  <a class="item" href="desert-drift/"><img src="assets/icons/desert-drift.webp" alt=""><div><b>1992 Desert Drift</b><span>Race a buggy across the desert.</span></div></a>
   <a class="item" href="EOD/"><img src="assets/icons/eod.webp" alt=""><div><b>Editor of Doom</b><span>Build a Doom map in your browser.</span></div></a>
 </div>
 
@@ -262,6 +264,8 @@
   add('PLS Clock HUD', 'A clock, weather and status display.', 'pls-clock-hud/', 'assets/icons/pls-clock-hud.webp');
   Array.prototype.forEach.call(document.querySelectorAll('#more .row2'), function (a) { add(a.querySelector('b').textContent, a.querySelector('span').textContent, a.getAttribute('href'), a.querySelector('img').getAttribute('src')); });
   add('1992', 'Arcade jet shooter. Play the test build.', '1992/about.html', 'assets/icons/1992.webp');
+  add('1992 Blender Test', 'The jet shooter with the clean Blender models.', '1992/blender/', 'assets/icons/1992-blender.webp');
+  add('1992 Desert Drift', 'Race a buggy across the desert.', 'desert-drift/', 'assets/icons/desert-drift.webp');
   add('Editor of Doom', 'Build a Doom map in your browser.', 'EOD/', 'assets/icons/eod.webp');
   var q = $('q'), hits = $('hits');
   function hide() { hits.style.display = 'none'; }
