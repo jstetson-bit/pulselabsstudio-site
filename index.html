@@ -137,7 +137,7 @@
   <a href="pls-authenticator/"><img src="assets/icons/pls-authenticator.webp" width="72" height="72" alt="">Authenticator</a>
   <a href="pls-file-explorer/"><img src="assets/icons/pls-file-explorer.webp" width="72" height="72" alt="">File Explorer</a>
   <a href="pls-notify/"><img src="assets/icons/pls-notify.webp" width="72" height="72" alt="">PLS Notify</a>
-  <a href="1992/about.html"><img src="assets/icons/1992.webp" width="72" height="72" alt="">1992</a>
+  <a href="pulsemark/"><img src="assets/icons/pulsemark.webp" width="72" height="72" alt="">PulseMark</a>
 </div></div>
 
 <section class="hero">
@@ -192,9 +192,9 @@
 <div class="pop" id="popLog" role="dialog" aria-label="Log in">
   <button class="undo" data-close aria-label="Back">↶</button>
   <h3>Log in</h3>
-  <div>Your Pulse Labs Studio account</div>
+  <div>Your Pulse Labs Studio account. Testers: your name. Customers: your email.</div>
   <form id="logForm">
-    <label for="lEmail">Email address</label><input id="lEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <label for="lEmail">Name or email</label><input id="lEmail" type="text" placeholder="Your name, or you@example.com" autocomplete="username" autocapitalize="none" required>
     <label for="lPass">Password</label><input id="lPass" type="password" placeholder="••••••••••" autocomplete="current-password" required>
     <div class="fg"><a href="account.html">Forgot password?</a></div>
     <button class="plate" type="submit">Log in</button>
@@ -228,7 +228,7 @@
   <p><b>Tap any icon</b> to open that app's page: what it does, with pictures of it doing it.</p>
   <p><b>Search products</b>: type a few letters and pick from the list.</p>
   <p><b>Games &amp; tools</b>: things you can play or use right here in the browser.</p>
-  <p><b>Log in</b>: your account holds what you bought and your Pulse keys.</p>
+  <p><b>Log in</b>: testers type their name and password and land in the private downloads. Customers type their email; the account holds what you bought and your Pulse keys.</p>
   <p><b>Paying</b>: the payment window comes from Paddle, our reseller. Your card number never reaches us.</p>
   <p>The eye flips the colors.</p>
 </div></div>
@@ -247,10 +247,17 @@
   $('gamesBtn').onclick = function () { open('popGames'); };
   $('menuBtn').onclick = function () { open('popMenu'); };
   // log in
-  if (PLS.user()) $('logTxt').textContent = 'Account';
-  $('logBtn').onclick = function () { if (PLS.user()) { location.href = 'account.html'; return; } open('popLog'); };
+  // testers sign in with a name (private downloads); customers with an email (store account)
+  var who = ''; try { if (localStorage.getItem('pls.vk')) who = localStorage.getItem('pls.who') || 'Downloads'; } catch (e) {}
+  if (who) $('logTxt').textContent = who; else if (PLS.user()) $('logTxt').textContent = 'Account';
+  $('logBtn').onclick = function () { if (who) { location.href = 'downloads.html'; return; } if (PLS.user()) { location.href = 'account.html'; return; } open('popLog'); };
   $('logForm').onsubmit = function (e) {
     e.preventDefault(); var m = $('logMsg');
+    var nm = $('lEmail').value.trim();
+    if (nm.indexOf('@') < 0) { // a name: hand it to the private downloads sign-in, which checks it and unlocks
+      try { sessionStorage.setItem('pls.handoff', JSON.stringify({ n: nm, p: $('lPass').value })); } catch (x) {}
+      $('lPass').value = ''; location.href = 'downloads.html'; return;
+    }
     if (!PLS.ready) { m.className = 'msg'; m.textContent = 'Accounts open with the store. Coming soon.'; return; }
     m.className = 'msg'; m.textContent = 'Logging in…';
     PLS.signIn($('lEmail').value.trim(), $('lPass').value).then(function () { location.href = 'account.html'; })

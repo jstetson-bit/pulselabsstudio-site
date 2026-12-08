@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.10.1 — 2026-12-08
+- **Log in takes a name, not only an email** (owner, 5:32 PM ET, after the box refused "Elfuego": "I don't have an email
+  when I log in. It's just my name, my game name"). The box now says "Name or email". A name (no @) is handed to the
+  private downloads sign-in, which checks it and opens the downloads; an email goes to the store account as before. The
+  hand-over is used once and wiped the moment the downloads page reads it; nothing is put in the address bar.
+- Once the downloads are unlocked on a device, the front page's Log in button shows the tester's name and opens the
+  downloads directly.
+- **1992 removed from the top icon strip** (owner: "you got 1992 up there on the upper right. That needs to be
+  removed"); PulseMark takes the slot. 1992 stays in Games & tools and in search.
+- Checked in headless Chromium at PC and phone width: a name with a wrong password lands on the downloads page with
+  "That name or password didn't work." and the hand-over is gone; an email still gets the store message; no script
+  errors, all links open. Not checked: a real name + real password (no test account here).
+
 ## v0.10.0 — 2026-12-08 (live 5:3x PM ET, site PR #115)
 - **Front page rebuilt to the owner's Storefront Concept** (PDF sent 5:15 PM ET, saved in `docs/concepts/`): header with
   the PULSE / LABS STUDIO mark, menu, info, invert eye, Storefront / Games & tools, product search and Log in; icon strip
