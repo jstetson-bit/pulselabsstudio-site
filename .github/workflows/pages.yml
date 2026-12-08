@@ -17,7 +17,7 @@ permissions:
 # keeping this one in a different lane stops them from cancelling the real deploy. Their runs fail harmlessly.
 concurrency:
   group: site-deploy-main
-  cancel-in-progress: true
+  cancel-in-progress: false   # a running deploy always finishes; newer pushes wait their turn (2026-12-08: farm updates kept killing deploys)
 jobs:
   deploy:
     runs-on: ubuntu-latest
