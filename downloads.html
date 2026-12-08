@@ -431,7 +431,7 @@
       return '<button class="card shelf"' + attrs + '><div class="art">' + art + '</div><div class="body"><div class="name">' + name +
         '</div><div class="count">' + blurb + '</div></div></button>';
     }
-    var tools = (manifest.lab || []).filter(function (x) { return x && x.id; });
+    var tools = [].concat(manifest.lab || []).filter(function (x) { return x && x.id; });
     if (!tools.length) tools = [{ id:'svg-tracer', name:'SVG Tracer', blurb:'Being locked in by the farm; ready within minutes' }];
     var ttf = (manifest.products || []).filter(function (p) { return /ttf\s*factory/i.test(p.name || ''); })[0];
     var v = ttf ? dlFor(ttf, 'windows').version : '';
@@ -444,7 +444,7 @@
       '</div>';
   }
   function openLab(id) {
-    var x = (manifest.lab || []).filter(function (t) { return t.id === id; })[0];
+    var x = [].concat(manifest.lab || []).filter(function (t) { return t.id === id; })[0];
     if (!x || !x.b) { toast('The farm is still locking this one in. Try again in a few minutes.'); return; }
     var w = window.open('', '_blank');   // open the tab now (inside the tap), fill it once unlocked
     if (w) w.document.write('<title>Unlocking ' + esc(x.name) + '</title><body style="margin:0;background:#0a0a0b;color:#fff;font:600 18px system-ui;display:grid;place-items:center;height:100vh">Unlocking ' + esc(x.name) + '…</body>');
