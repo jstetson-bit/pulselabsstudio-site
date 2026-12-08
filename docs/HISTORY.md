@@ -2,6 +2,13 @@
 
 The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
 
+## 2026-12-08 · Log in with a name; 1992 off the strip
+James, 5:32 PM ET, with a phone screenshot of the Log in box refusing "Elfuego" for lacking an @: "This looks pretty
+great, but I don't have an email when I log in. It's just my name, my game name." And: "you got 1992 up there on the
+upper right. That needs to be removed."
+Decided: one Log in box for both: a name goes to the private downloads, an email to the store account. 1992 comes off
+the icon strip (stays under Games & tools). Site v0.10.1.
+
 ## 2026-12-08 · Storefront concept
 James, 5:15 PM ET, sending "Pulse-Labs-Studio-Storefront-Concept.pdf": "check this shit out. I'm really liking this."
 Then 5:20 PM: "Be careful. I think GPT is working on it too."

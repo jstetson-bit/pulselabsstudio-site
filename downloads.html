@@ -1071,6 +1071,10 @@
 
   var saved = null; try { saved = localStorage.getItem('pls.vk') || sessionStorage.getItem('pls.vk'); } catch (e) {}
   if (saved) loadVault().then(function (v) { vault = v; return unlockWith(b64(saved)); }).then(showApp).catch(function () { try { localStorage.removeItem('pls.vk'); sessionStorage.removeItem('pls.vk'); } catch (e) {} });
+  // Handed over from the front page's Log in box (name + password typed there): used once, wiped at once.
+  var hand = null; try { hand = JSON.parse(sessionStorage.getItem('pls.handoff')); sessionStorage.removeItem('pls.handoff'); } catch (e) {}
+  if (hand && hand.n && !saved) { document.getElementById('nm').value = hand.n; document.getElementById('pw').value = hand.p || ''; hand = null;
+    if (lockView.requestSubmit) lockView.requestSubmit(); else goBtn.click(); }
 
   // ---------- shelf art ----------
   function artPC() {
