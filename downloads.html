@@ -483,8 +483,8 @@
     ms.forEach(function (m) {
       var hb = since(m.heartbeatAt), upH = m.uptimeHours != null ? +m.uptimeHours + (hb || 0) / 60 : null;
       var state = m.state === 'busy' ? 'Busy' : m.state === 'idle' ? 'Idle' : 'Offline';
-      html += '<div class="fm ' + esc(m.state) + '"><h2>' + esc(m.display) + ' <span class="pill ' + esc(m.state) + '">' + state + '</span></h2>' +
-        '<div class="stats"><span>Connected</span><b>' + (m.up ? 'yes · last heard ' + span(hb) + ' ago' : 'no · last heard ' + (hb != null ? span(hb) + ' ago' : 'never')) + '</b>' +
+      html += '<div class="fm ' + esc(m.state) + '" data-mach="' + esc(m.machine) + '"><h2>' + esc(m.display) + ' <span class="pill ' + esc(m.state) + '">' + state + '</span><span class="live" style="font-size:13px;font-weight:600;color:var(--dim)"></span></h2>' +
+        '<div class="stats"><span>Connected</span><b class="conn">' + (m.up ? 'yes · last heard ' + span(hb) + ' ago' : 'no · last heard ' + (hb != null ? span(hb) + ' ago' : 'never')) + '</b>' +
         '<span>Up for</span><b>' + (upH != null ? span(upH * 60) : '—') + '</b>' +
         '<span>Jobs</span><b>' + (m.jobs || []).length + ' running · ' + (m.namedWaiting || 0) + ' queued for it · ' + (m.doneCount || 0) + ' done today</b>' +
         '<span>CPU</span><b>' + esc(m.cpu || '—') + (m.cores ? ' · ' + m.cores + ' cores / ' + (m.threads || '?') + ' threads' : '') + '</b>' +
@@ -518,9 +518,49 @@
     app.innerHTML = html;
     document.getElementById('farmRefresh').onclick = function () {
       this.textContent = 'Refreshing…';
-      loadVault().then(function (v) { vault = v; return unlockWith(MK); }).then(viewFarm).catch(function () { viewFarm(); });
+      loadVault().then(function (v) { vault = v; return unlockWith(MK); }).then(function () { viewFarm(); farmPing(); }).catch(function () { viewFarm(); farmPing(); });
     };
     restoreScroll('farm');
+  }
+  // ---------- live check-in (owner 2026-12-08: "if I refresh this, there needs to be something that tells the machines to check in") ----------
+  // Refresh writes farm/ping.json to the tickets repo; every machine's door (each minute) answers with farm/<MACHINE>.json.
+  // Each card flips to its live answer as it arrives, usually within a minute.
+  var pingTimer = null;
+  function farmPing() {
+    if (!manifest.tickets || !manifest.tickets.token || !manifest.farm) return;
+    var t0 = Date.now(), at = new Date(t0).toISOString(), heard = {};
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.fm[data-mach]'));
+    cards.forEach(function (c) { var l = c.querySelector('.live'); if (l) l.textContent = 'asking it to check in…'; });
+    gh('farm/ping.json').then(function (old) {
+      return gh('farm/ping.json', { method: 'PUT', body: { message: 'farm page: check in now', content: textB64(JSON.stringify({ at: at, by: 'farm page' })), sha: old ? old.sha : undefined } });
+    }).catch(function () { cards.forEach(function (c) { var l = c.querySelector('.live'); if (l) l.textContent = 'could not reach the farm line'; }); });
+    if (pingTimer) clearInterval(pingTimer);
+    pingTimer = setInterval(function () {
+      var secs = Math.round((Date.now() - t0) / 1000);
+      cards.forEach(function (c) {
+        var id = c.getAttribute('data-mach'); if (heard[id]) return;
+        gh('farm/' + id + '.json').then(function (f) {
+          if (!f || heard[id]) return;
+          var a = JSON.parse(dec.decode(b64(f.content.replace(/\s/g, ''))));
+          if (new Date(a.at).getTime() < t0 - 5000) return;   // an older answer
+          heard[id] = true;
+          var busy = (a.running || []).length > 0, st = busy ? 'busy' : 'idle';
+          c.className = 'fm ' + st;
+          var pill = c.querySelector('.pill'); if (pill) { pill.className = 'pill ' + st; pill.textContent = busy ? 'Busy' : 'Idle'; }
+          var l = c.querySelector('.live'); if (l) { l.style.color = '#6fe08a'; l.textContent = '✔ checked in live, ' + Math.max(1, Math.round((new Date(a.at) - t0) / 1000)) + ' s after you asked'; }
+          var cn = c.querySelector('.conn'); if (cn) cn.textContent = 'yes · checked in at ' + clock(a.at) + (a.cpuPercent != null ? ' · CPU ' + a.cpuPercent + '%' : '') + (busy ? ' · running ' + a.running.map(function (j) { return j.project; }).join(', ') : ' · nothing running');
+        }).catch(function () { });
+      });
+      cards.forEach(function (c) { var id = c.getAttribute('data-mach'); if (!heard[id]) { var l = c.querySelector('.live'); if (l) l.textContent = 'waiting for it to answer… ' + secs + ' s'; } });
+      if (secs > 150 || cards.every(function (c) { return heard[c.getAttribute('data-mach')]; })) {
+        clearInterval(pingTimer); pingTimer = null;
+        cards.forEach(function (c) {
+          if (heard[c.getAttribute('data-mach')]) return;
+          c.className = 'fm offline'; var pill = c.querySelector('.pill'); if (pill) { pill.className = 'pill offline'; pill.textContent = 'Offline'; }
+          var l = c.querySelector('.live'); if (l) { l.style.color = '#ff8a80'; l.textContent = 'no answer in 2½ min'; }
+        });
+      }
+    }, 8000);
   }
   setInterval(function () {
     Array.prototype.forEach.call(document.querySelectorAll('[data-since]'), function (el) { el.textContent = span(since(el.getAttribute('data-since'))); });
