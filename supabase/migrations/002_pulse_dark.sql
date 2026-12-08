@@ -7,7 +7,7 @@ insert into public.products (id, name, purpose, systems, price_cents, sort) valu
   ('pulse-dark-pro', 'Pulse Dark Pro', 'Pick and recolor, Uniform, Flatten, every theme, schedules and more. One time.', '{chrome}', 1499, 61)
 on conflict (id) do nothing;
 
--- Who may see reports and publish fixes (Jason's account; add others by user id)
+-- Who may see reports and publish fixes (James's account; add others by user id)
 create table if not exists public.admins (
   user_id uuid primary key references auth.users(id) on delete cascade
 );
