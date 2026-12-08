@@ -48,7 +48,7 @@ jobs:
           # Sealed files come from the "vault" release through the plain download links (github.com/.../releases/download),
           # NOT one API call per file: with 300+ files and many deploys an hour that hit the API limit and every deploy
           # failed (2026-12-08 evening). Listing them costs a few API calls; the downloads cost none.
-          rid=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/vault" --jq .id 2>/dev/null || true)
+          rid=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/vault" --jq .id)   # fails the deploy (keeps the live site) rather than ship without the files
           if [ -n "$rid" ]; then
             gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$rid/assets?per_page=100" --jq '.[].name' | grep '\.bin$' > /tmp/vault-files.txt
             echo "vault files: $(wc -l < /tmp/vault-files.txt)"
