@@ -45,8 +45,15 @@ jobs:
           [ -d vault ] && cp -r vault _site/
           # Internal notes never ship.
           find _site -type d -name docs -prune -exec rm -rf {} +
-          if gh release view vault --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release download vault --repo "$GITHUB_REPOSITORY" --pattern '*.bin' --dir _site/v
+          # Sealed files come from the "vault" release through the plain download links (github.com/.../releases/download),
+          # NOT one API call per file: with 300+ files and many deploys an hour that hit the API limit and every deploy
+          # failed (2026-12-08 evening). Listing them costs a few API calls; the downloads cost none.
+          rid=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/vault" --jq .id 2>/dev/null || true)
+          if [ -n "$rid" ]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$rid/assets?per_page=100" --jq '.[].name' | grep '\.bin$' > /tmp/vault-files.txt
+            echo "vault files: $(wc -l < /tmp/vault-files.txt)"
+            xargs -P 8 -I{} curl -sSfL --retry 4 --retry-delay 2 -o "_site/v/{}" "https://github.com/$GITHUB_REPOSITORY/releases/download/vault/{}" < /tmp/vault-files.txt
+            ls _site/v | wc -l
           fi
           du -sh _site
       - uses: actions/upload-pages-artifact@v3
