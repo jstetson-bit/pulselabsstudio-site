@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 .eye:hover{opacity:.85}
 </style>
 <div class="top">
-  <div class="brand">PLS <b>SVG</b> Tracer</div><div class="ver">v0.4.1</div>
+  <div class="brand">PLS <b>SVG</b> Tracer</div><div class="ver">v0.5.0</div>
   <label class="pill" for="file">Open picture</label><input id="file" type="file" accept="image/*" hidden>
   <button class="pill" id="dl">Download SVG</button><button class="pill" id="cp">Copy SVG</button>
   <button class="pill round" id="info" title="Manual and About">i</button><button class="eye" id="inv" title="Invert colors (3 looks)" aria-label="Invert colors"></button>
@@ -92,6 +92,7 @@ dialog::backdrop{background:#000a}dialog h2{font:700 24px Rajdhani,sans-serif;ma
   <div class="row"><label for="mlen">Shortest line</label><input id="mlen" type="range" min="4" max="80" value="14"><span id="mlenv"></span><small>Straight stretches at least this long (pixels) become lines.</small></div>
   <div class="row"><label for="eq">Match angles</label><input id="eq" type="range" min="0" max="5" step="0.5" value="1.5"><span id="eqv"></span><small>Lines this close to parallel or mirrored (both legs of an A) get the exact same angle.</small></div>
   <div class="row"><label for="sq">Square up</label><input id="sq" type="range" min="0" max="15" value="4"><span id="sqv"></span><small>Lines this close to level or plumb become exactly level or plumb.</small></div>
+  <label class="chk"><input id="thin" type="checkbox" checked> Enlarge thin lines before tracing (keeps hairline strokes from breaking up)</label>
  </div>
  <div class="card"><h3>4 · Output</h3>
   <div class="row"><label for="col">Fill color</label><input id="col" type="color" value="#000000"><span></span></div>
@@ -112,7 +113,7 @@ dialog::backdrop{background:#000a}dialog h2{font:700 24px Rajdhani,sans-serif;ma
 {
 const $=id=>document.getElementById(id);
 const S={img:null,W:0,H:0,mask:null,loops:[],svg:'',lv:'orig',rv:'fill'};
-const CTRL=['mode','thr','invm','spk','hol','wt','sm','tol','cor','cur','dsp','mlen','eq','sq','col','wbg','dec'];
+const CTRL=['mode','thr','invm','spk','hol','wt','sm','tol','cor','cur','dsp','mlen','eq','sq','thin','col','wbg','dec'];
 const DEF={};CTRL.forEach(k=>{const e=$(k);DEF[k]=e.type==='checkbox'?e.checked:e.value});
 try{const s=JSON.parse(localStorage.getItem('plstrace')||'{}');for(const k in s){const e=$(k);if(e){if(e.type==='checkbox')e.checked=s[k];else e.value=s[k]}}}catch(e){}
 const lab=()=>{$('thrv').textContent=$('thr').value;$('spkv').textContent=$('spk').value;$('holv').textContent=$('hol').value;
@@ -252,7 +253,19 @@ function denseLoop(p,step){const L=p.length;let acc=0;const pts=[p[0]];for(let i
   while(acc+d*(1-t0)>=step){const need=step-acc,t=t0+need/d;pts.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);t0=t;acc=0}acc+=d*(1-t0)}
  if(pts.length>3&&Math.hypot(pts[pts.length-1][0]-pts[0][0],pts[pts.length-1][1]-pts[0][1])<step*0.5)pts.pop();
  if(pts.length<3)return null;return pts.map((q,i)=>({t:'L',a:pts[(i-1+pts.length)%pts.length],p:q}))}
-function traceLoops(mask,W,H,o){const tol=o.tol,sm=o.sm,cd=o.cd,arcs=o.mode!=='line',sq=o.sq*Math.PI/180;
+function strokeW(m,W,H){let ink=0,ed=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[y*W+x])continue;ink++;
+  if(x===0||!m[y*W+x-1])ed++;if(x===W-1||!m[y*W+x+1])ed++;if(y===0||!m[(y-1)*W+x])ed++;if(y===H-1||!m[(y+1)*W+x])ed++}
+ return ed?2*ink/ed:0}   // average stroke width in pixels: twice the ink area over its outline length
+function traceLoops(mask,W,H,o){   // thin strokes: trace a 2-4x enlargement so smoothing and tolerances don't eat the line, then scale back
+ const w=o.thin===false?99:strokeW(mask,W,H),f=w>0&&w<(o.thinW||11)?Math.min(4,Math.ceil((o.thinW||11)/w)):1;
+ if(f===1){const r=traceCore(mask,W,H,o);r.count.scale=1;return r}
+ const W2=W*f,H2=H*f,m2=new Uint8Array(W2*H2),at=(x,y)=>x<0||y<0||x>=W||y>=H?0:mask[y*W+x];   // smooth (bilinear) enlarge, so slants stay slants instead of big stair steps
+ for(let y=0;y<H2;y++){const sy=(y+0.5)/f-0.5,y0=Math.floor(sy),fy=sy-y0;for(let x=0;x<W2;x++){const sx=(x+0.5)/f-0.5,x0=Math.floor(sx),fx=sx-x0;
+  m2[y*W2+x]=(at(x0,y0)*(1-fx)+at(x0+1,y0)*fx)*(1-fy)+(at(x0,y0+1)*(1-fx)+at(x0+1,y0+1)*fx)*fy>=0.5?1:0}}
+ const r=traceCore(m2,W2,H2,Object.assign({},o,{dsp:o.dsp*f,mlen:o.mlen*f})),seen=new Set();
+ for(const segs of r.loops)for(const s of segs)for(const q of [s.a,s.p,s.m])if(q&&!seen.has(q)){seen.add(q);q[0]/=f;q[1]/=f}
+ r.count.scale=f;return r}
+function traceCore(mask,W,H,o){const tol=o.tol,sm=o.sm,cd=o.cd,arcs=o.mode!=='line',sq=o.sq*Math.PI/180;
  const raw=loopsOf(mask,W,H),loops=[];let nodes=0,nL=0,nA=0;
  const hm=o.mode==='hand'||o.mode==='combo',mlen=o.mlen,eq=o.eq;
  for(const l0 of raw){const p=smooth(l0,sm),L=p.length,k=Math.max(2,Math.min(Math.floor(L/6),3+sm));
@@ -271,7 +284,7 @@ function traceLoops(mask,W,H,o){const tol=o.tol,sm=o.sm,cd=o.cd,arcs=o.mode!=='l
    const an=Math.abs(Math.atan2(dy,dx));if(an<sq||Math.PI-an<sq){const y=(s.p[1]+s.a[1])/2;s.p[1]=y;s.a[1]=y}else if(Math.abs(an-Math.PI/2)<sq){const x=(s.p[0]+s.a[0])/2;s.p[0]=x;s.a[0]=x}}
   if(segs.length){loops.push(segs);nodes+=segs.length;for(const s of segs)s.t==='L'?nL++:nA++}}
  return {loops,count:{shapes:loops.length,nodes,nL,nA}}}
-const OPTS=()=>({tol:+$('tol').value/10,sm:+$('sm').value,cd:+$('cor').value,mode:$('cur').value,sq:+$('sq').value,mlen:+$('mlen').value,eq:+$('eq').value,dsp:+$('dsp').value});
+const OPTS=()=>({tol:+$('tol').value/10,sm:+$('sm').value,cd:+$('cor').value,mode:$('cur').value,sq:+$('sq').value,mlen:+$('mlen').value,eq:+$('eq').value,dsp:+$('dsp').value,thin:$('thin').checked});
 function trace(){const r=traceLoops(S.mask,S.W,S.H,OPTS());S.loops=r.loops;S.count=r.count}
 
 /* ---------- 4. SVG out ---------- */
@@ -288,7 +301,7 @@ function render(){const dec=+$('dec').value,d=pathD(S.loops,dec),col=$('col').va
  const vb=`0 0 ${W} ${H}`;const nodes=S.rv==='nodes'?S.loops.flatMap(l=>l.map(s=>`<circle cx="${s.p[0].toFixed(1)}" cy="${s.p[1].toFixed(1)}" r="${Math.max(1.2,W/400)}" fill="${s.t==='A'?'#1f5fd6':'#d0102a'}"/>`)).join(''):'';
  $('rsvg').setAttribute('viewBox',vb);$('rsvg').innerHTML=S.rv==='nodes'?`<path d="${d}" fill="none" stroke="#000" stroke-width="${Math.max(.6,W/900)}"/>${nodes}`:`<path d="${d}" fill="${col}" fill-rule="evenodd"/>`;
  $('lsvg').setAttribute('viewBox',vb);$('lsvg').innerHTML=S.lv==='over'?`<path d="${d}" fill="none" stroke="#d0102a" stroke-width="${Math.max(.8,W/500)}"/>`:'';
- const c=S.count;$('ostats').innerHTML=`<span><b>${c.shapes}</b> shapes</span><span><b>${c.nodes}</b> pieces: <b>${c.nL}</b> lines, <b>${c.nA}</b> arcs</span><span><b>${(S.svg.length/1024).toFixed(1)}</b> KB SVG</span>`;
+ const c=S.count;$('ostats').innerHTML=`<span><b>${c.shapes}</b> shapes</span><span><b>${c.nodes}</b> pieces: <b>${c.nL}</b> lines, <b>${c.nA}</b> arcs</span>${c.scale>1?`<span>traced at <b>${c.scale}x</b> (thin lines)</span>`:''}<span><b>${(S.svg.length/1024).toFixed(1)}</b> KB SVG</span>`;
  if(S.rv==='nodes')$('ostats').innerHTML+=`<span><b style="color:#d0102a">●</b> line end <b style="color:#1f5fd6">●</b> arc end</span>`}
 function run(){if(!S.px)return;const st=stage;stage=0;if(st<=1)buildMask();if(st<=2)trace();render();showLeft()}
 function showLeft(){$('limg').style.display=S.lv==='mask'?'none':'';$('lcan').style.display=S.lv==='mask'?'':'none';$('lsvg').style.display=S.lv==='over'?'':'none'}
