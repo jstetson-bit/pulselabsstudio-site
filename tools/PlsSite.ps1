@@ -53,7 +53,7 @@ function New-PlsBlobName { (((Get-PlsRandom 10) | ForEach-Object { $_.ToString('
 #>
 function Invoke-PlsPublish {
   param([Parameter(Mandatory)]$Updates, [Parameter(Mandatory)][string]$RepoPath, [Parameter(Mandatory)][byte[]]$MK,
-        [string]$Repo = 'jstetson-bit/pulselabsstudio-site', [string]$Message = 'Vault: publish', $Watcher, $Farm, [int]$Keep = $(if ($env:PLS_KEEP_PER_SHELF) { [int]$env:PLS_KEEP_PER_SHELF } else { 8 }), $Tickets, [switch]$DryRun, [scriptblock]$Log = { param($m) Write-Host "[publish] $m" -ForegroundColor Cyan })
+        [string]$Repo = 'jstetson-bit/pulselabsstudio-site', [string]$Message = 'Vault: publish', $Watcher, $Farm, $Lab, [int]$Keep = $(if ($env:PLS_KEEP_PER_SHELF) { [int]$env:PLS_KEEP_PER_SHELF } else { 8 }), $Tickets, [switch]$DryRun, [scriptblock]$Log = { param($m) Write-Host "[publish] $m" -ForegroundColor Cyan })
   $work = Join-Path ([IO.Path]::GetTempPath()) ('pls-seal-' + (New-PlsBlobName).Replace('.bin',''))
   New-Item -ItemType Directory -Force $work | Out-Null
   $upload = New-Object Collections.ArrayList; $retire = New-Object Collections.ArrayList
@@ -143,6 +143,16 @@ function Invoke-PlsPublish {
     if ($Watcher) { $man | Add-Member -Force -NotePropertyName watcher -NotePropertyValue $Watcher; $changes++ }
     if ($Tickets) { $man | Add-Member -Force -NotePropertyName tickets -NotePropertyValue $Tickets; $changes++ }
     if ($Farm) { $man | Add-Member -Force -NotePropertyName farm -NotePropertyValue $Farm; $changes++ }   # Watch-Farm.ps1: the Farm page
+    if ($Lab) {   # Watch-Lab.ps1: internal tools, each page sealed with its own key like every download (owner, 2026-12-08)
+      $oldLab = @(); if ($man.PSObject.Properties['lab']) { $oldLab = @($man.lab | Where-Object { $_ }) }
+      $newLab = @(foreach ($t in @($Lab | Where-Object { $_ })) {
+        $o = $oldLab | Where-Object { $_.id -eq $t.id } | Select-Object -First 1
+        $e = [pscustomobject]@{ id = $t.id; name = $t.name; blurb = $t.blurb; version = $t.version; sha = $t.sha; source = $t.source; sealedAt = $(if ($o) { $o.sealedAt } else { $null }); b = $(if ($o) { $o.b } else { $null }); k = $(if ($o) { $o.k } else { $null }) }
+        if ($t.path) { $r = & $seal $t.path; if ($o -and $o.b) { [void]$retire.Add($o.b) }; $e.b = $r.b; $e.k = $r.k; $e.sealedAt = (Get-Date).ToUniversalTime().ToString('o'); & $Log "Lab: sealed $($t.name) v$($t.version)" }
+        $e })
+      foreach ($o in $oldLab) { if (-not ($newLab | Where-Object { $_.id -eq $o.id }) -and $o.b) { [void]$retire.Add($o.b) } }
+      $man | Add-Member -Force -NotePropertyName lab -NotePropertyValue $newLab; $changes++
+    }
     if ($changes -eq 0) { return 0 }
     $man.products = @($list | Sort-Object name)
     $man.updated = $today

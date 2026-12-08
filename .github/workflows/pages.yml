@@ -41,8 +41,7 @@ jobs:
           # Lowercase /eod/ redirect is generated here, not stored in the repo: a repo holding both EOD/ and eod/
           # breaks every Windows clone (case-insensitive), which stopped the farm's site watcher on 2026-11-18.
           mkdir -p _site/eod && printf '%s' '<!DOCTYPE html><html><head><meta charset="utf-8"><title>EOD</title><meta http-equiv="refresh" content="0;url=../EOD/"><link rel="canonical" href="../EOD/"></head><body><a href="../EOD/">EOD · Editor of Doom</a></body></html>' > _site/eod/index.html
-          # Lab: tools being perfected, unlisted and noindex (owner, 2026-12-08).
-          [ -d lab ] && cp -r lab _site/
+          # Lab tools are NOT served here: they are sealed in the vault (tools/Watch-Lab.ps1) and open only after sign-in (owner, 2026-12-08).
           [ -d vault ] && cp -r vault _site/
           # Internal notes never ship.
           find _site -type d -name docs -prune -exec rm -rf {} +

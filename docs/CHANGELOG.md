@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.11.0 — 2026-12-08
+- **The Lab is locked like the downloads** (owner, 5:51 PM ET: "Yes, obviously I want them locked the way the downloads
+  list is locked. This is all internal stuff."). The public /lab/ pages are gone from the site. The farm's new
+  tools/Watch-Lab.ps1 (run with the other watchers) reads tools/lab.json, fetches each Lab tool's page and seals it in the
+  vault with its own key, like every build; it reseals only when the page changes. On the downloads page the Lab cards
+  open a tool by unlocking it inside the signed-in browser into a new tab. Tested end to end on a throwaway vault
+  (seal, skip-when-unchanged, unlock, trace a picture, download the SVG).
+- Until the farm's first Lab round runs, the SVG Tracer card says it is being locked in.
+
 ## v0.10.2 — 2026-12-08
 - **The Lab is first thing after sign-in** (owner, 5:38 PM ET). The private downloads page now opens with a "The Lab"
   row above the shelves: SVG Tracer (opens /lab/svg-tracer/), TTF Factory (opens its PC download card with the
