@@ -22,7 +22,8 @@ try {
   $cfg = Get-Content -Raw -Encoding UTF8 $ConfigPath | ConvertFrom-Json
   New-Item -ItemType Directory -Force $work | Out-Null
   $token = (gh auth token 2>$null | Select-Object -First 1)
-  $h = @{ 'User-Agent' = 'pls-farm'; Accept = 'application/vnd.github.raw' }; if ($token) { $h.Authorization = "Bearer $token" }
+  # Windows PowerShell 5.1 (the farm): Invoke-WebRequest refuses a User-Agent in -Headers and may not use TLS 1.2 by default.
+  [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   $mk = Get-PlsMasterKey $KeyPath
   Push-Location $RepoPath; try { git pull --ff-only -q 2>$null | Out-Null } finally { Pop-Location }
   $man = Get-PlsManifest (Read-PlsVault $RepoPath) $mk
@@ -30,7 +31,9 @@ try {
   $items = @(); $changed = $false
   foreach ($t in @($cfg.tools)) {
     $file = Join-Path $work ($t.id + '.html')
-    Invoke-WebRequest -UseBasicParsing -Headers $h -Uri "https://api.github.com/repos/$($t.repo)/contents/$($t.path)?ref=$($t.ref)" -OutFile $file
+    $wc = New-Object Net.WebClient
+    $wc.Headers.Add('User-Agent', 'pls-farm'); $wc.Headers.Add('Accept', 'application/vnd.github.raw'); if ($token) { $wc.Headers.Add('Authorization', "Bearer $token") }
+    try { $wc.DownloadFile("https://api.github.com/repos/$($t.repo)/contents/$($t.path)?ref=$($t.ref)", $file) } finally { $wc.Dispose() }
     $sha = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLower()
     $ver = ''; $m = [regex]::Match([IO.File]::ReadAllText($file), 'class="ver">v([0-9][0-9.]*)'); if ($m.Success) { $ver = $m.Groups[1].Value }
     $o = $old | Where-Object { $_.id -eq $t.id } | Select-Object -First 1
