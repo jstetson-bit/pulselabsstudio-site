@@ -49,11 +49,17 @@ function Send-PlsNotify($items) {
     $items = @($items | Where-Object { $_.platform -in @('android', 'windows', 'chrome') } | Where-Object {
       $k = "$($_.id)|$($_.platform)|$($_.version)"; if ($seen[$k]) { $false } else { $seen[$k] = 1; $true } })
     if (-not $items.Count) { return }
-    $url = "$($cfg.server)/$($cfg.topic)"
+    # 2026-12-08: Pulse's notify server runs on three machines (SF, NY, TOR); every ping goes to each one listed, so one down
+    # never drops it (PLS Notify 0.1.2+ listens on all three and shows a repeat once).
+    $urls = @(@($cfg.server) + @($cfg.mirrors) | Where-Object { $_ } | Select-Object -Unique | ForEach-Object { "$_/$($cfg.topic)" })
+    function Post-All($h, $text) { $ok = 0
+      foreach ($u in $urls) { try { Invoke-RestMethod -Method Post -Uri $u -Headers $h -Body ([Text.Encoding]::UTF8.GetBytes($text)) -ContentType 'text/plain; charset=utf-8' -TimeoutSec 15 | Out-Null; $ok++ }
+                              catch { Log "notify: $u failed: $($_.Exception.Message)" } }
+      if (-not $ok) { throw "no notify server took it" } }
     if ($items.Count -gt 5) {   # a first scan on a new machine: one line, not a flood
       $names = ($items | ForEach-Object { "$($_.name) $($_.version)" } | Select-Object -Unique) -join ', '
       $h = @{ Title = "$($items.Count) farm builds ready"; Click = 'https://pulselabsstudio.com/downloads.html'; Tags = 'package' }
-      Invoke-RestMethod -Method Post -Uri $url -Headers $h -Body ([Text.Encoding]::UTF8.GetBytes($names)) -ContentType 'text/plain; charset=utf-8' -TimeoutSec 15 | Out-Null
+      Post-All $h $names
       Log "notify: $($items.Count) builds in one ping"; return
     }
     foreach ($c in $items) {
@@ -63,7 +69,7 @@ function Send-PlsNotify($items) {
       $h = @{ Title = "$($c.name) $ver ready"; Click = $link; Tags = 'package'; Priority = '4'
               Actions = "view, Open downloads, $link, clear=true" }
       $body = "New farm build ($kind) passed the farm checks. Tap to open it on the downloads page."
-      Invoke-RestMethod -Method Post -Uri $url -Headers $h -Body ([Text.Encoding]::UTF8.GetBytes($body)) -ContentType 'text/plain; charset=utf-8' -TimeoutSec 15 | Out-Null
+      Post-All $h $body
       Log "notify: $($c.name) $ver ready"
     }
   } catch { Log "notify failed: $($_.Exception.Message)" }
