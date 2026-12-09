@@ -22,7 +22,7 @@ TEST="site.$(echo "$IP" | tr . -).sslip.io"
 # ---- tools (all in Ubuntu's own archive) ----
 need=""; for t in git rsync curl python3 dig flock; do command -v $t >/dev/null || need="$need $t"; done
 if [ -n "$need" ]; then
-  export DEBIAN_FRONTEND=noninteractive
+  export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l NEEDRESTART_SUSPEND=1   # install only; never restart other services
   apt-get update -qq >/dev/null
   apt-get install -y -qq git rsync curl python3 dnsutils util-linux >/dev/null
 fi
@@ -104,7 +104,8 @@ UNIT
 install -d /etc/systemd/system/$UNIT.service.d
 cat > /etc/systemd/system/$UNIT.service.d/pulse-site.conf <<'UNIT'
 [Service]
-ExecStartPre=/usr/local/lib/pulse-site/caddy-sites-import.sh
+# the leading dash: if this helper is ever missing or fails, Caddy (and PLS Notify with it) still starts
+ExecStartPre=-/usr/local/lib/pulse-site/caddy-sites-import.sh
 MemoryMax=256M
 UNIT
 systemctl daemon-reload
