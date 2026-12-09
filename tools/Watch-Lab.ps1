@@ -8,11 +8,13 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$ConfigPath = (Join-Path $PSScriptRoot 'lab.json'),
+  [string]$ConfigPath,
   [string]$LogPath = $(if ($env:PLS_WATCH_LOG) { $env:PLS_WATCH_LOG } else { 'C:\PulseLabs\logs\watcher.log' }),
   [string]$KeyPath, [string]$RepoPath, [switch]$Force, [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
+# Windows PowerShell 5.1: $PSScriptRoot is empty inside param() defaults, so the default is set here.
+if (-not $ConfigPath) { $ConfigPath = Join-Path $PSScriptRoot 'lab.json' }
 . "$PSScriptRoot\PlsVault.ps1"; . "$PSScriptRoot\PlsSite.ps1"
 if (-not $KeyPath) { $KeyPath = Get-PlsDefaultKeyPath }
 if (-not $RepoPath) { $RepoPath = Get-PlsDefaultRepoPath }
