@@ -53,6 +53,17 @@
   nothing; a wrong key stops before anything changes. Not run on Windows PowerShell 5.1 here: the farm's dry run is that
   test.
 
+## v0.11.1 — 2026-12-08 (evening)
+- **The Lab is live behind the sign-in.** The farm locked the SVG Tracer into the vault at 7:40 PM ET ("Vault: lab tools");
+  it opens only from the Lab row after sign-in.
+- Why it took three tries: (1) Watch-Lab's download call was not Windows PowerShell 5.1 safe (PR #123, WebClient + TLS
+  1.2); (2) on 5.1 `$PSScriptRoot` is empty inside param() defaults, so the script died before its first log line. Found
+  by the Snow White seat on SYSTEMF0RMULA, fixed in PR #125. Same pattern swept everywhere: the only other case was
+  gundam-farm-note20 scripts/house-audit/Sweep-Products.ps1 (farm PR #654).
+- **Deploys stopped hitting GitHub's API limit** (PRs #121, #122). Every deploy since 5:48 PM had failed: each one fetched
+  all 301 sealed files one API call at a time. Now 4 calls to list them and plain download links for the files (301 in
+  ~10 s); a deploy that cannot read the list fails instead of shipping a site without its files.
+
 ## v0.11.0 — 2026-12-08
 - **The Lab is locked like the downloads** (owner, 5:51 PM ET: "Yes, obviously I want them locked the way the downloads
   list is locked. This is all internal stuff."). The public /lab/ pages are gone from the site. The farm's new
