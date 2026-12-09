@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.12.0 — 2026-12-08
+- **The site can now run on our own server, beside GitHub** (owner, 6:57 PM ET: "move the site to the New York server in
+  steps: build it there alongside GitHub on a test address, check every page and download, then tell me the one GoDaddy
+  record to change. Keep GitHub as the backup."). Nothing about the live site changes with this version: GitHub still
+  serves pulselabsstudio.com until the GoDaddy record is changed.
+- New `tools/server/` (see its README): the copier that mirrors pages and sealed build files from GitHub every 2 minutes,
+  the switch-watcher that turns pulselabsstudio.com on by itself when its record points at the server (and off again if
+  it moves back), the Caddy pieces, the installer and the file-by-file checker. New `tools/site/assemble.sh`: the public
+  file recipe as one script (same output as the deploy step in pages.yml: compared, 2,903 files, identical).
+- No cost: existing New York droplet, free software (Caddy, already there for PLS Notify), free certificates.
+- Tested here on Linux before it touched the server: the copier against the real GitHub (clone, listing of 301 sealed
+  files, download, publish, retire, a no-change pass in 1 s, republish keeps file dates); the switch-watcher against
+  every record situation (GitHub's four addresses, half-changed, ours only, www following, name servers silent, rolled
+  back) with Caddy 2.11.9 validating each result; Caddy serving the copy locally (front page, /products without .html,
+  folder redirect, our 404 page, internal files not served, compression, resume of a 271 MB file); the checker over all
+  3,204 files.
+- The checker found 10 links that are dead today on GitHub too: 9 privacy pages link to a product page that does not
+  exist yet (ai-toolbox, pls-radar, pls-scale, pls-stream, pls-theme, pulse-64, pulse-audio-factory, pulse-messenger,
+  ttf-factory) and pls-notify links to ../pls-scale/. Not changed here.
+
 ## v0.11.1 — 2026-12-08
 - **Private downloads trimmed to the newest build plus the two before it** (owner, 6:57 PM ET: "trim it"; his 2026-11-24
   decision, never applied: the watcher still kept 8). Why now: the published site had grown to 2.2 GB, 1.66 GB of it
