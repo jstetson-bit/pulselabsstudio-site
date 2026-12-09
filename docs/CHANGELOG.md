@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.11.1 — 2026-12-08
+- **Private downloads trimmed to the newest build plus the two before it** (owner, 6:57 PM ET: "trim it"; his 2026-11-24
+  decision, never applied: the watcher still kept 8). Why now: the published site had grown to 2.2 GB, 1.66 GB of it
+  sealed builds in 301 files; GitHub's hosting limit is 1 GB and deploys were timing out and failing.
+- `tools/PlsSite.ps1`, `tools/Watch-Builds.ps1`: keep-per-door default 8 -> 3 (music sets still keep every song).
+- `tools/Trim-Vault.ps1` (new; replaces the older script in PR #36): one run on the machine with the vault key. Older
+  builds become history-only entries (changelog and farm Release link stay); Lab tools, icons, pictures and music are
+  never touched; leftovers the list never mentions (failed uploads older than a day) are removed too. It saves the list
+  first with one all-or-nothing write to GitHub (a clashing change makes it start over), reads it back, and only then
+  removes files the saved list no longer points to. It never uses the watcher's folder. `-DryRun` shows only.
+- Tested on Linux, PowerShell 7.5.4, against a made-up vault and a stand-in for GitHub: dry run changes nothing; real run
+  keeps the newest 3 per app and platform, all 5 songs and the Lab tool; a file used in two places stays; a 3-minute-old
+  leftover stays; a simulated clashing write is retried; dates in the list come back unchanged; a second run does
+  nothing; a wrong key stops before anything changes. Not run on Windows PowerShell 5.1 here: the farm's dry run is that
+  test.
+
 ## v0.11.0 — 2026-12-08
 - **The Lab is locked like the downloads** (owner, 5:51 PM ET: "Yes, obviously I want them locked the way the downloads
   list is locked. This is all internal stuff."). The public /lab/ pages are gone from the site. The farm's new
