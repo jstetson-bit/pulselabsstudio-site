@@ -30,6 +30,9 @@ workflow copies `EOD/` (minus `EOD/engine`, the source) and the `eod/` redirect 
 the vault or the store.
 
 ## Hosting
+- **Our own server (since v0.12.0, 2026-12-08):** the New York droplet mirrors the site from GitHub every 2 minutes and
+  serves it at a test address; pulselabsstudio.com moves there with one record change at GoDaddy. Everything about it is
+  in `tools/server/README.md`. GitHub Pages below stays as the backup.
 - GitHub Pages deployed by `.github/workflows/pages.yml` (Pages source must be "GitHub Actions").
 - Encrypted builds are stored as assets of a single GitHub Release named `vault`, random file names.
   The workflow copies them into the site at `/v/` on every deploy. (GitHub's own release download links
