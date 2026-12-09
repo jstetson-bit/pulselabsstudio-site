@@ -62,7 +62,7 @@ APK signer is read with apksigner when the SDK is present: cards show "Test buil
 ## Every build, kept (v0.4)
 Each product keeps its whole build history, newest first, per shelf. Each entry: version, release date (tap → that
 build's own changelog = the farm Release's notes), size, Download + Share, fingerprint. The newest
-`PLS_KEEP_PER_SHELF` (default 8) per shelf are stored on the site; older ones become "Archived · farm copy" entries
+`PLS_KEEP_PER_SHELF` (default 3 since 2026-12-08; `tools/Trim-Vault.ps1` applies it to what is already there) per shelf are stored on the site; older ones become "Archived · farm copy" entries
 that link to their GitHub Release on the farm repo (nothing is ever deleted there). The watcher's first run backfills
 history from the last 30 Releases of every repo.
 

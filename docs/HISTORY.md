@@ -2,6 +2,16 @@
 
 The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
 
+## 2026-12-08 · The site is too big for GitHub; trim it, then move it to New York
+James, 6:09 PM ET, on hearing the published site was 2.2 GB: "why is the published site 2 gigabytes? ... Is it all of
+the previous versions of the programs? Because if that's the case, then we need to just have it as the only 1 or 2 and
+not all the histories. How do we get more space or host it ourselves?" 6:27 PM: "Okay, so we can host it ourselves
+then." 6:57 PM: "trim it. Then move the site to the New York server in steps: build it there alongside GitHub on a test
+address, check every page and download, then tell me the one GoDaddy record to change. Keep GitHub as the backup. Bring
+me any cost before spending." 6:58 PM: "When the GoDaddy record is ready, ring hq. HQ makes the change."
+Decided: downloads keep the newest build plus two (site v0.11.1). The site is built on the New York server beside
+GitHub; GitHub stays the place for code and the backup; nothing is spent without asking.
+
 ## 2026-12-08 · Log in with a name; 1992 off the strip
 James, 5:32 PM ET, with a phone screenshot of the Log in box refusing "Elfuego" for lacking an @: "This looks pretty
 great, but I don't have an email when I log in. It's just my name, my game name." And: "you got 1992 up there on the
