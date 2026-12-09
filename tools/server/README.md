@@ -34,6 +34,11 @@ Going back is the same change in reverse (the four GitHub addresses). GitHub's c
 Records are kept for an hour by other networks (TTL 3600), so a change takes up to an hour to reach everyone; both copies
 serve the same site meanwhile.
 
+## State (2026-12-08, 7:45 PM ET)
+Installed and checked on New York; mirrors GitHub every 2 minutes; serves the test address only. Waiting on the GoDaddy
+record (hq makes the change). Droplet jobs used: `2026-12-08-site-ny-recon.sh`, `-install.sh`, `-check.sh`, `-check-2.sh`
+(farm repo, `droplet-jobs` branch). To run the check again: push a copy of `-check.sh` under a new name.
+
 ## Limits to know
 - Listing the sealed files uses GitHub's API without a token: 60 calls an hour. The copier lists only when the sealed list
   changed and at most every 5 minutes, and waits when the allowance is nearly used. A new build therefore reaches this

@@ -1,6 +1,17 @@
 # Changelog
 
 ## v0.12.0 — 2026-12-08
+- **Result, same evening.** Installed on the New York droplet by droplet job at 7:24 PM ET; test address
+  https://site.157-245-252-168.sslip.io (real certificate). First copy: 2,903 page files (606 MB) and 301 sealed files in
+  2 minutes. File-by-file check run on the server twice (7:25 and 7:42 PM ET): every file comes back byte for byte through
+  the test address (3,204, then 3,198 after the trim); against the live site on GitHub all but the sealed list were
+  identical (it changes every few minutes; the second time the server also held one new build file GitHub's copy did not
+  have yet); every server answer passed (front page, /products, folder redirect, our 404, internal files not served,
+  compression, resume of the biggest file, http -> https). PLS Notify on the same box answered throughout. The copier
+  used 9 of GitHub's 60 hourly unsigned calls in 20 minutes. Cost: $0. pulselabsstudio.com is still on GitHub until the
+  GoDaddy A record is changed (rung to hq).
+- Announced file types that differ from GitHub, harmless: `.js` as text/javascript (GitHub: application/javascript), `.py`
+  under EOD/tools as text/x-python (GitHub: application/octet-stream).
 - **The site can now run on our own server, beside GitHub** (owner, 6:57 PM ET: "move the site to the New York server in
   steps: build it there alongside GitHub on a test address, check every page and download, then tell me the one GoDaddy
   record to change. Keep GitHub as the backup."). Nothing about the live site changes with this version: GitHub still
@@ -21,6 +32,12 @@
   ttf-factory) and pls-notify links to ../pls-scale/. Not changed here.
 
 ## v0.11.1 — 2026-12-08
+- **Result (Snow White, 7:35 PM ET; tickets 20261209-000845 dry run, 20261209-003245 real).** Every app was already at
+  its newest 3 (nothing older to take off). What had piled up was 7 sealed files the list never mentioned, 749 MB:
+  removed. Downloads: 1,658 MB in 301 files -> 909 MB in 294. The published site is therefore about 1.5 GB (606 MB of
+  pages, 518 MB of that the 1992 models): still over GitHub's 1 GB, so the trim helps but does not replace the move.
+- The first ticket was written from the cloud without "ran_on" and "pid"; with two other tickets of the same kind it
+  stopped Snow White's door from 6:11 to 6:27 PM CT until the fields were added (farm PR #650 makes the door immune).
 - **Private downloads trimmed to the newest build plus the two before it** (owner, 6:57 PM ET: "trim it"; his 2026-11-24
   decision, never applied: the watcher still kept 8). Why now: the published site had grown to 2.2 GB, 1.66 GB of it
   sealed builds in 301 files; GitHub's hosting limit is 1 GB and deploys were timing out and failing.
