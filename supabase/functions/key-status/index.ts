@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
 
   // seats this purchase may hold
   const pr = await rest(`products?select=seats&id=eq.${encodeURIComponent(lic.product_id)}`);
-  const limit = Math.max(1, ((pr.ok ? await pr.json() : [])[0] || {}).seats || 3);
+  const limit = Math.max(1, ((pr.ok ? await pr.json() : [])[0] || {}).seats || 5);
   // a seat not seen for 60 days frees itself
   const idle = new Date(Date.now() - IDLE_DAYS * 864e5).toISOString();
   await rest(`pro_seats?license_id=eq.${lic.id}&released_at=is.null&last_seen=lt.${idle}`, { method: 'PATCH', body: JSON.stringify({ released_at: now(), released_why: 'idle' }) });
