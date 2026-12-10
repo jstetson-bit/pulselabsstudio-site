@@ -6,7 +6,7 @@ everything after each step; James only does the sign-ups and hands over the keys
 ## 1. Supabase (accounts, verification email, cart, orders, keys) — free plan
 1. supabase.com → sign up → New project "pulselabs-store" (region: US East). Save the database password somewhere safe.
 2. Hand HQ: Project URL and the **anon public** key (Project Settings → API). These two are public by design.
-3. HQ then: runs `supabase/migrations/001_store.sql`, sets Auth → URL configuration (site
+3. HQ then: runs `supabase/migrations/001_store.sql` (then 002, 003), sets Auth → URL configuration (site
    `https://pulselabsstudio.com`, redirect `https://pulselabsstudio.com/account.html`), deploys the payment webhook,
    and stores the secrets. For those, HQ needs a Supabase **access token** (Account → Access Tokens) once.
 
@@ -47,3 +47,6 @@ HQ does all of this once Supabase is up; nothing new for James except signing up
    buyer pays exactly $14.99. Put its `pri_…` id in `products.paddle_price` for `pulse-dark-pro` and set `active = true`.
 5. Pulse Dark's own settings file (`src/data/store.js` in the extension) gets the same Supabase URL, anon key and the
    public Pulse key, then a new build. Until then Pro is unlocked in every build (nothing is locked before the store is open).
+
+## 6. Key by email (2026-12-10)
+The payment webhook also emails the buyer their key (Resend). Secret `RESEND_API_KEY` in Supabase Edge Function secrets (the same Resend key Muse uses for the SMTP step). Without it buyers still unlock with the 6-digit email code or from their account page.
