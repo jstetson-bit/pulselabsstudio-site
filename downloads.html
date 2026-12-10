@@ -220,14 +220,14 @@
 </head>
 <body>
 <header>
-  <span class="brand">
+  <a class="brand" href="index.html" title="Pulse Labs Studio home">
     <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><polyline points="2,24 14,24 19,10 26,38 31,24 46,24" fill="none" stroke="#e63329" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    <span>Pulse Labs</span>
-  </span>
+    <span>Pulse Labs Studio</span>
+  </a>
   <nav>
-    <button class="iconbtn hidden" id="outBtn" title="Sign out" aria-label="Sign out">⏻</button>
-    <button class="iconbtn" id="infoBtn" title="How this page works" aria-label="Information">👻</button>
-    <button class="iconbtn" id="invBtn" title="Invert colors" aria-label="Invert colors">◐</button>
+    <button class="iconbtn hidden" id="outBtn" title="Sign out" aria-label="Sign out" style="width:auto;padding:0 14px;border-radius:12px;font-weight:700;font-size:14px">Sign out</button>
+    <button class="iconbtn" id="infoBtn" title="How this page works" aria-label="Information"><span style="font:700 19px Georgia,serif;font-style:italic">i</span></button>
+    <button class="iconbtn" id="invBtn" title="Invert colors" aria-label="Invert colors"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="opacity:.62;vertical-align:middle"><defs><clipPath id="ghostEye"><path d="M1 12C4 6 8 4 12 4s8 2 11 8c-3 6-7 8-11 8s-8-2-11-8z"/></clipPath></defs><g clip-path="url(#ghostEye)"><rect width="12" height="24" fill="#000"/><rect x="12" width="12" height="24" fill="#fff"/><path d="M12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="#fff"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="#000"/></g><path d="M1 12C4 6 8 4 12 4s8 2 11 8c-3 6-7 8-11 8s-8-2-11-8z" fill="none" stroke="#c9c9c4" stroke-width="1.2"/></svg></button>
   </nav>
 </header>
 
@@ -292,7 +292,7 @@
     <p>Every file has a fingerprint (SHA-256), and the page checks each download is untouched before handing it over.</p>
     <p><b>Every build</b> (on each app page) lists every version ever made, newest on top. Tap a date to read that build's changelog. The newest builds download right here. Older ones say "Archived" and link to the farm's copy on GitHub, so nothing is ever lost.</p>
     <p><b>Report a problem</b> (on each app page) sends a ticket: what happened, the pasted log and a screenshot. The farm picks it up within a couple of minutes. The ticket's status shows on the app page: New, Being fixed, Fixed in v…, or Needs James.</p>
-    <p>◐ flips the colors. ⏻ signs you out.</p>
+    <p>The see-through eye (top right) flips the colors. Sign out signs you out.</p>
   </div>
 </div>
 
@@ -419,10 +419,44 @@
   }
   addEventListener('hashchange', route);
 
+  // ---------- The Lab: internal tools, first thing after sign-in (owner, 2026-12-08). Each tool's page is sealed in the
+  // vault with its own key (tools/Watch-Lab.ps1) and only ever opened here, unlocked inside this browser. ----------
+  var LAB_ART = {
+    'svg-tracer': '<svg viewBox="0 0 120 80"><path d="M22 66V16h30a16 16 0 0 1 0 32H22" fill="none" stroke="#c9c9c4" stroke-width="3" stroke-dasharray="4 4"/><path d="M60 66V16h30a16 16 0 0 1 0 32H60M80 48l14 18" fill="none" stroke="#e63329" stroke-width="4" stroke-linejoin="round"/><g fill="#fff"><circle cx="60" cy="16" r="3.5"/><circle cx="90" cy="16" r="3.5"/><circle cx="90" cy="48" r="3.5"/><circle cx="60" cy="66" r="3.5"/></g></svg>',
+    flask: '<svg viewBox="0 0 120 80"><g fill="none" stroke="#e63329" stroke-width="3" stroke-linejoin="round"><path d="M50 12h20M54 12v22L34 66h52L66 34V12"/></g><path d="M41 56h38l-5-9H46z" fill="#fff"/></svg>',
+    ttf: '<svg viewBox="0 0 120 80"><text x="60" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-weight="700" fill="#fff">Aa</text><path d="M14 62h92M14 22h92" stroke="#e63329" stroke-width="2"/></svg>'
+  };
+  function labRow() {
+    function card(attrs, art, name, blurb) {
+      return '<button class="card shelf"' + attrs + '><div class="art">' + art + '</div><div class="body"><div class="name">' + name +
+        '</div><div class="count">' + blurb + '</div></div></button>';
+    }
+    var tools = [].concat(manifest.lab || []).filter(function (x) { return x && x.id; });
+    if (!tools.length) tools = [{ id:'svg-tracer', name:'SVG Tracer', blurb:'Being locked in by the farm; ready within minutes' }];
+    var ttf = (manifest.products || []).filter(function (p) { return /ttf\s*factory/i.test(p.name || ''); })[0];
+    var v = ttf ? dlFor(ttf, 'windows').version : '';
+    return '<h2 style="margin:6px 0 10px">The Lab</h2><div class="grid jumpin" style="margin-bottom:22px">' +
+      tools.map(function (x) {
+        return card(' data-lab="' + esc(x.id) + '"', LAB_ART[x.id] || LAB_ART.flask, esc(x.name), esc(x.blurb || '') + (x.version ? ' · v' + esc(x.version) : ''));
+      }).join('') +
+      card(ttf ? ' data-go="windows/' + encodeURIComponent(ttf.id) + '"' : ' disabled', LAB_ART.ttf, 'TTF Factory',
+        ttf ? 'Font maker · PC program' + (v ? ' v' + esc(v) : '') + ' · web version in progress' : 'Font maker · web version in progress') +
+      '</div>';
+  }
+  function openLab(id) {
+    var x = [].concat(manifest.lab || []).filter(function (t) { return t.id === id; })[0];
+    if (!x || !x.b) { toast('The farm is still locking this one in. Try again in a few minutes.'); return; }
+    var w = window.open('', '_blank');   // open the tab now (inside the tap), fill it once unlocked
+    if (w) w.document.write('<title>Unlocking ' + esc(x.name) + '</title><body style="margin:0;background:#0a0a0b;color:#fff;font:600 18px system-ui;display:grid;place-items:center;height:100vh">Unlocking ' + esc(x.name) + '…</body>');
+    getBlob(x).then(function (buf) {
+      var u = URL.createObjectURL(new Blob([buf], { type:'text/html' }));
+      if (w) w.location.href = u; else location.href = u;
+    }).catch(function () { if (w) w.close(); toast('Could not unlock ' + x.name + '.'); });
+  }
   function viewShelves() {
     document.body.classList.remove('musicpage');
     var w = manifest.watcher;
-    app.innerHTML = alertBar() + '<h1>Downloads</h1><p class="sub">Pick a shelf. Last updated ' + (w && w.ok ? when(w.ok) : when(manifest.updated)) + '.</p><div class="grid jumpin">' +
+    app.innerHTML = alertBar() + '<h1>Downloads</h1><p class="sub">Pick a shelf. Last updated ' + (w && w.ok ? when(w.ok) : when(manifest.updated)) + '.</p>' + labRow() + '<div class="grid jumpin">' +
       SHELVES.map(function (s) {
         var n = products(s.id).length;
         return '<button class="card shelf" data-go="' + s.id + '"><div class="art">' + s.art + '</div><div class="body"><div class="name">' + s.title +
@@ -483,8 +517,8 @@
     ms.forEach(function (m) {
       var hb = since(m.heartbeatAt), upH = m.uptimeHours != null ? +m.uptimeHours + (hb || 0) / 60 : null;
       var state = m.state === 'busy' ? 'Busy' : m.state === 'idle' ? 'Idle' : 'Offline';
-      html += '<div class="fm ' + esc(m.state) + '"><h2>' + esc(m.display) + ' <span class="pill ' + esc(m.state) + '">' + state + '</span></h2>' +
-        '<div class="stats"><span>Connected</span><b>' + (m.up ? 'yes · last heard ' + span(hb) + ' ago' : 'no · last heard ' + (hb != null ? span(hb) + ' ago' : 'never')) + '</b>' +
+      html += '<div class="fm ' + esc(m.state) + '" data-mach="' + esc(m.machine) + '"><h2>' + esc(m.display) + ' <span class="pill ' + esc(m.state) + '">' + state + '</span><span class="live" style="font-size:13px;font-weight:600;color:var(--dim)"></span></h2>' +
+        '<div class="stats"><span>Connected</span><b class="conn">' + (m.up ? 'yes · last heard ' + span(hb) + ' ago' : 'no · last heard ' + (hb != null ? span(hb) + ' ago' : 'never')) + '</b>' +
         '<span>Up for</span><b>' + (upH != null ? span(upH * 60) : '—') + '</b>' +
         '<span>Jobs</span><b>' + (m.jobs || []).length + ' running · ' + (m.namedWaiting || 0) + ' queued for it · ' + (m.doneCount || 0) + ' done today</b>' +
         '<span>CPU</span><b>' + esc(m.cpu || '—') + (m.cores ? ' · ' + m.cores + ' cores / ' + (m.threads || '?') + ' threads' : '') + '</b>' +
@@ -518,9 +552,49 @@
     app.innerHTML = html;
     document.getElementById('farmRefresh').onclick = function () {
       this.textContent = 'Refreshing…';
-      loadVault().then(function (v) { vault = v; return unlockWith(MK); }).then(viewFarm).catch(function () { viewFarm(); });
+      loadVault().then(function (v) { vault = v; return unlockWith(MK); }).then(function () { viewFarm(); farmPing(); }).catch(function () { viewFarm(); farmPing(); });
     };
     restoreScroll('farm');
+  }
+  // ---------- live check-in (owner 2026-12-08: "if I refresh this, there needs to be something that tells the machines to check in") ----------
+  // Refresh writes farm/ping.json to the tickets repo; every machine's door (each minute) answers with farm/<MACHINE>.json.
+  // Each card flips to its live answer as it arrives, usually within a minute.
+  var pingTimer = null;
+  function farmPing() {
+    if (!manifest.tickets || !manifest.tickets.token || !manifest.farm) return;
+    var t0 = Date.now(), at = new Date(t0).toISOString(), heard = {};
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.fm[data-mach]'));
+    cards.forEach(function (c) { var l = c.querySelector('.live'); if (l) l.textContent = 'asking it to check in…'; });
+    gh('farm/ping.json').then(function (old) {
+      return gh('farm/ping.json', { method: 'PUT', body: { message: 'farm page: check in now', content: textB64(JSON.stringify({ at: at, by: 'farm page' })), sha: old ? old.sha : undefined } });
+    }).catch(function () { cards.forEach(function (c) { var l = c.querySelector('.live'); if (l) l.textContent = 'could not reach the farm line'; }); });
+    if (pingTimer) clearInterval(pingTimer);
+    pingTimer = setInterval(function () {
+      var secs = Math.round((Date.now() - t0) / 1000);
+      cards.forEach(function (c) {
+        var id = c.getAttribute('data-mach'); if (heard[id]) return;
+        gh('farm/' + id + '.json').then(function (f) {
+          if (!f || heard[id]) return;
+          var a = JSON.parse(dec.decode(b64(f.content.replace(/\s/g, ''))));
+          if (new Date(a.at).getTime() < t0 - 5000) return;   // an older answer
+          heard[id] = true;
+          var busy = (a.running || []).length > 0, st = busy ? 'busy' : 'idle';
+          c.className = 'fm ' + st;
+          var pill = c.querySelector('.pill'); if (pill) { pill.className = 'pill ' + st; pill.textContent = busy ? 'Busy' : 'Idle'; }
+          var l = c.querySelector('.live'); if (l) { l.style.color = '#6fe08a'; l.textContent = '✔ checked in live, ' + Math.max(1, Math.round((new Date(a.at) - t0) / 1000)) + ' s after you asked'; }
+          var cn = c.querySelector('.conn'); if (cn) cn.textContent = 'yes · checked in at ' + clock(a.at) + (a.cpuPercent != null ? ' · CPU ' + a.cpuPercent + '%' : '') + (busy ? ' · running ' + a.running.map(function (j) { return j.project; }).join(', ') : ' · nothing running');
+        }).catch(function () { });
+      });
+      cards.forEach(function (c) { var id = c.getAttribute('data-mach'); if (!heard[id]) { var l = c.querySelector('.live'); if (l) l.textContent = 'waiting for it to answer… ' + secs + ' s'; } });
+      if (secs > 150 || cards.every(function (c) { return heard[c.getAttribute('data-mach')]; })) {
+        clearInterval(pingTimer); pingTimer = null;
+        cards.forEach(function (c) {
+          if (heard[c.getAttribute('data-mach')]) return;
+          c.className = 'fm offline'; var pill = c.querySelector('.pill'); if (pill) { pill.className = 'pill offline'; pill.textContent = 'Offline'; }
+          var l = c.querySelector('.live'); if (l) { l.style.color = '#ff8a80'; l.textContent = 'no answer in 2½ min'; }
+        });
+      }
+    }, 8000);
   }
   setInterval(function () {
     Array.prototype.forEach.call(document.querySelectorAll('[data-since]'), function (el) { el.textContent = span(since(el.getAttribute('data-since'))); });
@@ -1056,6 +1130,7 @@
     var pl = e.target.closest('[data-playi]'); if (pl) { if (!cmpBar.classList.contains('hidden')) cmpClose(); playing = queue.slice(); return playAt(+pl.getAttribute('data-playi')); }
     var b = e.target.closest('[data-dl]'); if (b) return download(b);
     var sh = e.target.closest('[data-share]'); if (sh) return share(sh);
+    var lb = e.target.closest('[data-lab]'); if (lb) { openLab(lb.getAttribute('data-lab')); return; }
     var g = e.target.closest('[data-go]'); if (g) { saveScroll(); location.hash = g.getAttribute('data-go'); }
   });
 
@@ -1071,6 +1146,10 @@
 
   var saved = null; try { saved = localStorage.getItem('pls.vk') || sessionStorage.getItem('pls.vk'); } catch (e) {}
   if (saved) loadVault().then(function (v) { vault = v; return unlockWith(b64(saved)); }).then(showApp).catch(function () { try { localStorage.removeItem('pls.vk'); sessionStorage.removeItem('pls.vk'); } catch (e) {} });
+  // Handed over from the front page's Log in box (name + password typed there): used once, wiped at once.
+  var hand = null; try { hand = JSON.parse(sessionStorage.getItem('pls.handoff')); sessionStorage.removeItem('pls.handoff'); } catch (e) {}
+  if (hand && hand.n && !saved) { document.getElementById('nm').value = hand.n; document.getElementById('pw').value = hand.p || ''; hand = null;
+    if (lockView.requestSubmit) lockView.requestSubmit(); else goBtn.click(); }
 
   // ---------- shelf art ----------
   function artPC() {

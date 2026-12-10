@@ -4,6 +4,11 @@
 Public home of Pulse Labs Studio (Pulse National LLC). Lists every finished Pulse Labs app as a
 "jump card" on the Downloads page, with direct downloads. Later: user accounts, forums, profiles.
 
+## Front page (v0.9.0)
+`index.html`: hero, "Live on Google Play" strip, the lineup of product icons (`assets/icons/<slug>.webp`, one per
+product, made from the farm repo's `art/icons-v3-insides/rim/`), how-we-do-it, company block. A new product gets a tile
+here and an icon in `assets/icons/` when its page goes up.
+
 ## Who it's for
 PRIVATE. The downloads page is for James and the people he hands a name + password to (testers like
 Katy). The public home page only has a small "Sign in" link in the footer. The page is marked noindex.
@@ -25,6 +30,9 @@ workflow copies `EOD/` (minus `EOD/engine`, the source) and the `eod/` redirect 
 the vault or the store.
 
 ## Hosting
+- **Our own server (since v0.12.0, 2026-12-08):** the New York droplet mirrors the site from GitHub every 2 minutes and
+  serves it at a test address; pulselabsstudio.com moves there with one record change at GoDaddy. Everything about it is
+  in `tools/server/README.md`. GitHub Pages below stays as the backup.
 - GitHub Pages deployed by `.github/workflows/pages.yml` (Pages source must be "GitHub Actions").
 - Encrypted builds are stored as assets of a single GitHub Release named `vault`, random file names.
   The workflow copies them into the site at `/v/` on every deploy. (GitHub's own release download links
@@ -57,7 +65,7 @@ APK signer is read with apksigner when the SDK is present: cards show "Test buil
 ## Every build, kept (v0.4)
 Each product keeps its whole build history, newest first, per shelf. Each entry: version, release date (tap → that
 build's own changelog = the farm Release's notes), size, Download + Share, fingerprint. The newest
-`PLS_KEEP_PER_SHELF` (default 8) per shelf are stored on the site; older ones become "Archived · farm copy" entries
+`PLS_KEEP_PER_SHELF` (default 3 since 2026-12-08; `tools/Trim-Vault.ps1` applies it to what is already there) per shelf are stored on the site; older ones become "Archived · farm copy" entries
 that link to their GitHub Release on the farm repo (nothing is ever deleted there). The watcher's first run backfills
 history from the last 30 Releases of every repo.
 

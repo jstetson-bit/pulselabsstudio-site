@@ -226,7 +226,7 @@ html body.demo #radio#radio,html body.demo.ban #radio#radio,html body.padhw.demo
 <canvas id="gl"></canvas>
 <div id="white"></div><div id="vig" style="position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.38) 100%)"></div>
 <div class="hud" id="hud">ALT <b id="alt">1,500 FT</b><br>SPD <b id="spd">420 KTS</b><br>HDG <b>360</b><br>FUEL <b id="fuel">100%</b><br>MSL <b id="msl">--</b></div>
-<div class="top"><button class="ib" id="infoBtn" aria-label="Manual">i</button><button class="ib" id="invBtn" aria-label="Invert colors">◐</button><button class="ib hidden" id="dExit" aria-label="Back to the hangar" style="color:#ff5040">↶</button></div>
+<div class="top"><button class="ib" id="infoBtn" aria-label="Manual">i</button><button class="ib" id="invBtn" aria-label="Invert colors"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="opacity:.62;vertical-align:middle"><defs><clipPath id="ghostEye"><path d="M1 12C4 6 8 4 12 4s8 2 11 8c-3 6-7 8-11 8s-8-2-11-8z"/></clipPath></defs><g clip-path="url(#ghostEye)"><rect width="12" height="24" fill="#000"/><rect x="12" width="12" height="24" fill="#fff"/><path d="M12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="#fff"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="#000"/></g><path d="M1 12C4 6 8 4 12 4s8 2 11 8c-3 6-7 8-11 8s-8-2-11-8z" fill="none" stroke="#c9c9c4" stroke-width="1.2"/></svg></button><button class="ib hidden" id="dExit" aria-label="Back to the hangar" style="color:#ff5040">↶</button></div>
 <div id="radio"><img id="radioP" alt="" style="display:none;float:left;width:34px;height:34px;object-fit:cover;border:1px solid #f2c230;margin:0 7px 0 0"><span class="who" id="who">CARRIER</span><span id="msg"></span></div>
 <div id="vname">VIEW: TOP-DOWN</div>
 <button class="pill" id="view">( VIEW )</button>
@@ -407,7 +407,7 @@ body.titleOn #infoBtn,body.titleOn #invBtn{z-index:61}body.titleOn #manual{z-ind
   <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="tiltT" style="width:22px;height:22px"> Tilt the phone to bank and steer</label><p id="tiltNote" style="font-size:12px;color:#ccc;margin:2px 0 8px"></p>
   <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="cineT" checked style="width:22px;height:22px"> Slow-motion visor shot on a perfect roll</label>
   <p>The bar at the top is the mission: launch, angels 16, clear. The clock beats par for a better medal.</p>
-  <p><b>◐</b> flips the colors. No bandits yet: they arrive in v0.1.</p>
+  <p>The see-through eye flips the colors. No bandits yet: they arrive in v0.1.</p>
 </div></div>
 
 <style>

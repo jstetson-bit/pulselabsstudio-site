@@ -1,4 +1,4 @@
-<#
+﻿<#
   Watch-Farm.ps1 — the "Farm" page on the private downloads site. Token-free.
   Owner, 2026-12-02: "a monitoring page on our website so I can click it to see the current status of what machine is
   doing what, whether it's connected, how long it's been up, its uptime, how many jobs it's queued, what it's done, the
@@ -14,7 +14,7 @@ param(
   [string]$FarmRepo = 'jstetson-bit/gundam-farm-note20',
   [string]$Branch = 'hq-feed',
   [int]$EveryMinutes = 10,
-  [int]$FreshMinutes = 15,
+  [int]$FreshMinutes = 75,   # heartbeats post on any change and at least hourly when nothing changes (owner 2026-12-08: machines showed Offline while working)
   [string]$StatePath = $(if ($env:PLS_FARM_STATE) { $env:PLS_FARM_STATE } else { 'C:\PulseLabs\farm-state.txt' }),
   [string]$LogPath = $(if ($env:PLS_WATCH_LOG) { $env:PLS_WATCH_LOG } else { 'C:\PulseLabs\logs\watcher.log' }),
   [string]$KeyPath, [string]$RepoPath, [string]$DumpPath, [switch]$Force, [switch]$DryRun
@@ -71,7 +71,8 @@ try {
     $jobs = @($running | Where-Object { & $mine $_ } | ForEach-Object { [pscustomobject]@{ project = [string]$_.project; what = [string]$_.what; started = [string](P $_ 'started'); est = (P $_ 'est_minutes'); step = [string](P $_ 'step' ''); stuck = [bool](P $_ 'stuck' $false) } })
     $hist = @($done | Where-Object { & $mine $_ } | Select-Object -First 25 | ForEach-Object { [pscustomobject]@{ project = [string]$_.project; what = [string]$_.what; state = [string]$_.state; started = [string](P $_ 'started'); finished = [string](P $_ 'finished'); result = [string](P $_ 'result' '') } })
     $named = @($waiting | Where-Object { & $mine $_ }).Count
-    $up = ($null -ne $age -and $age -le $FreshMinutes)
+    # A machine running a job is up, whatever the heartbeat age.
+    $up = (($null -ne $age -and $age -le $FreshMinutes) -or $jobs.Count -gt 0)
     $machines += [pscustomobject]@{
       machine = $name; display = (Disp $name); up = $up; heartbeatAt = [string]$at; heartbeatMinutes = $(if ($null -ne $age) { [int][math]::Round($age) } else { $null })
       state = $(if (-not $up) { 'offline' } elseif ($jobs.Count) { 'busy' } else { 'idle' })

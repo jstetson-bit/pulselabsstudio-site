@@ -1,0 +1,51 @@
+# pulselabsstudio.com — History
+
+The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
+
+## 2026-12-08 · The site is too big for GitHub; trim it, then move it to New York
+James, 6:09 PM ET, on hearing the published site was 2.2 GB: "why is the published site 2 gigabytes? ... Is it all of
+the previous versions of the programs? Because if that's the case, then we need to just have it as the only 1 or 2 and
+not all the histories. How do we get more space or host it ourselves?" 6:27 PM: "Okay, so we can host it ourselves
+then." 6:57 PM: "trim it. Then move the site to the New York server in steps: build it there alongside GitHub on a test
+address, check every page and download, then tell me the one GoDaddy record to change. Keep GitHub as the backup. Bring
+me any cost before spending." 6:58 PM: "When the GoDaddy record is ready, ring hq. HQ makes the change."
+Decided: downloads keep the newest build plus two (site v0.11.1). The site is built on the New York server beside
+GitHub; GitHub stays the place for code and the backup; nothing is spent without asking.
+
+## 2026-12-08 · Log in with a name; 1992 off the strip
+James, 5:32 PM ET, with a phone screenshot of the Log in box refusing "Elfuego" for lacking an @: "This looks pretty
+great, but I don't have an email when I log in. It's just my name, my game name." And: "you got 1992 up there on the
+upper right. That needs to be removed."
+Decided: one Log in box for both: a name goes to the private downloads, an email to the store account. 1992 comes off
+the icon strip (stays under Games & tools). Site v0.10.1.
+
+## 2026-12-08 · Storefront concept
+James, 5:15 PM ET, sending "Pulse-Labs-Studio-Storefront-Concept.pdf": "check this shit out. I'm really liking this."
+Then 5:20 PM: "Be careful. I think GPT is working on it too."
+Decided: the front page is rebuilt to the concept on branch home-storefront-20261208 (site v0.10.0) and held off the
+live site until James says whose build lands. v0.9.0 (icon grid) stays live meanwhile.
+James, 5:25 PM ET: "I told GPT I didn't want anything published until I see it yet. So in the meantime, I think yours
+looks great." On the games: "the games aren't live to anybody yet. Nobody can see them... I want those to be able to be
+accessible... Doom... the racing game, Desert Drift... 1992... 1992 Blender." And: "We had 3 doors originally... PC,
+Android, and extensions. But I really like this presentation."
+Decided: v0.10.0 goes live with all four in Games & tools. The three doors (private downloads) keep working as they
+are under Menu → Tester sign in; restyling that page to this look is the next job.
+
+## 2026-12-08 · New front page
+James, 4:54 PM ET, while Paddle was reviewing the business for Pulse Dark sales: "I think we need to do a better Pulse
+Lab Studio faceplate. I think now that we have a bunch of different icons for all of our different projects, maybe those
+get put onto the faceplate instead on the main screen. And then, because like right now it has like Doom Editor at the
+bottom, and like that probably shouldn't be there. With a login and ... maybe now's the time to start facing some of the
+items we have."
+Decided: the front page leads with the icons (v3 red-outline set), the two apps live on Google Play on top, sign-in in
+the header and hero, the Doom editor link off the footer. Site v0.9.0.
+
+## 2026-12-08 5:38 PM ET — The Lab on the main page after sign-in
+James: "Pulse Labs, SVG Tracer, and the TTF editor. Those need to be available when I log in to the website on the back
+end. So when I log in as the behind the security check, that needs to be on the main page."
+Decided: a "The Lab" row at the top of the private downloads page (SVG Tracer, TTF Factory, the Lab page). Site v0.10.2.
+
+## 2026-12-08 5:51 PM ET — Lab tools locked behind the sign-in
+James: "Yes, obviously I want them locked the way the downloads list is locked. This is all internal stuff."
+Decided: Lab pages are sealed in the vault by the farm (Watch-Lab.ps1, tools/lab.json) and opened only after sign-in;
+the public /lab/ folder is removed from the site. Site v0.11.0.

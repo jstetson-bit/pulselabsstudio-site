@@ -5,3 +5,4 @@ sh.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -File """ & here & "\W
 sh.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -File """ & here & "\Watch-Tickets.ps1""", 0, True
 sh.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -File """ & here & "\Watch-Status.ps1""", 0, True
 sh.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -File """ & here & "\Watch-Farm.ps1""", 0, True
+sh.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -File """ & here & "\Watch-Lab.ps1""", 0, True

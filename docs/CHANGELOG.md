@@ -1,5 +1,136 @@
 # Changelog
 
+## v0.12.0 — 2026-12-08
+- **Result, same evening.** Installed on the New York droplet by droplet job at 7:24 PM ET; test address
+  https://site.157-245-252-168.sslip.io (real certificate). First copy: 2,903 page files (606 MB) and 301 sealed files in
+  2 minutes. File-by-file check run on the server twice (7:25 and 7:42 PM ET): every file comes back byte for byte through
+  the test address (3,204, then 3,198 after the trim); against the live site on GitHub all but the sealed list were
+  identical (it changes every few minutes; the second time the server also held one new build file GitHub's copy did not
+  have yet); every server answer passed (front page, /products, folder redirect, our 404, internal files not served,
+  compression, resume of the biggest file, http -> https). PLS Notify on the same box answered throughout. The copier
+  used 9 of GitHub's 60 hourly unsigned calls in 20 minutes. Cost: $0. pulselabsstudio.com is still on GitHub until the
+  GoDaddy A record is changed (rung to hq).
+- Announced file types that differ from GitHub, harmless: `.js` as text/javascript (GitHub: application/javascript), `.py`
+  under EOD/tools as text/x-python (GitHub: application/octet-stream).
+- **The site can now run on our own server, beside GitHub** (owner, 6:57 PM ET: "move the site to the New York server in
+  steps: build it there alongside GitHub on a test address, check every page and download, then tell me the one GoDaddy
+  record to change. Keep GitHub as the backup."). Nothing about the live site changes with this version: GitHub still
+  serves pulselabsstudio.com until the GoDaddy record is changed.
+- New `tools/server/` (see its README): the copier that mirrors pages and sealed build files from GitHub every 2 minutes,
+  the switch-watcher that turns pulselabsstudio.com on by itself when its record points at the server (and off again if
+  it moves back), the Caddy pieces, the installer and the file-by-file checker. New `tools/site/assemble.sh`: the public
+  file recipe as one script (same output as the deploy step in pages.yml: compared, 2,903 files, identical).
+- No cost: existing New York droplet, free software (Caddy, already there for PLS Notify), free certificates.
+- Tested here on Linux before it touched the server: the copier against the real GitHub (clone, listing of 301 sealed
+  files, download, publish, retire, a no-change pass in 1 s, republish keeps file dates); the switch-watcher against
+  every record situation (GitHub's four addresses, half-changed, ours only, www following, name servers silent, rolled
+  back) with Caddy 2.11.9 validating each result; Caddy serving the copy locally (front page, /products without .html,
+  folder redirect, our 404 page, internal files not served, compression, resume of a 271 MB file); the checker over all
+  3,204 files.
+- The checker found 10 links that are dead today on GitHub too: 9 privacy pages link to a product page that does not
+  exist yet (ai-toolbox, pls-radar, pls-scale, pls-stream, pls-theme, pulse-64, pulse-audio-factory, pulse-messenger,
+  ttf-factory) and pls-notify links to ../pls-scale/. Not changed here.
+
+## v0.11.1 — 2026-12-08
+- **Result (Snow White, 7:35 PM ET; tickets 20261209-000845 dry run, 20261209-003245 real).** Every app was already at
+  its newest 3 (nothing older to take off). What had piled up was 7 sealed files the list never mentioned, 749 MB:
+  removed. Downloads: 1,658 MB in 301 files -> 909 MB in 294. The published site is therefore about 1.5 GB (606 MB of
+  pages, 518 MB of that the 1992 models): still over GitHub's 1 GB, so the trim helps but does not replace the move.
+- The first ticket was written from the cloud without "ran_on" and "pid"; with two other tickets of the same kind it
+  stopped Snow White's door from 6:11 to 6:27 PM CT until the fields were added (farm PR #650 makes the door immune).
+- **Private downloads trimmed to the newest build plus the two before it** (owner, 6:57 PM ET: "trim it"; his 2026-11-24
+  decision, never applied: the watcher still kept 8). Why now: the published site had grown to 2.2 GB, 1.66 GB of it
+  sealed builds in 301 files; GitHub's hosting limit is 1 GB and deploys were timing out and failing.
+- `tools/PlsSite.ps1`, `tools/Watch-Builds.ps1`: keep-per-door default 8 -> 3 (music sets still keep every song).
+- `tools/Trim-Vault.ps1` (new; replaces the older script in PR #36): one run on the machine with the vault key. Older
+  builds become history-only entries (changelog and farm Release link stay); Lab tools, icons, pictures and music are
+  never touched; leftovers the list never mentions (failed uploads older than a day) are removed too. It saves the list
+  first with one all-or-nothing write to GitHub (a clashing change makes it start over), reads it back, and only then
+  removes files the saved list no longer points to. It never uses the watcher's folder. `-DryRun` shows only.
+- Tested on Linux, PowerShell 7.5.4, against a made-up vault and a stand-in for GitHub: dry run changes nothing; real run
+  keeps the newest 3 per app and platform, all 5 songs and the Lab tool; a file used in two places stays; a 3-minute-old
+  leftover stays; a simulated clashing write is retried; dates in the list come back unchanged; a second run does
+  nothing; a wrong key stops before anything changes. Not run on Windows PowerShell 5.1 here: the farm's dry run is that
+  test.
+
+## v0.11.1 — 2026-12-08 (evening)
+- **The Lab is live behind the sign-in.** The farm locked the SVG Tracer into the vault at 7:40 PM ET ("Vault: lab tools");
+  it opens only from the Lab row after sign-in.
+- Why it took three tries: (1) Watch-Lab's download call was not Windows PowerShell 5.1 safe (PR #123, WebClient + TLS
+  1.2); (2) on 5.1 `$PSScriptRoot` is empty inside param() defaults, so the script died before its first log line. Found
+  by the Snow White seat on SYSTEMF0RMULA, fixed in PR #125. Same pattern swept everywhere: the only other case was
+  gundam-farm-note20 scripts/house-audit/Sweep-Products.ps1 (farm PR #654).
+- **Deploys stopped hitting GitHub's API limit** (PRs #121, #122). Every deploy since 5:48 PM had failed: each one fetched
+  all 301 sealed files one API call at a time. Now 4 calls to list them and plain download links for the files (301 in
+  ~10 s); a deploy that cannot read the list fails instead of shipping a site without its files.
+
+## v0.11.0 — 2026-12-08
+- **The Lab is locked like the downloads** (owner, 5:51 PM ET: "Yes, obviously I want them locked the way the downloads
+  list is locked. This is all internal stuff."). The public /lab/ pages are gone from the site. The farm's new
+  tools/Watch-Lab.ps1 (run with the other watchers) reads tools/lab.json, fetches each Lab tool's page and seals it in the
+  vault with its own key, like every build; it reseals only when the page changes. On the downloads page the Lab cards
+  open a tool by unlocking it inside the signed-in browser into a new tab. Tested end to end on a throwaway vault
+  (seal, skip-when-unchanged, unlock, trace a picture, download the SVG).
+- Until the farm's first Lab round runs, the SVG Tracer card says it is being locked in.
+
+## v0.10.2 — 2026-12-08
+- **The Lab is first thing after sign-in** (owner, 5:38 PM ET). The private downloads page now opens with a "The Lab"
+  row above the shelves: SVG Tracer (opens /lab/svg-tracer/), TTF Factory (opens its PC download card with the
+  version; the web version is still being built), and the Lab page. Site PR #117. The /lab/ pages themselves are
+  unlisted and kept out of search engines; the sign-in guards the downloads list, not those page addresses.
+
+## v0.10.1 — 2026-12-08
+- **Log in takes a name, not only an email** (owner, 5:32 PM ET, after the box refused "Elfuego": "I don't have an email
+  when I log in. It's just my name, my game name"). The box now says "Name or email". A name (no @) is handed to the
+  private downloads sign-in, which checks it and opens the downloads; an email goes to the store account as before. The
+  hand-over is used once and wiped the moment the downloads page reads it; nothing is put in the address bar.
+- Once the downloads are unlocked on a device, the front page's Log in button shows the tester's name and opens the
+  downloads directly.
+- **1992 removed from the top icon strip** (owner: "you got 1992 up there on the upper right. That needs to be
+  removed"); PulseMark takes the slot. 1992 stays in Games & tools and in search.
+- Checked in headless Chromium at PC and phone width: a name with a wrong password lands on the downloads page with
+  "That name or password didn't work." and the hand-over is gone; an email still gets the store message; no script
+  errors, all links open. Not checked: a real name + real password (no test account here).
+
+## v0.10.0 — 2026-12-08 (live 5:3x PM ET, site PR #115)
+- **Front page rebuilt to the owner's Storefront Concept** (PDF sent 5:15 PM ET, saved in `docs/concepts/`): header with
+  the PULSE / LABS STUDIO mark, menu, info, invert eye, Storefront / Games & tools, product search and Log in; icon strip
+  of 8; Pulse Dark as the big feature with the steel crescent ("Free core / Pro $14.99 one time / Paddle checkout coming
+  soon"); On Google Play cards with the keyboard and clock pictures; More from the studio (every other product, with its
+  state); footer with Support / Privacy / Terms / Refunds and the company line.
+- **Log in** drops down from the header (email, password, Forgot password, Create an account). The store keys in
+  `store-config.js` are still empty, so today it answers "Accounts open with the store. Coming soon."; it logs in for
+  real the moment the keys are filled in.
+- **Games & tools** drop-down opens all four browser games and tools: 1992, 1992 Blender Test, 1992 Desert Drift and
+  Editor of Doom (owner, 5:25 PM ET: "I want those to be able to be accessible"). They were already on the site by
+  address, just not linked from anywhere. All four also come up in the search.
+- **Search products**: type a few letters, pick from the list (every product on the page + the two games & tools).
+- Art from the concept PDF saved in `assets/home/` (hero, phone hero, keyboard and clock banners, about 135 KB together).
+- Kept from the standing rules where the concept differs: the v3 red-outline icons (decision 2026-12-06) instead of the
+  framed PLS ones; buttons as black plates with a red rim instead of filled red capsules; panels close with the red undo
+  arrow instead of an X; the invert eye stays beside the "i".
+- Held off main at first because another lane (GPT, concept PDF on farm repo branch
+  `design/studio-homepage-faceplate-20261208`) might build the same page; owner 5:25 PM ET: GPT publishes nothing until
+  he sees it, "in the meantime, I think yours looks great" → merged.
+- Checked in headless Chromium at 1600 px (PC) and 432 px (phone): no script errors, no missing pictures, no sideways
+  scroll, all 28 links on the page open; the four games load with no script errors, log-in message, both drop-downs, search and invert work.
+
+## v0.9.0 — 2026-12-08
+- **New front page ("faceplate").** Asked 2026-12-08 4:54 PM ET, built and added the same day. The old page still said
+  "First release: EVA Clock, coming soon to Google Play" and linked the Doom editor from the footer.
+- The front page now shows the product icons (v3 set: the symbol inside the thin red chamfered outline, from the farm
+  repo's `art/icons-v3-insides/rim/`, saved small in `assets/icons/`, 256 px webp, 16 files, about 150 KB together).
+  Tap an icon to open that product's page.
+- **Live on Google Play** strip on top: Keyboard Studio and PLS Clock HUD with their store links.
+- **Sign in** is in the header and in the hero ("Sign in / Create account" → account.html). The private downloads
+  sign-in stays in the footer as "Tester sign in".
+- Header is now the same one as Products (Products, Cart, Sign in, ghost manual, invert).
+- EOD link removed from the footer (the /EOD/ page itself is untouched). "On the horizon" audiobook lines removed.
+- Company block kept: Pulse National LLC, Homestead address, support email, Privacy / Terms / Refund links, Paddle line.
+- Pulse CAD is shown under its new name with its own mark; its product page and products.html still say
+  "PLS GLB Editor" (to be renamed by the Pulse CAD lane).
+- Checked in headless Chromium at 1280 px (PC) and 412 px (phone): no script errors, no missing pictures.
+
 ## v0.8.0 — 2026-11-25
 - Paddle-ready legal pages: **Terms** (terms.html), **Refund policy** (refund.html: 30 days, no questions), and a rewritten
   **Privacy** page that tells the truth about the store, accounts and reports (EVA Clock / PLS Clock HUD section kept as it was).
