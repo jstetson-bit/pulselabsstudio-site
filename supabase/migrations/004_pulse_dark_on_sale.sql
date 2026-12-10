@@ -1,7 +1,9 @@
 -- 004 (2026-12-10): Pulse Dark Pro goes on sale. James, 17:56 ET: "So Pulse Paddle is now live ... get the pro version out."
 -- Paddle (live, Pulse National LLC): product pro_01m9h33z8bv04m75ragvf9556j, price pri_01m9h34k1fqrqhgn7rg85bj5gr,
 -- one-time USD 14.99, tax included.
-update public.products set paddle_price = 'pri_01m9h34k1fqrqhgn7rg85bj5gr', price_cents = 1499, active = true
+-- 5 browsers per purchase (James, 18:52 ET: "it needs to cover as many browsers that they have open on their computer";
+-- a browser = one Chrome/Edge profile, all its windows and tabs).
+update public.products set paddle_price = 'pri_01m9h34k1fqrqhgn7rg85bj5gr', price_cents = 1499, active = true, seats = 5
  where id = 'pulse-dark-pro';
 
 -- The Pulse key pair's private half, kept inside the store database too, so the nightly (encrypted) backup carries it:

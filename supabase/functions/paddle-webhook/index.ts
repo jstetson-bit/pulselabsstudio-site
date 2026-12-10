@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
         const lines = keys.map((k, i) => `${names[i]}:\n${k.pulse_key}`).join('\n\n');
         const text = `Thank you for buying ${names.join(', ')}.\n\nYour key:\n\n${lines}\n\n` +
           `To unlock: open Pulse Dark's settings, paste the key in the Pro box and tap the check mark. ` +
-          `Or tap "Email me a code" and use this email address. One purchase works on 3 browsers at a time; ` +
+          `Or tap "Email me a code" and use this email address. One purchase works on 5 browsers at a time; ` +
           `every Chrome or Edge signed into your browser account picks it up by itself.\n\n` +
           `Your keys are also on your account page: https://pulselabsstudio.com/account.html\n` +
           `Questions or a refund: support@pulselabsstudio.com\n\nPulse Labs Studio`;
