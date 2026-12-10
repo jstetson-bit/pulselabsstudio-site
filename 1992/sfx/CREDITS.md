@@ -19,3 +19,5 @@ Warning tones, turbine whistle, hum, wind, air brake, roll and the A-10's cannon
 
 ## Title storm (v0.1.174)
 - ambStorm.ogg: the title / menu storm bed, no music (1992-Title-Storm-v0.6). Rain + long thunder: 'Rain + Long Thunder' by WuxiaScrub, opengameart.org/content/rain-long-thunder, CC0 1.0. Bell: 'ND G1 Emmanuel.ogg', bourdon of Notre-Dame de Paris, recorded by Rongaman, Wikimedia Commons, CC0 1.0 (via Pulse Music Studio P3k). Sea (v0.1.175): Pulse Music Studio P3l, all Freesound CC0 1.0: 'StormAtSea.mp3' by KevinT1001 (freesound.org/s/170829), 'Choppy waves against a ship's bow' by tiennotg (freesound.org/s/551436), 'AMB-BalticSea,Waves,FerryDeck-VikingLine,Helsinki,Finland-08Nov2024' by soundandmelodies (freesound.org/s/776089). Loops seamlessly, 48 s.
+
+- v0.1.180: ambStorm.ogg is now rain + long thunder only (WuxiaScrub, CC0), no sea; ambBell.ogg is one toll of the Notre-Dame bourdon 'Emmanuel' (Rongaman, Wikimedia Commons, CC0), played on its own.
