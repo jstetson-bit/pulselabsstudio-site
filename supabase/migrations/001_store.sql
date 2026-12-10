@@ -90,7 +90,7 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
 
--- starting catalog: names only, NOT on sale (active=false) until Jason sets prices and Paddle price ids
+-- starting catalog: names only, NOT on sale (active=false) until James sets prices and Paddle price ids
 insert into public.products (id, name, purpose, systems, sort) values
   ('plspdf',          'PLS PDF',          'Read, sign, merge and build PDFs. Offline, no subscription.', '{android,windows}', 10),
   ('keyboardstudio',  'Keyboard Studio',  'Design and use your own themed Android keyboard.',          '{android}',         20),

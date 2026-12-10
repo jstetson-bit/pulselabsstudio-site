@@ -67,5 +67,5 @@ insert into storage.buckets (id, name, public) values ('reports', 'reports', fal
 create policy "admins read report shots" on storage.objects for select using (bucket_id = 'reports' and public.is_admin());
 create policy "admins delete report shots" on storage.objects for delete using (bucket_id = 'reports' and public.is_admin());
 
--- Make Jason an admin (run once after signing up on the site with your email):
+-- Make James an admin (run once after signing up on the site with your email):
 -- insert into public.admins (user_id) select id from auth.users where email = '<your email>';

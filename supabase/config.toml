@@ -1,0 +1,9 @@
+# Supabase CLI project file for the GitHub Actions store job (.github/workflows/store.yml).
+project_id = "pulselabs-store"
+
+[functions.paddle-webhook]
+verify_jwt = false
+[functions.key-status]
+verify_jwt = false
+[functions.page-report]
+verify_jwt = false

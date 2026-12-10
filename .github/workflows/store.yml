@@ -1,0 +1,71 @@
+# The store's server (Supabase project pulselabs-store). Secrets live only in GitHub (set by Muse in James's browser):
+# SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD, BACKUP_PASSPHRASE.
+#  - "setup" (run by hand): load the database (migrations 001-004), make/keep the Pulse key pair, set the function
+#    secrets, deploy the functions. Safe to run again: migrations already applied are skipped, the key pair is reused.
+#  - "backup" (nightly 2:20 AM Eastern, or by hand): whole database dumped, encrypted with BACKUP_PASSPHRASE, kept 30 days
+#    as a job artifact; the farm copies it to Snow White and the New York server.
+name: Store server
+on:
+  workflow_dispatch:
+    inputs:
+      task: { description: 'setup or backup', required: true, default: 'setup', type: choice, options: [setup, backup] }
+  schedule:
+    - cron: '20 7 * * *'
+env:
+  PROJECT_REF: ekdzxinlkztlirfrdasc
+  SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+  SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+jobs:
+  setup:
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'setup'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Link the project
+        run: supabase link --project-ref "$PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
+      - name: Load the database (migrations)
+        run: supabase db push -p "$SUPABASE_DB_PASSWORD" --include-all
+      - name: Pulse key pair + function secrets
+        run: |
+          set -e
+          SR=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const k=JSON.parse(s).find(x=>x.name==="service_role");console.log(k.api_key)})')
+          echo "::add-mask::$SR"
+          umask 077
+          PUB=$(SB_URL="https://$PROJECT_REF.supabase.co" SB_SERVICE_ROLE="$SR" JWK_OUT="$RUNNER_TEMP/jwk.json" node store/keys/ensure-keypair.mjs)
+          supabase secrets set --project-ref "$PROJECT_REF" PLS_KEY_PRIVATE_JWK="$(cat "$RUNNER_TEMP/jwk.json")"
+          if ! supabase secrets list --project-ref "$PROJECT_REF" | grep -q REPORT_SALT; then supabase secrets set --project-ref "$PROJECT_REF" REPORT_SALT="$(openssl rand -hex 24)"; fi
+          rm -f "$RUNNER_TEMP/jwk.json"
+          echo "PULSE KEY PUBLIC: $PUB"
+          echo "### Pulse key public half (goes into store-config.js and the apps)" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`$PUB\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Deploy the functions
+        run: |
+          for f in paddle-webhook key-status page-report; do supabase functions deploy "$f" --project-ref "$PROJECT_REF" --no-verify-jwt; done
+      - name: Secrets present (names only)
+        run: supabase secrets list --project-ref "$PROJECT_REF" | cut -d'|' -f1
+  backup:
+    if: github.event_name == 'schedule' || inputs.task == 'backup'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Dump and encrypt
+        env: { BACKUP_PASSPHRASE: '${{ secrets.BACKUP_PASSPHRASE }}' }
+        run: |
+          set -e
+          supabase link --project-ref "$PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
+          mkdir -p dump && cd dump
+          supabase db dump --linked -p "$SUPABASE_DB_PASSWORD" -f schema.sql
+          supabase db dump --linked -p "$SUPABASE_DB_PASSWORD" --data-only -f data.sql
+          supabase db dump --linked -p "$SUPABASE_DB_PASSWORD" --role-only -f roles.sql
+          cd .. && STAMP=$(date -u +%Y%m%d-%H%M)
+          tar -czf - dump | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSPHRASE -out "store-backup-$STAMP.tgz.enc"
+          rm -rf dump
+          ls -l store-backup-*.enc
+      - uses: actions/upload-artifact@v4
+        with: { name: store-backup, path: 'store-backup-*.enc', retention-days: 30 }
