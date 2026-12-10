@@ -16,3 +16,6 @@ Warning tones, turbine whistle, hum, wind, air brake, roll and the A-10's cannon
 51 sounds from the Pulse Labs 1992 audio pack (PLS_1992_Audio_300, V002–V004: original procedural prototypes made for this game), chosen, trimmed of lead/tail silence, peak-normalized to -1 dB, mono 44.1 kHz OGG Vorbis q3. Listed in `pack.json` (key → takes; the game picks a random take each time).
 
 - gun-loop.ogg, gun-tail.ogg, gun-shot.ogg: built from The Free Firearm Sound Library (AK-47 single shots, Prepared SFX C_28P), CC0 1.0. https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+
+## Title storm (v0.1.174)
+- ambStorm.ogg: the title / menu storm bed, no music (1992-Title-Storm-v0.6). Rain + long thunder: 'Rain + Long Thunder' by WuxiaScrub, opengameart.org/content/rain-long-thunder, CC0 1.0. Bell: 'ND G1 Emmanuel.ogg', bourdon of Notre-Dame de Paris, recorded by Rongaman, Wikimedia Commons, CC0 1.0 (via Pulse Music Studio P3k). Surf swells made in code (filtered noise) until a real recording lands. Loops seamlessly, 48 s.
