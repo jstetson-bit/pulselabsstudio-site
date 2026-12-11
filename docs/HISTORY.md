@@ -55,3 +55,8 @@ James: "I want to mirror asus web sight product pages. the main page has the pic
 link. then they have the support. specs. deep dive. tabs."
 Decided: every product page gets a sticky bar with Overview · Deep Dive · Tech Specs · Support and the Buy / Get it
 button; built once in assets/proofs.js so all 16 pages follow. Pulse Dark first with full specs and questions. Site v0.13.0.
+
+### 2026-12-10 · Gallery tab, shorter Overview
+James: "Do we have a pictures and screenshots side as well? That's where like when you got to that main page, it just
+scrolled forever like it was on Angel Fire."
+Decided: a Gallery tab (all pictures, pick a feature, tap for full size); Overview cut to hero + prices + three cards. Site v0.13.1.

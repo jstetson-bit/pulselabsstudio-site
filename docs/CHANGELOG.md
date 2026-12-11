@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.13.1 — 2026-12-10
+- **Gallery tab** on every product page: every picture and recording on one grid (two across on a phone), a "Show"
+  picker to see one feature's pictures, tap any picture for full size. James: "Do we have a pictures and screenshots
+  side as well? ... when you got to that main page, it just scrolled forever like it was on Angel Fire."
+- **Overview is short now**: hero, prices, store link, three feature cards, then buttons to the Gallery and the Deep
+  Dive (Pulse Dark's Overview went from about 4,100 to 1,700 pixels tall).
+
 ## v0.13.0 — 2026-12-10
 - **Product pages laid out like ASUS's.** A product bar sticks under the header with the product's name, four tabs
   (Overview, Deep Dive, Tech Specs, Support) and its Buy or Get it button. Overview is the hero (big picture, name, what
