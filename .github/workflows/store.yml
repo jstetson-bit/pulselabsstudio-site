@@ -28,7 +28,7 @@ jobs:
       - name: Link the project
         run: supabase link --project-ref "$PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
       - name: Load the database (migrations)
-        run: supabase db push --linked --include-all -p "$SUPABASE_DB_PASSWORD"
+        run: supabase db push --linked --include-all --yes -p "$SUPABASE_DB_PASSWORD"
       - name: Pulse key pair + function secrets
         run: |
           set -e
@@ -36,15 +36,15 @@ jobs:
           echo "::add-mask::$SR"
           umask 077
           PUB=$(SB_URL="https://$PROJECT_REF.supabase.co" SB_SERVICE_ROLE="$SR" JWK_OUT="$RUNNER_TEMP/jwk.json" node store/keys/ensure-keypair.mjs)
-          supabase secrets set --project-ref "$PROJECT_REF" PLS_KEY_PRIVATE_JWK="$(cat "$RUNNER_TEMP/jwk.json")"
-          if ! supabase secrets list --project-ref "$PROJECT_REF" | grep -q REPORT_SALT; then supabase secrets set --project-ref "$PROJECT_REF" REPORT_SALT="$(openssl rand -hex 24)"; fi
+          supabase secrets set --yes --project-ref "$PROJECT_REF" PLS_KEY_PRIVATE_JWK="$(cat "$RUNNER_TEMP/jwk.json")"
+          if ! supabase secrets list --project-ref "$PROJECT_REF" | grep -q REPORT_SALT; then supabase secrets set --yes --project-ref "$PROJECT_REF" REPORT_SALT="$(openssl rand -hex 24)"; fi
           rm -f "$RUNNER_TEMP/jwk.json"
           echo "PULSE KEY PUBLIC: $PUB"
           echo "### Pulse key public half (goes into store-config.js and the apps)" >> "$GITHUB_STEP_SUMMARY"
           echo "\`$PUB\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Deploy the functions
         run: |
-          for f in paddle-webhook key-status page-report; do supabase functions deploy "$f" --project-ref "$PROJECT_REF" --no-verify-jwt; done
+          for f in paddle-webhook key-status page-report; do supabase functions deploy "$f" --yes --project-ref "$PROJECT_REF" --no-verify-jwt --use-api; done
       - name: Secrets present (names only)
         run: supabase secrets list --project-ref "$PROJECT_REF" | cut -d'|' -f1
   backup:
