@@ -612,5 +612,148 @@
   "version": "1.0.27",
   "captured": "Nov 19, 2026"
  },
- "note": "Captured in Chrome on a Windows PC, on demo pages made for testing (no real stores or people)."
+ "note": "Captured in Chrome on a Windows PC, on demo pages made for testing (no real stores or people).",
+ "hero": "proofs/dark-on-load-2-v1.0.27.png",
+ "specs": [
+  {
+   "group": "Works with",
+   "rows": [
+    [
+     "Browsers",
+     "Google Chrome and Microsoft Edge on computers (Windows, Mac, Linux, ChromeOS); Chrome 111 or newer"
+    ],
+    [
+     "Install",
+     "From the Chrome Web Store, in Chrome or Edge"
+    ],
+    [
+     "Updates",
+     "Automatic, through the Chrome Web Store; tap the version number in the popup to check now"
+    ],
+    [
+     "Language",
+     "English"
+    ]
+   ]
+  },
+  {
+   "group": "Dark mode",
+   "rows": [
+    [
+     "Websites",
+     "Every website, unlimited"
+    ],
+    [
+     "Engines",
+     "Smart (keeps photos, logos and brand colors right) and Simple, plus Try another way per site"
+    ],
+    [
+     "Built-in site fixes",
+     "About 2,800 sites, plus Pulse Labs fixes downloaded about once a day"
+    ],
+    [
+     "Testing",
+     "The 1,000 most visited websites every night, plus the rest of the top 100,000 in rotation, a new slice each night"
+    ]
+   ]
+  },
+  {
+   "group": "Speed",
+   "rows": [
+    [
+     "A normal page",
+     "About 0.03 s later to finish loading (Smart), 0.02 s (Simple): too small to notice"
+    ],
+    [
+     "An extremely heavy page",
+     "About 0.5 s (Smart), 0.15 s (Simple); the page never freezes"
+    ]
+   ]
+  },
+  {
+   "group": "Privacy",
+   "rows": [
+    [
+     "What you browse",
+     "Never leaves your browser; no ads, no tracking, no account"
+    ],
+    [
+     "Pro key",
+     "Checked with Pulse Labs about once a day (the key and a random number for that browser, nothing else); saved in your browser's own sync so your other computers pick it up"
+    ],
+    [
+     "Permissions",
+     "Read and change pages you visit (to recolor them), storage (your settings), scripting (dark before the page paints, no white flash), alarms (schedules, the daily key check), right-click menu"
+    ]
+   ]
+  },
+  {
+   "group": "Pro",
+   "rows": [
+    [
+     "Price",
+     "$14.99 one time, tax included; no subscription"
+    ],
+    [
+     "Browsers",
+     "5 at a time per purchase; each Chrome or Edge profile counts once, any number of windows and tabs"
+    ],
+    [
+     "Try it",
+     "Every Pro feature free for 14 days"
+    ],
+    [
+     "Refund",
+     "30 days, no questions"
+    ]
+   ]
+  },
+  {
+   "group": "Package",
+   "rows": [
+    [
+     "Download size",
+     "About 350 KB"
+    ],
+    [
+     "Made by",
+     "Pulse Labs Studio (Pulse National LLC)"
+    ]
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is the free version really free?",
+   "a": "Yes. Dark mode on every website, unlimited, forever. No ads, no account. Pro adds the extra tools and is one payment."
+  },
+  {
+   "q": "Does it work in Microsoft Edge?",
+   "a": "Yes. Install it from the Chrome Web Store in Edge and it works the same way."
+  },
+  {
+   "q": "I bought Pro. How do I unlock my other computers?",
+   "a": "Sign in to the same browser account on them: the key rides in your browser's own sync and unlocks Pro by itself. One purchase covers 5 browsers at a time."
+  },
+  {
+   "q": "I hit the 5-browser limit. What now?",
+   "a": "On the new browser, choose Move it here and enter the 6-digit code we email you; the browser you used longest ago gives up its seat. A browser not seen for 60 days frees its seat on its own."
+  },
+  {
+   "q": "A page looks wrong.",
+   "a": "Open the popup and tap Try another way, or turn Pulse Dark off for that site. Then use Report this page: one click sends us the page so we can write a fix for everyone."
+  },
+  {
+   "q": "How do I get the newest version?",
+   "a": "It updates itself. To check right now, tap the version number at the top of the popup."
+  },
+  {
+   "q": "Can I get a refund?",
+   "a": "Yes, within 30 days, no questions asked. Email support@pulselabsstudio.com."
+  }
+ ],
+ "support": {
+  "privacy": "privacy.html",
+  "refund": true
+ }
 }

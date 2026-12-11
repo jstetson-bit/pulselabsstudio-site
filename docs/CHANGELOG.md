@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.13.0 — 2026-12-10
+- **Product pages laid out like ASUS's.** A product bar sticks under the header with the product's name, four tabs
+  (Overview, Deep Dive, Tech Specs, Support) and its Buy or Get it button. Overview is the hero (big picture, name, what
+  it runs on, the pitch, top features, price and Buy), the page's own blocks, then up to six big feature highlights.
+  Deep Dive is the old proofs page (every feature with real screens, the demo). Tech Specs is a spec table from
+  proofs.json "specs" plus what the page proves on its own. Support: report a problem, privacy, refunds, store buttons
+  and questions (proofs.json "faq"). Tabs are addresses (#overview, #deep-dive, #specs, #support); old links still land.
+  One file (assets/proofs.js), so all 16 product pages changed at once; each page's "i" manual explains the tabs.
+- Pulse Dark gets full Tech Specs (browsers, speed, privacy, permissions, Pro terms) and seven questions.
+
 ## v0.12.0 — 2026-12-08
 - **Result, same evening.** Installed on the New York droplet by droplet job at 7:24 PM ET; test address
   https://site.157-245-252-168.sslip.io (real certificate). First copy: 2,903 page files (606 MB) and 301 sealed files in
