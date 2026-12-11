@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2 — 2026-12-10
+- Product pages load the page script as proofs.js?v=<date>, so a phone that kept the old copy (GitHub Pages lets
+  browsers keep files 10 minutes, phones sometimes longer) gets the new layout at once. James saw the old cluttered
+  page at 8:12 PM after the new one was live. Change the ?v= whenever assets/proofs.js changes.
+
 ## v0.13.1 — 2026-12-10
 - **Gallery tab** on every product page: every picture and recording on one grid (two across on a phone), a "Show"
   picker to see one feature's pictures, tap any picture for full size. James: "Do we have a pictures and screenshots
