@@ -49,3 +49,9 @@ Decided: a "The Lab" row at the top of the private downloads page (SVG Tracer, T
 James: "Yes, obviously I want them locked the way the downloads list is locked. This is all internal stuff."
 Decided: Lab pages are sealed in the vault by the farm (Watch-Lab.ps1, tools/lab.json) and opened only after sign-in;
 the public /lab/ folder is removed from the site. Site v0.11.0.
+
+### 2026-12-10 · product pages like ASUS
+James: "I want to mirror asus web sight product pages. the main page has the picture and the basic info with a buy
+link. then they have the support. specs. deep dive. tabs."
+Decided: every product page gets a sticky bar with Overview · Deep Dive · Tech Specs · Support and the Buy / Get it
+button; built once in assets/proofs.js so all 16 pages follow. Pulse Dark first with full specs and questions. Site v0.13.0.
