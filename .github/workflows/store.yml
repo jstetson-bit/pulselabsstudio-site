@@ -28,7 +28,7 @@ jobs:
       - name: Link the project
         run: supabase link --project-ref "$PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
       - name: Load the database (migrations)
-        run: supabase db push -p "$SUPABASE_DB_PASSWORD" --include-all
+        run: supabase db push --linked --include-all -p "$SUPABASE_DB_PASSWORD"
       - name: Pulse key pair + function secrets
         run: |
           set -e
