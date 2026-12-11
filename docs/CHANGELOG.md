@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.13.3 — 2026-12-10
+- The product bar now sits flush under the site header whatever the header's height (it measured 65 px fixed; on
+  James's Fold the header is taller, so page text showed scrolling through a gap). Jump-to scrolling uses the real height too.
+- Each product's own icon art (assets/icons/<page>.webp) shows beside its name in the hero, and tall phone screenshots
+  are capped at 560 px instead of filling the screen. PLS Authenticator's hero is now its codes screen, not the welcome
+  screen with the old flat safe drawing. James: "Postlab's Vault doesn't have the right artwork on it."
+
 ## v0.13.2 — 2026-12-10
 - Product pages load the page script as proofs.js?v=<date>, so a phone that kept the old copy (GitHub Pages lets
   browsers keep files 10 minutes, phones sometimes longer) gets the new layout at once. James saw the old cluttered

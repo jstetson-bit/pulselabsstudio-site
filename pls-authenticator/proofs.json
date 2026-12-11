@@ -487,5 +487,6 @@
   "version": "1.4.1",
   "captured": "Nov 19, 2026"
  },
- "note": "Pictures: the app's own screen check (build b26, v1.4.1) with demo accounts only (example.test). Demo clip and the bench code picture: Fold (open) bench profile, Android 15 emulator, a throwaway demo vault. No real accounts anywhere."
+ "note": "Pictures: the app's own screen check (build b26, v1.4.1) with demo accounts only (example.test). Demo clip and the bench code picture: Fold (open) bench profile, Android 15 emulator, a throwaway demo vault. No real accounts anywhere.",
+ "hero": "proofs/codes-1-v1.4.1.png"
 }
