@@ -1,1 +1,23 @@
-{"zap":["zap-1.ogg","zap-2.ogg","zap-3.ogg"],"zapArc":["zapArc.ogg"],"ambStorm":["ambStorm.ogg"],"ambBell":["ambBell.ogg"]}
+{
+ "zap": [
+  "zap-1.ogg",
+  "zap-2.ogg",
+  "zap-3.ogg"
+ ],
+ "zapArc": [
+  "zapArc.ogg"
+ ],
+ "ambStorm": [
+  "ambStorm.ogg"
+ ],
+ "ambBell": [
+  "ambBell.ogg"
+ ],
+ "lbGun": [
+  "gun-shot.ogg"
+ ],
+ "lbRkt": [
+  "mslPass-1.ogg",
+  "mslPass-2.ogg"
+ ]
+}
