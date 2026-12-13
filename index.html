@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulse Labs Studio — Apps, Games & Tools</title>
-<meta name="description" content="Pulse Labs Studio makes apps for Android, Windows and Chrome: Pulse Dark, Keyboard Studio and PLS Clock HUD on Google Play, PLS PDF and more. No ads, no subscriptions. Buy once, keep it.">
+<meta name="description" content="Pulse Labs Studio makes apps for Android, Windows and Chrome: Pulse Darkmode, Keyboard Studio and PLS Clock HUD on Google Play, PLS PDF and more. No ads, no subscriptions. Buy once, keep it.">
 <link rel="stylesheet" href="assets/pls.css">
 <script src="store-config.js"></script>
 <script src="assets/pls-store.js"></script>
@@ -130,7 +130,7 @@
 </div></header>
 
 <div class="strip"><div class="in">
-  <a href="pulse-dark/"><img src="assets/icons/pulse-dark.webp" width="72" height="72" alt="">Pulse Dark</a>
+  <a href="pulse-dark/"><img src="assets/icons/pulse-dark.webp" width="72" height="72" alt="">Pulse Darkmode</a>
   <a href="keyboard-studio/"><img src="assets/icons/keyboard-studio.webp" width="72" height="72" alt="">Keyboard Studio</a>
   <a href="pls-clock-hud/"><img src="assets/icons/pls-clock-hud.webp" width="72" height="72" alt="">Clock HUD</a>
   <a href="pls-pdf/"><img src="assets/icons/pls-pdf.webp" width="72" height="72" alt="">PLS PDF</a>
@@ -144,9 +144,9 @@
   <img class="hero-ph" src="assets/home/pulse-dark-hero-phone.webp" width="650" height="322" alt="">
   <div class="in">
     <div class="kick"><i>////</i>DIRECT FROM PULSE &nbsp;/&nbsp; CHROME EXTENSION</div>
-    <h1>Pulse Dark</h1>
+    <h1>Pulse Darkmode</h1>
     <p class="big">Give every website a dark mode.<br>Keep photos and buttons in color.</p>
-    <a class="plate" href="pulse-dark/">Explore Pulse Dark</a>
+    <a class="plate" href="pulse-dark/">Explore Pulse Darkmode</a>
     <p class="facts"><b>Free core</b><s>/</s>Pro $14.99 one time<s class="br">/</s><span id="payLine">Paddle checkout coming soon</span></p>
   </div>
 </section>
@@ -266,7 +266,7 @@
   // product search: the list is what's on this page plus the two games & tools
   var list = [];
   function add(name, line, href, icon) { if (!list.some(function (p) { return p.href === href; })) list.push({ name: name, line: line, href: href, icon: icon }); }
-  add('Pulse Dark', 'Dark mode for every website. Chrome and Edge.', 'pulse-dark/', 'assets/icons/pulse-dark.webp');
+  add('Pulse Darkmode', 'Dark mode for every website. Chrome and Edge.', 'pulse-dark/', 'assets/icons/pulse-dark.webp');
   add('Keyboard Studio', 'Design your own Android keyboard.', 'keyboard-studio/', 'assets/icons/keyboard-studio.webp');
   add('PLS Clock HUD', 'A clock, weather and status display.', 'pls-clock-hud/', 'assets/icons/pls-clock-hud.webp');
   Array.prototype.forEach.call(document.querySelectorAll('#more .row2'), function (a) { add(a.querySelector('b').textContent, a.querySelector('span').textContent, a.getAttribute('href'), a.querySelector('img').getAttribute('src')); });

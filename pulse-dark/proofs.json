@@ -1,10 +1,10 @@
 {
- "name": "Pulse Dark",
+ "name": "Pulse Darkmode",
  "systems": [
   "Chrome extension"
  ],
  "tagline": "Dark mode for every website. Free, unlimited, private.",
- "overview": "Pulse Dark is a Chrome extension that turns every website dark the moment it loads, in a way that looks right instead of just inverted: photos keep their colors, buttons and prices stay readable, and already-dark sites are left alone. Sliders, themes and one-tap loadouts set the look; Fix this site, Try another way and Pick a part and recolor it handle the pages that break. Free, unlimited websites, no account, and your settings never leave your browser.",
+ "overview": "Pulse Darkmode is a Chrome extension that turns every website dark the moment it loads, in a way that looks right instead of just inverted: photos keep their colors, buttons and prices stay readable, and already-dark sites are left alone. Sliders, themes and one-tap loadouts set the look; Fix this site, Try another way and Pick a part and recolor it handle the pages that break. Free, unlimited websites, no account, and your settings never leave your browser.",
  "capabilities": [
   {
    "id": "dark-on-load",
@@ -14,14 +14,14 @@
     {
      "file": "proofs/dark-on-load-1-v1.0.27.png",
      "kind": "image",
-     "caption": "Before: a bright store page, Pulse Dark off",
+     "caption": "Before: a bright store page, Pulse Darkmode off",
      "version": "1.0.27",
      "captured": "Nov 19, 2026"
     },
     {
      "file": "proofs/dark-on-load-2-v1.0.27.png",
      "kind": "image",
-     "caption": "After: the same page with Pulse Dark on",
+     "caption": "After: the same page with Pulse Darkmode on",
      "version": "1.0.27",
      "captured": "Nov 19, 2026"
     },
@@ -100,7 +100,7 @@
   {
    "id": "themes",
    "title": "Themes",
-   "text": "Pulse Dark, True Black for OLED screens, Midnight Blue, Sepia Paper, Darkroom Red, High Contrast, Grayscale and Light. One tap switches every site.",
+   "text": "Pulse Darkmode, True Black for OLED screens, Midnight Blue, Sepia Paper, Darkroom Red, High Contrast, Grayscale and Light. One tap switches every site.",
    "proofs": [
     {
      "file": "proofs/themes-1-v1.0.27.png",
@@ -287,7 +287,7 @@
     {
      "file": "proofs/own-dark-2-v1.0.27.png",
      "kind": "image",
-     "caption": "Pulse Dark's own dark version",
+     "caption": "Pulse Darkmode's own dark version",
      "version": "1.0.27",
      "captured": "Nov 19, 2026"
     },
@@ -741,7 +741,7 @@
   },
   {
    "q": "A page looks wrong.",
-   "a": "Open the popup and tap Try another way, or turn Pulse Dark off for that site. Then use Report this page: one click sends us the page so we can write a fix for everyone."
+   "a": "Open the popup and tap Try another way, or turn Pulse Darkmode off for that site. Then use Report this page: one click sends us the page so we can write a fix for everyone."
   },
   {
    "q": "How do I get the newest version?",
