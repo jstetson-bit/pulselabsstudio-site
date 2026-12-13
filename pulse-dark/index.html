@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulse Dark — dark mode for every website · Pulse Labs Studio</title>
-<meta name="description" content="Pulse Dark: a free Chrome extension that turns every website dark, with photos and buttons kept right. Real screens from the extension, every capability shown.">
+<title>Pulse Darkmode — dark mode for every website · Pulse Labs Studio</title>
+<meta name="description" content="Pulse Darkmode: a free Chrome extension that turns every website dark, with photos and buttons kept right. Real screens from the extension, every capability shown.">
 <link rel="stylesheet" href="../assets/pls.css">
 <script src="../store-config.js"></script>
 <script src="../assets/pls-store.js"></script>
@@ -23,7 +23,7 @@
 </header>
 
 <div class="wrap">
-  <h1 style="margin-bottom:4px;color:#e63329">Pulse Dark</h1>
+  <h1 style="margin-bottom:4px;color:#e63329">Pulse Darkmode</h1>
   <div class="sys"><span class="badge">Chrome extension</span></div>
   <p class="sub" style="margin-top:12px"><b>Dark mode for every website.</b> Pages go dark as they load,
   photos and buttons keep their colors, and nothing you browse ever leaves your browser. <a href="privacy.html">Privacy</a></p>
@@ -71,7 +71,7 @@
   <p>Tap any picture to see it full size. Back to every product: <a href="../products.html">Products</a>.</p>
   <p>The see-through eye (top right) flips the colors.</p>
 </div></div>
-<footer class="wrap" style="padding-top:16px">© 2026 Pulse National LLC · Pulse Labs Studio. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all our orders. · <a href="../privacy.html">Privacy Policy</a> · <a href="privacy.html">Pulse Dark privacy</a></footer>
+<footer class="wrap" style="padding-top:16px">© 2026 Pulse National LLC · Pulse Labs Studio. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all our orders. · <a href="../privacy.html">Privacy Policy</a> · <a href="privacy.html">Pulse Darkmode privacy</a></footer>
 <script>PLS.header(); PLSProofs.render();
 // Pro buy button: live once the store is open (Paddle + the catalog), "opening soon" until then
 (function () {
@@ -80,7 +80,7 @@
   PLS.catalog().then(function (list) {
     var p = (list || []).filter(function (x) { return x.id === 'pulse-dark-pro'; })[0];
     if (!p) { box.innerHTML = '<span class="badge">Pro opens soon</span>'; return; }
-    box.innerHTML = '<button class="btn" data-add="pulse-dark-pro">Add Pulse Dark Pro to cart</button>';
+    box.innerHTML = '<button class="btn" data-add="pulse-dark-pro">Add Pulse Darkmode Pro to cart</button>';
     box.querySelector('button').onclick = function () { PLS.add('pulse-dark-pro'); location.href = '../cart.html'; };
   }).catch(function () { box.innerHTML = '<span class="badge">Pro opens soon</span>'; });
 })();

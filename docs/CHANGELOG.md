@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.0 — 2026-12-13
+- Pulse Dark is now **Pulse Darkmode** on every page (James's decision Dec 11, 17:06 ET); the address stays /pulse-dark/ so no link breaks; store-links keeps both names.
+- The Buy button is live (PR #138 merged 2026-12-13, after Chrome published 1.3.3).
+
 ## v0.13.3 — 2026-12-10
 - The product bar now sits flush under the site header whatever the header's height (it measured 65 px fixed; on
   James's Fold the header is taller, so page text showed scrolling through a gap). Jump-to scrolling uses the real height too.
