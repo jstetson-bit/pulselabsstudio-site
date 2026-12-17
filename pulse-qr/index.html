@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse QR — see where a code really goes before it opens · Pulse Labs Studio</title>
+<meta name="description" content="Pulse QR is an Android QR and barcode scanner that shows you where a code really goes before anything opens, checks it for scams, and never shows ads.">
+<link rel="stylesheet" href="../assets/pls.css">
+<script src="../store-config.js"></script>
+<script src="../assets/pls-store.js"></script>
+<script src="../assets/proofs.js?v=20261210c"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><polyline points="2,24 14,24 19,10 26,38 31,24 46,24" fill="none" stroke="#e63329" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Pulse Labs Studio</span></a>
+  <nav>
+    <a class="nav on" href="../products.html">Products</a>
+    <a class="nav" href="../cart.html">Cart<span class="badge-n" id="cartN" style="display:none">0</span></a>
+    <a class="nav" href="../account.html" id="acctLink">Sign in</a>
+    <button class="iconbtn" id="infoBtn" title="How this page works" aria-label="Information"><span style="font:700 19px Georgia,serif;font-style:italic">i</span></button>
+    <button class="iconbtn" id="invBtn" title="Invert colors" aria-label="Invert colors"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="opacity:.62;vertical-align:middle"><defs><clipPath id="ghostEye"><path d="M1 12C4 6 8 4 12 4s8 2 11 8c-3 6-7 8-11 8s-8-2-11-8z"/></clipPath></defs><g clip-path="url(#ghostEye)"><rect width="12" height="24" fill="#000"/><rect x="12" width="12" height="24" fill="#fff"/><path d="M12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="#fff"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="#000"/></g><path d="M1 12C4 6 8 4 12 4s8 2 11 8c-3 6-7 8-11 8s-8-2-11-8z" fill="none" stroke="#c9c9c4" stroke-width="1.2"/></svg></button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <h1 style="margin-bottom:4px;color:#e63329">Pulse QR</h1>
+  <div class="sys"><span class="badge">Android</span><span class="badge">Free + Pro $9.99 once</span></div>
+  <p class="sub" style="margin-top:12px"><b>See where a code really goes before it opens.</b> The popular scanners put ads right under
+  the scanned link, open links on their own, or charge a weekly subscription. Scam codes on parking meters and in toll texts count on that.
+  Pulse QR shows you the real site first, checks it, and lets you decide.</p>
+  <div class="soon" style="margin:14px 0">In testing. Coming to Google Play.</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Scan anything</h2>
+      <p style="margin:0">Point the camera at a QR code or barcode. It reads by itself: dim light, small codes (pinch to zoom), light-on-dark codes, Data Matrix, Aztec, PDF417 and the common barcodes.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">See where it really goes</h2>
+      <p style="margin:0">Nothing opens by itself. A link shows the real website's name in big letters, the whole address, and what the safety checks found. You decide.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Safety checks on your phone</h2>
+      <p style="margin:0">Look-alike names, letters from other alphabets, disguised addresses, bare number addresses, short links, pay pages on throwaway sites, codes that run programs. A link that doesn't look right asks again before it opens.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Check this link</h2>
+      <p style="margin:0">One tap sends that single link to the Pulse check server: it follows the link to where it lands, checks how new the site is and looks it up on lists of unsafe sites. Nothing about you goes with it.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Does the next step</h2>
+      <p style="margin:0">Join Wi-Fi in one tap, add a contact or event, call, email, text, open a map, search a product number. Payment codes say who gets the money and ask first.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:20px">Pro: pictures, your own codes, batch</h2>
+      <p style="margin:0">One payment, yours for good: read codes from pictures and screenshots, make codes with your colors, logo and caption, batch scanning, every code kept with search and spreadsheet export.</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:28px">Free, for real</h2>
+  <p>Camera scanning, the result screen, every safety check, Check this link, Wi-Fi join, copy and share, and your newest 20 codes. No ads, no account, no trial that turns into a charge.</p>
+
+  <h2>The Pulse promise</h2>
+  <p>No ads, ever. We don't keep your information and we don't sell it. Pay once and it's yours forever, updates included. <a href="privacy.html">Privacy policy</a>.</p>
+  <div id="pf"></div>
+</div>
+
+<div id="manual" role="dialog" aria-modal="true"><div class="box">
+  <button class="ok-x" id="manualOk" aria-label="Close">✔</button>
+  <h2 style="margin-top:0">About this page</h2>
+  <p>This is Pulse QR's page. It's in testing on Android, free with a one-time Pro.</p>
+  <p>The bar under the title has five tabs. <b>Overview</b> is the picture, the basics and the Buy or Get it button. <b>Gallery</b> is every picture on one page; tap one to see it full size. <b>Deep Dive</b> shows every feature with real screens from the app, plus the demo. <b>Tech Specs</b> lists what it runs on and what it does. <b>Support</b> is where to report a problem, privacy and refunds.</p>
+  <p>Back to every product: <a href="../products.html">Products</a>.</p>
+  <p>The see-through eye (top right) flips the colors.</p>
+</div></div>
+<footer class="wrap" style="padding-top:16px">© 2026 Pulse National LLC · Pulse Labs Studio. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all our orders. · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../refund.html">Refund policy</a></footer>
+<script>PLS.header(); PLSProofs.render();</script>
+<script src="../assets/store-links.js"></script>
+</body>
+</html>

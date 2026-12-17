@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17 — Pulse QR
+- New product page `/pulse-qr/` (six capabilities, free + Pro $9.99 once, the Pulse promise), `/pulse-qr/privacy.html` (the Play listing's privacy URL: only a single link leaves the phone, only on the user's tap) and `proofs.json`; card on Products. Owner kickoff 2026-12-16 "kick off Pulse QR"; free/Pro split owner 2026-12-17 10:33.
+
 ## v0.14.0 — 2026-12-13
 - Pulse Dark is now **Pulse Darkmode** on every page (James's decision Dec 11, 17:06 ET); the address stays /pulse-dark/ so no link breaks; store-links keeps both names.
 - The Buy button is live (PR #138 merged 2026-12-13, after Chrome published 1.3.3).
