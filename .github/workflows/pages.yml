@@ -1,23 +1,18 @@
-# Builds the live site: the pages from this repo + the encrypted files from the "vault" release,
-# served from the same address so the browser can unlock them. Runs on every push.
-name: Deploy site
-# Push to main only. The farm watcher uploads the new files to the vault release FIRST and pushes the list
-# after, so the push deploy already has everything. A "release" trigger used to start extra runs from the
-# old vault tag: they cancelled the good push deploy and then failed themselves (the Pages environment only
-# takes main), so new versions sat off the site until an unrelated push. Removed 2026-11-20.
+# GitHub Pages serves only the legacy redirect. The New York droplet
+# publishes the storefront separately with tools/site/assemble.sh.
+name: Deploy legacy Pages redirect
 on:
   push:
     branches: [main]
+    paths: ['.github/workflows/pages.yml', 'CNAME']
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
-# Own lane. Runs started by the old `vault` tag still read that tag's copy of this file (lane "pages");
-# keeping this one in a different lane stops them from cancelling the real deploy. Their runs fail harmlessly.
 concurrency:
   group: site-deploy-main
-  cancel-in-progress: false   # a running deploy always finishes; newer pushes wait their turn (2026-12-08: farm updates kept killing deploys)
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -26,36 +21,36 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble site
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Build redirect-only output
         run: |
-          mkdir -p _site/v
-          cp *.html CNAME _site/
-          [ -d pls-zip ] && cp -r pls-zip _site/
-          [ -d assets ] && cp -r assets _site/
-          # Product folders ship when they hold a proofs.json (features page) or a privacy.html (store listings link to it).
-          for d in */; do [ "$d" = "_site/" ] && continue; if [ -f "${d}proofs.json" ] || [ -f "${d}privacy.html" ]; then cp -r "$d" _site/; fi; done
-          cp *.js _site/ 2>/dev/null || true
-          [ -d EOD ] && cp -r EOD _site/ && rm -rf _site/EOD/engine
-          # Lowercase /eod/ redirect is generated here, not stored in the repo: a repo holding both EOD/ and eod/
-          # breaks every Windows clone (case-insensitive), which stopped the farm's site watcher on 2026-11-18.
-          mkdir -p _site/eod && printf '%s' '<!DOCTYPE html><html><head><meta charset="utf-8"><title>EOD</title><meta http-equiv="refresh" content="0;url=../EOD/"><link rel="canonical" href="../EOD/"></head><body><a href="../EOD/">EOD · Editor of Doom</a></body></html>' > _site/eod/index.html
-          # Lab tools are NOT served here: they are sealed in the vault (tools/Watch-Lab.ps1) and open only after sign-in (owner, 2026-12-08).
-          [ -d vault ] && cp -r vault _site/
-          # Internal notes never ship.
-          find _site -type d -name docs -prune -exec rm -rf {} +
-          # Sealed files come from the "vault" release through the plain download links (github.com/.../releases/download),
-          # NOT one API call per file: with 300+ files and many deploys an hour that hit the API limit and every deploy
-          # failed (2026-12-08 evening). Listing them costs a few API calls; the downloads cost none.
-          rid=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/vault" --jq .id)   # fails the deploy (keeps the live site) rather than ship without the files
-          if [ -n "$rid" ]; then
-            gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$rid/assets?per_page=100" --jq '.[].name' | grep '\.bin$' > /tmp/vault-files.txt
-            echo "vault files: $(wc -l < /tmp/vault-files.txt)"
-            xargs -P 8 -I{} curl -sSfL --retry 4 --retry-delay 2 -o "_site/v/{}" "https://github.com/$GITHUB_REPOSITORY/releases/download/vault/{}" < /tmp/vault-files.txt
-            ls _site/v | wc -l
-          fi
-          du -sh _site
+          mkdir -p _site
+          cp CNAME _site/CNAME
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="robots" content="noindex,follow">
+            <title>Pulse Labs Studio has moved</title>
+            <script>
+              (() => {
+                const live = new URL('https://pulselabsstudio.com/');
+                // If the apex ever routes here again, show the message instead of looping.
+                if (location.hostname === live.hostname) return;
+                live.pathname = location.pathname.replace(/^\/pulselabsstudio-site(?=\/|$)/, '') || '/';
+                location.replace(live.href);
+              })();
+            </script>
+          </head>
+          <body>
+            <h1>Pulse Labs Studio has moved</h1>
+            <p>Visit <a href="https://pulselabsstudio.com/">the live Pulse Labs Studio site</a>.</p>
+          </body>
+          </html>
+          HTML
+          cp _site/index.html _site/404.html
+          test "$(find _site -type f | wc -l)" -eq 3
       - uses: actions/upload-pages-artifact@v3
       - id: deploy
         uses: actions/deploy-pages@v4
