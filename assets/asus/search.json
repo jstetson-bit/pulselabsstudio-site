@@ -1,0 +1,107 @@
+[
+  {
+    "name": "PLS PDF",
+    "info": "Read, sign, merge and build PDFs. Offline, no subscription.",
+    "href": "/pls-pdf/"
+  },
+  {
+    "name": "PLS Fill & Sign",
+    "info": "Fill any form, sign it, send it. Free: no account, no subscription, no ads, no watermark. In development.",
+    "href": "/pls-fill-sign/"
+  },
+  {
+    "name": "Pulse QR",
+    "info": "Scan any code and see where it really goes before it opens, with scam checks. No ads. In testing.",
+    "href": "/pulse-qr/"
+  },
+  {
+    "name": "PLS Notify",
+    "info": "Alerts from your own computers, scripts and servers, on your phone in seconds. Free, no account, works with every ntfy server. In testing.",
+    "href": "/pls-notify/"
+  },
+  {
+    "name": "Keyboard Studio",
+    "info": "Design and use your own themed Android keyboard.",
+    "href": "/keyboard-studio/"
+  },
+  {
+    "name": "PulseMark",
+    "info": "Snip the screen and mark it up.",
+    "href": "/pulsemark/"
+  },
+  {
+    "name": "PLS Launcher",
+    "info": "Open the whole Pulse family in one tap.",
+    "href": "/pls-launcher/"
+  },
+  {
+    "name": "Pulse Darkmode",
+    "info": "Dark mode for every website.",
+    "href": "/pulse-dark/"
+  },
+  {
+    "name": "PLS Authenticator",
+    "info": "Offline password vault and 2FA codes.",
+    "href": "/pls-authenticator/"
+  },
+  {
+    "name": "PLS File Explorer",
+    "info": "A fast, private file manager for your phone and your PC: browse, zip, find duplicates and disguised files, clean up. Your phone becomes a drive on your PC. No subscription.",
+    "href": "/pls-file-explorer/"
+  },
+  {
+    "name": "PLS Clock HUD",
+    "info": "An always-on heads-up display: clock, weather, status and messages in a hologram look. See every feature, with proofs",
+    "href": "/pls-clock-hud/"
+  },
+  {
+    "name": "Pulse Meds",
+    "info": "Offline medication reminders.",
+    "href": "/pulse-meds/"
+  },
+  {
+    "name": "Pulse 128",
+    "info": "Everything inside your phone or PC, live: sensors, benchmarks, power at the wall, and your AIDA64 SensorPanel files. No subscription.",
+    "href": "/pulse-128/"
+  },
+  {
+    "name": "PLS Zip",
+    "info": "Open any zip or archive, old or new: zip, 7z, RAR, tar, split and password archives. More",
+    "href": "/pls-zip/"
+  },
+  {
+    "name": "PLS Sound",
+    "info": "Play music and videos' sound; record what your PC plays, or your microphone, straight to MP3. In testing.",
+    "href": "/pls-sound/"
+  },
+  {
+    "name": "PLS GLB Editor",
+    "info": "Open, fix and paint 3D models (.glb): square them up, cut parts off, paint zones, trim them light. Offline. In development.",
+    "href": "/pls-glb-editor/"
+  },
+  {
+    "name": "1992",
+    "info": "Arcade jet combat, Desert Storm era: earn your upgrades, loop over your own mega bomb, escort the bombers home. In development.",
+    "href": "/1992/about.html"
+  },
+  {
+    "name": "1992",
+    "info": "Play the arcade jet shooter test build.",
+    "href": "/1992/"
+  },
+  {
+    "name": "1992 Blender Test",
+    "info": "The jet shooter with the clean Blender models.",
+    "href": "/1992/blender/"
+  },
+  {
+    "name": "1992 Desert Drift",
+    "info": "Race a buggy across the desert.",
+    "href": "/desert-drift/"
+  },
+  {
+    "name": "Editor of Doom",
+    "info": "Build a Doom map in your browser.",
+    "href": "/EOD/"
+  }
+]
