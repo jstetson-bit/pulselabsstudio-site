@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /vault/
+Disallow: /account.html
+Disallow: /cart.html
+
+Sitemap: https://pulselabsstudio.com/sitemap.xml

@@ -8,6 +8,8 @@ out=${1:?output folder}
 mkdir -p "$out"
 [ -z "$(ls -A "$out")" ] || { echo "assemble: $out is not empty" >&2; exit 2; }
 cp ./*.html CNAME "$out"/
+# Search engines: robots.txt + sitemap.xml at the root (SEO order, 2026-12-18).
+for f in robots.txt sitemap.xml; do if [ -f "$f" ]; then cp "$f" "$out"/; fi; done
 [ -d pls-zip ] && cp -r pls-zip "$out"/
 [ -d assets ] && cp -r assets "$out"/
 # Product folders ship when they hold a proofs.json (features page) or a privacy.html (store listings link to it).
