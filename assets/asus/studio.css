@@ -180,19 +180,15 @@ main:has(.product-band) [id] {scroll-margin-top:calc(var(--head) + 68px)}
 }
 
 :root:not(.asus-light){color-scheme:dark;--paper:#141519;--ink:#f4f4f5;--soft:#212329;--muted:#c6c8cd;--line:#3a3c43;--accent:#ff6378}
-[data-games],.desktop-theme{background:none;border:0;color:inherit;padding:0;text-align:inherit}
+.desktop-theme{background:none;border:0;color:inherit;padding:0;text-align:inherit}
 .desktop-theme{font-size:1.2rem}
-#gamesMenu,#popLog{max-width:min(92vw,32rem)}
+#popLog{max-width:min(92vw,32rem)}
 #popLog form{display:grid;gap:.45rem;margin-block:.75rem}
 #popLog input{width:100%;padding:.6rem;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
 #popLog button[type=submit],#pdBuy button,.buy button{padding:.6rem 1rem;border:1px solid var(--accent);background:var(--soft);border-radius:.35rem;color:var(--ink)}
 #buy{scroll-margin-top:130px}.entry li{margin-block:.45rem}
 #catalogCards article.card:not(:has(.card-body)){padding:1.2rem}
-#catalogCards h2{font-size:clamp(1.3rem,2vw,2rem)}#catalogCards article>a{display:block}
+#catalogCards:not([data-catalog="games"]) h2{font-size:clamp(1.3rem,2vw,2rem)}#catalogCards article>a{display:block}
 #catalogCards .buy{margin-top:.7rem}
 @media (max-width:850px){.desktop-theme{display:none}}
-#gamesMenu,#popLog{padding:1.2rem}
-#gamesMenu .dialog-head{display:flex;justify-content:space-between;align-items:center}
-#gamesMenu .hits{margin:0;padding:0}
-.site-head .navs [data-games]{height:100%;font-size:.875rem;font-weight:700;border-bottom:2px solid transparent}
-.site-head .navs [data-games]:hover{border-color:var(--accent)}
+#popLog{padding:1.2rem}

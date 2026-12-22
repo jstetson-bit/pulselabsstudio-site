@@ -31,7 +31,6 @@
   all(".dialog-close").forEach(el => el.addEventListener("click", () => el.closest("dialog").close()));
   all("dialog").forEach(el => el.addEventListener("click", e => { if (e.target === el) el.close(); }));
   all("[data-info]").forEach(el => el.addEventListener("click", () => { closeMenu(); one("#siteInfo").showModal(); }));
-  all("[data-games]").forEach(el => el.addEventListener("click", () => { closeMenu(); one("#gamesMenu").showModal(); }));
   const search = one("#siteSearch"), input = one(".searchbox", search), hits = one(".hits", search);
   let searchIndex;
   function searchResults() {

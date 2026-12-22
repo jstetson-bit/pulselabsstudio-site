@@ -80,28 +80,8 @@
     "href": "/pls-glb-editor/"
   },
   {
-    "name": "1992",
-    "info": "Arcade jet combat, Desert Storm era: earn your upgrades, loop over your own mega bomb, escort the bombers home. In development.",
-    "href": "/1992/about.html"
-  },
-  {
-    "name": "1992",
-    "info": "Play the arcade jet shooter test build.",
-    "href": "/1992/"
-  },
-  {
-    "name": "1992 Blender Test",
-    "info": "The jet shooter with the clean Blender models.",
-    "href": "/1992/blender/"
-  },
-  {
-    "name": "1992 Desert Drift",
-    "info": "Race a buggy across the desert.",
-    "href": "/desert-drift/"
-  },
-  {
-    "name": "Editor of Doom",
-    "info": "Build a Doom map in your browser.",
-    "href": "/EOD/"
+    "name": "Games",
+    "info": "1992, the Blender test build, Desert Drift, and Editor of Doom.",
+    "href": "/games.html"
   }
 ]
