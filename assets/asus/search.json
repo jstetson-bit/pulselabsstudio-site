@@ -26,7 +26,7 @@
   },
   {
     "name": "PulseMark",
-    "info": "Snip the screen and mark it up.",
+    "info": "PlsMark for Chrome, Windows and Android. Capture a full web page or a selected area, then highlight, crop, or redact it before sharing.",
     "href": "/pulsemark/"
   },
   {
@@ -38,6 +38,11 @@
     "name": "Pulse Darkmode",
     "info": "Dark mode for every website.",
     "href": "/pulse-dark/"
+  },
+  {
+    "name": "Pulse Focus",
+    "info": "Chrome extension. Block distracting sites, set daily time limits, and take breaks with a focus timer.",
+    "href": "/pulse-focus/"
   },
   {
     "name": "PLS Authenticator",

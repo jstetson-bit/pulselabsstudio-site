@@ -14,9 +14,10 @@
     }
     return null;
   }
-  function badges(p) {
+  function badges(p, el) {
     var out = '';
     ['play', 'microsoft', 'chrome', 'edge'].forEach(function (s) {
+      if (s === 'chrome' && el.parentNode.querySelector('[data-chrome-install]')) return;
       if (p[s]) out += '<a class="storebadge" target="_blank" rel="noopener" href="' + p[s].replace(/"/g, '') + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:999px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + LABELS[s] + '</a>';
     });
     if (p.listing && p.has_listing) out += '<a class="storebadge" href="' + root + 'listing.html?app=' + encodeURIComponent(p.listing) + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:999px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">Store listing</a>';
@@ -24,7 +25,7 @@
   }
   function decorate(el, key) {
     if (!el || el.getAttribute('data-storebadges')) return;
-    var p = find(key); if (!p) return; var html = badges(p); if (!html) return;
+    var p = find(key); if (!p) return; var html = badges(p, el); if (!html) return;
     el.setAttribute('data-storebadges', '1');
     var d = document.createElement('div'); d.className = 'storebadges'; d.innerHTML = html;
     el.parentNode.insertBefore(d, el.nextSibling);

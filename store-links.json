@@ -20,7 +20,7 @@
       ],
       "play": "",
       "microsoft": "",
-      "chrome": "",
+      "chrome": "https://chromewebstore.google.com/detail/plsmark/hlbokaadkohpdecphkcpipiagdmfnfai",
       "edge": "",
       "listing": "plsmark"
     },
@@ -79,7 +79,7 @@
       ],
       "play": "",
       "microsoft": "",
-      "chrome": "https://chromewebstore.google.com/detail/iabmlopdkfmnbmibcokhenkocnnfnpch",
+      "chrome": "https://chromewebstore.google.com/detail/pulse-darkmode/iabmlopdkfmnbmibcokhenkocnnfnpch",
       "edge": "",
       "listing": "pulse-dark"
     },
@@ -93,6 +93,17 @@
       "chrome": "",
       "edge": "",
       "listing": "pls-notify"
+    },
+    {
+      "pid": "pulse-focus",
+      "names": [
+        "Pulse Focus"
+      ],
+      "play": "",
+      "microsoft": "",
+      "chrome": "https://chromewebstore.google.com/detail/pulse-focus/poohmmcpnbghdbdcbfbklnodgdlakmfn",
+      "edge": "",
+      "listing": ""
     }
   ]
 }
