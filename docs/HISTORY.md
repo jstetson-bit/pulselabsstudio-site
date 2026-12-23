@@ -60,3 +60,12 @@ button; built once in assets/proofs.js so all 16 pages follow. Pulse Dark first 
 James: "Do we have a pictures and screenshots side as well? That's where like when you got to that main page, it just
 scrolled forever like it was on Angel Fire."
 Decided: a Gallery tab (all pictures, pick a feature, tap for full size); Overview cut to hero + prices + three cards. Site v0.13.1.
+
+## 2026-12-23 9:43-9:45 AM CT — "it feels.. bland?"
+James: "this is our website. I wanted it molded after asus.com. wich it mostly is. but it feels.. bland?" Then: "Pulse Labs Studio has strong
+visual language, look at our products. the page should have that same language." And, with a screenshot of File Explorer's page showing build 8
+from November 21: "i mean expolorer doesnt even LOOK like this,".
+Found: Asus opens with about a dozen full-size banners before its product grid; our copy (2026-12-18, PR #150) kept the grid and dropped the
+banners, and with them the steel moon he loved on 2026-12-08.
+Decided: home page rebuilt in the products' own look (v0.15.0) on branch home-pulse-look-20261223, shown to him as a private working page. It
+goes live only on his word. Next: the product pages in the same look, and a farm check that every picture on the site matches the newest build.

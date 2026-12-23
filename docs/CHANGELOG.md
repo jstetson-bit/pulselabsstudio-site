@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.15.0 — 2026-12-23 — the home page in Pulse's own language
+- **New home page.** Steel product art under red light, a heartbeat line that lights each product when it hits, a character-select row of icons
+  (1P cursor), cut-corner plates (HR-PILL), our own Pulse Armor font, and three looks on the eye: black and red, white and blue (with the real
+  Mecha Ice keys), black and white. The moon, the vault, the QR tile and the alert map are the owner's approved art; the other banners are built
+  from the approved steel set (art/icons-v3-insides).
+- **Every app that's live on Google Play has its button.** The old page said "Coming soon" on PLS PDF, PLS Authenticator and Pulse Meds, "In
+  development" on PLS Fill & Sign, and didn't show PLS Radar at all. All five are live.
+- **Current screens** from the store kits in place of old builds (File Explorer's picture was build 8 of 2026-11-21).
+- Pulse Darkmode: drag the moon across a page to see it bright and dark. File Explorer: a real clip of the F-14 turning.
+- Light: 1.5 MB with every picture, no libraries; the animation stops off screen, in a hidden tab and for people who ask for less motion.
+- The tester login box, account, bag, products, games and support links work as before.
+
 ## 2026-12-17 — Pulse QR
 - New product page `/pulse-qr/` (six capabilities, free + Pro $9.99 once, the Pulse promise), `/pulse-qr/privacy.html` (the Play listing's privacy URL: only a single link leaves the phone, only on the user's tap) and `proofs.json`; card on Products. Owner kickoff 2026-12-16 "kick off Pulse QR"; free/Pro split owner 2026-12-17 10:33.
 
