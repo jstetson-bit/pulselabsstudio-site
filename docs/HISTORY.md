@@ -60,3 +60,9 @@ button; built once in assets/proofs.js so all 16 pages follow. Pulse Dark first 
 James: "Do we have a pictures and screenshots side as well? That's where like when you got to that main page, it just
 scrolled forever like it was on Angel Fire."
 Decided: a Gallery tab (all pictures, pick a feature, tap for full size); Overview cut to hero + prices + three cards. Site v0.13.1.
+
+## 2026-12-22, evening: the Chrome extensions' Pro goes on sale
+- 20:47 CT. James asked where the Chrome extensions stood and could not see Pulse Focus. It was live, but nobody could buy its Pro,
+  nor PlsMark's. "Let's get that rolling." → v0.15.0: both products in the store, buy pages, and a switch that opens each one by
+  itself when Chrome has the right version.
+

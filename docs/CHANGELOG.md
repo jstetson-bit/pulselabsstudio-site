@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.15.0 — 2026-12-22 — Pulse Focus Pro and PlsMark Pro
+- **Two more Pros can be sold**: Pulse Focus Pro and PlsMark Pro (Chrome), $9.99 once each, tax included, 5 browsers (migration
+  005). Both start switched off. James, 20:47 CT: "Let's get that rolling."
+- **They open by themselves.** `store/open-pro.mjs` (workflow "Open Pro", every half hour) puts a product on sale once its Paddle
+  price is in `store/open-pro.json` and Chrome has published the version that takes a key. Same order James set for Pulse
+  Darkmode: "let's better safe than sorry. We just wait."
+- **Buy pages**: `/pulse-focus/#buy` rebuilt, `/plsmark/` is new (the extension's Get Pro button pointed at a page that did not
+  exist). Buy boxes come from `assets/asus/pro-buy.js` and show a price only while the product is on sale. Both products' prices
+  appear on Chrome Extensions the same moment. New pictures: the old ones had the round corners.
+- **Server fixes** (`paddle-webhook`), each shown on the old code first: a hiccup while saving a key left a paying buyer with an
+  emailed key the server did not know, and Paddle's retry was told "already recorded" (now the retry finishes the order); refunding
+  one of two products switched off both; every buyer's email said to open Pulse Dark (now each product says how to unlock itself).
+- **Privacy pages now match what the extensions do**: PlsMark's had no Chrome part at all (Muse asked for it December 11; missed);
+  Pulse Focus's said the key check carried less than it does and that the key is not synced.
+- Tests: `store/test/` runs the real functions on a stand-in database (18 checks), the opener (8) and read-only questions to the
+  live store. They run on every change to the store.
+
 ## 2026-12-17 — Pulse QR
 - New product page `/pulse-qr/` (six capabilities, free + Pro $9.99 once, the Pulse promise), `/pulse-qr/privacy.html` (the Play listing's privacy URL: only a single link leaves the phone, only on the user's tap) and `proofs.json`; card on Products. Owner kickoff 2026-12-16 "kick off Pulse QR"; free/Pro split owner 2026-12-17 10:33.
 

@@ -28,7 +28,7 @@
   <p><b>Products</b> lists every Pulse Labs app. Buying here always costs the same or less than Google Play, and bundles cost less again.</p>
   <p><b>Your account</b>: make one with your email and a password. We send you an email; tap the link in it and your account is verified. Only verified accounts can check out, so every purchase is tied to you.</p>
   <p><b>Paying</b>: the payment window comes from Paddle, our reseller. Cards and PayPal work there, and Paddle keeps any saved payment details. Your card number never reaches us.</p>
-  <p><b>After you buy</b>: your Pulse key appears under Account, My products. Open the app, tap the ghost "i", then Unlock, and paste the key. It works offline, forever, on the copy from our site or from Google Play.</p>
+  <p><b>After you buy</b>: your Pulse key appears under Account, My products. In a Chrome extension, open its Settings, paste the key and press Unlock. In an app, tap the "i", then Unlock, and paste it. It works offline, forever, on the copy from our site or from Google Play.</p>
   <p>The see-through eye (top right) flips the colors.</p>
 </div></div>
 <footer class="wrap" style="padding-top:16px">© 2026 Pulse National LLC · Pulse Labs Studio. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all our orders. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a></footer>
@@ -83,7 +83,7 @@
       var ks = r[0], names = {}; r[1].forEach(function (p) { names[p.id] = p.name; });
       pane.innerHTML = !ks.length ? '<p>Nothing bought yet. <a href="products.html">See the products</a></p>' : ks.map(function (k) {
         return '<div class="row" style="display:block"><b>' + PLS.esc(names[k.product_id] || k.product_id) + '</b> <span class="sub" style="font-size:13px">since ' + new Date(k.issued_at).toLocaleDateString('en-US') + '</span>' + (k.revoked ? ' <span class="badge">refunded</span>' : '') +
-          '<div class="key">' + PLS.esc(k.pulse_key) + '</div><button class="btn ghost" style="margin-top:8px" data-copy="' + PLS.esc(k.pulse_key) + '">Copy key</button> <span class="sub" style="font-size:13px">In the app: ghost "i" → Unlock → paste.</span></div>'; }).join('');
+          '<div class="key">' + PLS.esc(k.pulse_key) + '</div><button class="btn ghost" style="margin-top:8px" data-copy="' + PLS.esc(k.pulse_key) + '">Copy key</button> <span class="sub" style="font-size:13px">' + (/^(pulse-dark|pulse-focus|plsmark|pulse-tabs)-pro$/.test(k.product_id) ? 'In the extension: Settings → paste → Unlock.' : 'In the app: "i" → Unlock → paste.') + '</span></div>'; }).join('');
     }).catch(function (e) { pane.innerHTML = '<p class="msg err">' + PLS.esc(e.message) + '</p>'; });
     else if (tab === 'orders') PLS.orders().then(function (os) {
       pane.innerHTML = !os.length ? '<p>No orders yet.</p>' : os.map(function (o) {

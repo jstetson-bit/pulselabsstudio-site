@@ -50,3 +50,12 @@ HQ does all of this once Supabase is up; nothing new for James except signing up
 
 ## 6. Key by email (2026-12-10)
 The payment webhook also emails the buyer their key (Resend). Secret `RESEND_API_KEY` in Supabase Edge Function secrets (the same Resend key Muse uses for the SMTP step). Without it buyers still unlock with the 6-digit email code or from their account page.
+
+## 7. Adding a Pro product (2026-12-22, the way Pulse Focus Pro and PlsMark Pro went in)
+1. A migration adds its row, switched off (`005_extension_pros.sql`). Merge, then run the workflow **Store server**, task `setup`.
+2. Paddle (Muse): a product and a one-time price, tax inclusive, Standard digital goods. The price id goes into
+   `store/open-pro.json`, with the Chrome item and the first version that takes a key.
+3. The product page gets `<div data-pro-buy="the-product-id" data-name="Its Name Pro"></div>` and `assets/asus/pro-buy.js`.
+4. The app ships with the store values filled in. The workflow **Open Pro** does the rest: it looks every half hour and puts the
+   product on sale once the price is in and Chrome has that version. To see where things stand, open its last run.
+

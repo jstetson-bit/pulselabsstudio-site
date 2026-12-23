@@ -1,0 +1,41 @@
+# Puts a Pro product on sale the moment it can really be used: store/open-pro.mjs, every half hour and whenever its list
+# changes. On any branch but main it only tests: the store tests, read-only questions to the live store, and a dry run.
+name: Open Pro
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+  push:
+    paths: ['store/**', 'supabase/functions/**', 'supabase/migrations/**', '.github/workflows/open-pro.yml']
+permissions:
+  contents: read
+concurrency:
+  group: open-pro-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PROJECT_REF: ekdzxinlkztlirfrdasc
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Store tests (a sale, the key, the email, refunds)
+        if: github.event_name != 'schedule'
+        run: node store/test/store.test.mjs && node store/test/open-pro.test.mjs
+      - name: Ask the live store (read only)
+        if: github.event_name != 'schedule'
+        run: node store/test/live-check.mjs
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Open what is ready
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          DRY: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          set -e
+          SR=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const k=JSON.parse(s).find(x=>x.name==="service_role");console.log(k.api_key)})')
+          echo "::add-mask::$SR"
+          SB_URL="https://$PROJECT_REF.supabase.co" SB_SERVICE_ROLE="$SR" node store/open-pro.mjs

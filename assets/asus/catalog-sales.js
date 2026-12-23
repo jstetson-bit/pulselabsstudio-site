@@ -24,7 +24,7 @@
       if (!p && (gamesPage || card.querySelector('[data-chrome-install]'))) return;
       if (!p) { buy.innerHTML = '<span class="badge">Coming soon</span>'; return; }
       var save = p.play_cents && p.play_cents > p.price_cents ? '<span class="play">' + PLS.money(p.play_cents) + ' on Play</span> <span class="save">save ' + PLS.money(p.play_cents - p.price_cents) + '</span>' : '';
-      buy.innerHTML = '<div><span class="price">' + PLS.money(p.price_cents) + '</span> ' + save + '</div><button class="btn" style="margin-top:10px" data-add="' + PLS.esc(p.id) + '">' + (card.hasAttribute('data-pro-offer') ? 'Add Pro to cart' : 'Add to cart') + '</button>';
+      buy.innerHTML = '<div><span class="price">' + PLS.money(p.price_cents) + '</span> ' + save + '</div><button class="btn" style="margin-top:10px" data-add="' + PLS.esc(p.id) + '">' + PLS.esc(card.getAttribute('data-pro-offer') || (card.hasAttribute('data-pro-offer') ? 'Add Pro to cart' : 'Add to cart')) + '</button>';
     });
     grid.addEventListener('click', function (e) { var b = e.target.closest('[data-add]'); if (!b) return; PLS.add(b.getAttribute('data-add')).then(function () { PLS.toast('Added to your cart'); }); });
   }).catch(function () { document.getElementById('soon').style.display = ''; document.getElementById('soon').textContent = 'Prices could not load right now. Try again in a moment.'; });

@@ -41,8 +41,13 @@
   },
   {
     "name": "Pulse Focus",
-    "info": "Chrome extension. Block distracting sites, set daily time limits, and take breaks with a focus timer.",
+    "info": "Chrome extension. Block as many distracting sites as you want, set minutes a day, and run focus rounds with breaks.",
     "href": "/pulse-focus/"
+  },
+  {
+    "name": "PlsMark for Chrome",
+    "info": "Chrome extension. Screenshot the whole page, the visible part or an area, mark it up, and copy it or save it as PNG, JPG or PDF.",
+    "href": "/plsmark/"
   },
   {
     "name": "PLS Authenticator",
