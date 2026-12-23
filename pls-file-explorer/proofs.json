@@ -310,14 +310,14 @@
   {
    "id": "pc-two-panes",
    "title": "Windows: two panes, tabs, Grid with pictures",
-   "text": "Two folders side by side, each pane with its own tabs and a clickable path. Details or Grid view with the same pictures Windows shows. Newest (everything that landed on this PC lately), Recent and Favorites sit at the top of This PC. Copy or move to the other pane with Windows' own progress and replace prompts.",
+   "text": "Two folders side by side, each pane with its own tabs and a clickable path. Details or Grid view with the same pictures Windows shows. Newest (everything that landed on this PC lately), Recent and Favorites sit at the top of This PC. Copies and moves wait their turn in the Transfer Queue, with speed, time left, pause and stop; a taken name keeps both, skips or replaces.",
    "proofs": [
     {
-     "file": "proofs/pc-files-v0.9.0.png",
+     "file": "proofs/pc-files-v0.18.0.png",
      "kind": "image",
-     "caption": "Windows: Grid with real thumbnails and two tabs on the left, Newest on the right (farm test machine)",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "caption": "Windows: two panes, the folder tree, a preview and the Transfer Queue",
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
@@ -327,11 +327,11 @@
    "text": "Exact copies, checked byte for byte. One copy of every set is the protected original and can never be ticked; pick oldest copy or shortest folder path, or name Protected folders whose files always win.",
    "proofs": [
     {
-     "file": "proofs/pc-duplicates-v0.9.0.png",
+     "file": "proofs/pc-duplicates-v0.18.0.png",
      "kind": "image",
-     "caption": "Windows: the Duplicates page",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "caption": "Windows: two sets of copies found, each original protected",
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
@@ -341,11 +341,11 @@
    "text": "Reads the first bytes of every file. DANGER marks a program dressed up as something else (a .jpg that is really a program, invoice.pdf.exe, names written backwards); HIDDEN marks a picture or video with the wrong ending, fixed in one click.",
    "proofs": [
     {
-     "file": "proofs/pc-disguised-files-v0.9.0.png",
+     "file": "proofs/pc-disguised-files-v0.18.0.png",
      "kind": "image",
-     "caption": "Windows: the Disguised files page",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "caption": "Windows: two programs dressed up as something else, three pictures with the wrong ending",
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
@@ -355,11 +355,11 @@
    "text": "Temporary files, crash dumps, empty folders and extra copies come ticked; old installers and very big files are listed unticked. Every single file is shown first and everything goes to the Recycle Bin.",
    "proofs": [
     {
-     "file": "proofs/pc-cleanup-v0.9.0.png",
+     "file": "proofs/pc-cleanup-v0.18.0.png",
      "kind": "image",
-     "caption": "Windows: the Cleanup page",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "caption": "Windows: Cleanup lists every file before anything goes",
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
@@ -369,11 +369,11 @@
    "text": "Makes zips; opens zip, tar, gz, 7z (every common method, passwords, hidden names), RAR 2.9 to 5 (solid, passwords), tar.bz2, bz2 and archives split into parts. No outside code; every 7z and RAR file checked against its checksum; never overwrites, never writes outside its new folder.",
    "proofs": [
     {
-     "file": "proofs/pc-pls-zip-v0.9.0.png",
+     "file": "proofs/pc-pls-zip-v0.18.0.png",
      "kind": "image",
-     "caption": "Windows: the PLS Zip page",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "caption": "Windows: what's inside a zip, before unpacking it",
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
@@ -383,39 +383,39 @@
    "text": "Pair your phone once; after that it shows in This PC next to your drives whenever it's on the same Wi-Fi. Open it like a drive, copy either way, drag PC files onto a phone folder. Encrypted; the link never deletes anything on the phone.",
    "proofs": [
     {
-     "file": "proofs/pc-phone-pls-link-v0.9.0.png",
+     "file": "proofs/pc-phone-pls-link-v0.18.0.png",
      "kind": "image",
      "caption": "Windows: the Phone (PLS Link) page",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
   {
    "id": "pc-settings",
    "title": "Windows: About, updates, look, crash log",
-   "text": "About and Check for updates first; dark, light or follow Windows; font size; show hidden files; one-tap crash log through your own email app.",
+   "text": "About and Check for updates first; three looks; sizes from 80 % to 200 %; show hidden files; one-tap crash log through your own email app.",
    "proofs": [
     {
-     "file": "proofs/pc-settings-v0.9.0.png",
+     "file": "proofs/pc-settings-v0.18.0.png",
      "kind": "image",
-     "caption": "Windows: Settings",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "caption": "Windows: Settings, with the three looks",
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
   {
    "id": "pc-compare",
    "title": "Windows: compare folders",
-   "text": "The two folders open in Files, everything inside: only on one side, newer where, the same. Tick lines and copy them across with Windows' own copy window.",
+   "text": "The two folders open in Files, everything inside: only on one side, newer where, the same. Tick lines and copy them across through the Transfer Queue.",
    "proofs": [
     {
-     "file": "proofs/pc-compare-folders-v0.9.0.png",
+     "file": "proofs/pc-compare-folders-v0.18.0.png",
      "kind": "image",
-     "caption": "Windows: Compare folders",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "caption": "Windows: two folders compared, what's only on one side",
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
@@ -425,11 +425,11 @@
    "text": "What fills a folder or a whole drive, biggest first, as red bars; double-click a folder to look inside.",
    "proofs": [
     {
-     "file": "proofs/pc-folder-sizes-v0.9.0.png",
+     "file": "proofs/pc-folder-sizes-v0.18.0.png",
      "kind": "image",
-     "caption": "Windows: Folder sizes",
-     "version": "0.9.0 (Windows)",
-     "captured": "Nov 21, 2026"
+     "caption": "Windows: Folder sizes, biggest first",
+     "version": "0.18.0 (Windows)",
+     "captured": "Dec 23, 2026"
     }
    ]
   },
@@ -452,5 +452,5 @@
   "version": "0.178.0",
   "captured": "Nov 19, 2026"
  },
- "note": "Demo data only: a demo folder with Sample Doc.pdf, Notes.txt, a demo zip and three made-up pictures. Test bench: Android emulator, Fold open profile. Windows pictures: the farm test machine (Windows 11) during the build check, version and date stamped."
+ "note": "Demo data only: a demo folder with Sample Doc.pdf, Notes.txt, a demo zip and three made-up pictures. Test bench: Android emulator, Fold open profile. Windows pictures: the app's own picture mode on Windows 11, made-up files only, version and date stamped."
 }

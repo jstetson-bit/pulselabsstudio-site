@@ -69,3 +69,9 @@ Found: Asus opens with about a dozen full-size banners before its product grid; 
 banners, and with them the steel moon he loved on 2026-12-08.
 Decided: home page rebuilt in the products' own look (v0.15.0) on branch home-pulse-look-20261223, shown to him as a private working page. It
 goes live only on his word. Next: the product pages in the same look, and a farm check that every picture on the site matches the newest build.
+
+## 2026-12-23 12:30-1:30 PM CT — the product pages follow
+Nothing new from James since 9:45 AM. His morning words cover it: "the page should have that same language", and File Explorer's page "doesnt even
+LOOK like this". The farm shot File Explorer for Windows 0.18.0 for that page the same morning.
+Decided: the product pages, Products, Games and Support take the home page's look through one shared layer, on the same branch (v0.16.0). His word
+puts all of it live together. The old layout stays underneath, so taking the layer off brings the old pages back.
