@@ -3,37 +3,55 @@
  "systems": [
   "Android"
  ],
- "tagline": "Alerts from your own computers, scripts and servers, on your phone in seconds. Free.",
- "overview": "PLS Notify follows topics on any ntfy-compatible server and shows their alerts the moment they're sent, with priority, title, tags, a tap link, pictures and action buttons. Free, no account, nothing about you leaves the phone. It's in testing; proofs come from the farm's test runs.",
+ "tagline": "Alerts from your own computers, scripts and servers, on your phone in seconds. Free, with a one-time Pro.",
+ "overview": "PLS Notify follows topics on any ntfy-compatible server and shows their alerts the moment they're sent, with priority, title, tags, a tap link, pictures and action buttons. Free for 5 topics, no account, no ads. Pro is paid once and yours for good.",
  "capabilities": [
   {
    "id": "servers",
    "title": "Any ntfy-compatible server",
-   "text": "Follow topics on Pulse's server, the free public ntfy.sh, or your own. Every existing ntfy integration works as it is: Home Assistant, Uptime Kuma, Grafana, Watchtower, cron, PowerShell.",
+   "text": "Follow topics on the free public ntfy.sh or your own server, at home or online. Every script and tool that already sends to ntfy works as it is.",
    "proofs": []
   },
   {
    "id": "instant",
-   "title": "Instant, without Google push",
-   "text": "One light connection per server, picked back up the moment your network returns. Nothing sent while you were offline is lost.",
+   "title": "Alerts that don't quietly stop",
+   "text": "One light connection per server, looked after even while the phone sleeps, and started again after a restart. Delivery check lists what can hold an alert back, with the fix beside it, and a test alert times a real round trip.",
+   "proofs": []
+  },
+  {
+   "id": "board",
+   "title": "The alert board",
+   "text": "A world map with a red beacon that beats when an alert lands and stays lit while something is unread.",
    "proofs": []
   },
   {
    "id": "priority",
    "title": "Priorities with their own sound",
-   "text": "Min, Low, Normal, High and Urgent, each with its own sound and buzz. Urgent can ring through Do Not Disturb if you allow it. Quiet hours for the night.",
+   "text": "Min, Low, Normal, High and Urgent. Urgent rings at alarm volume, even with the ringer off. Quiet hours to the quarter hour, by day of the week.",
+   "proofs": []
+  },
+  {
+   "id": "topic",
+   "title": "Each topic on its own (Pro)",
+   "text": "Its own sound, buzz and quiet hours, which alerts ring, and alerts that keep ringing until you answer.",
    "proofs": []
   },
   {
    "id": "rich",
    "title": "Rich alerts",
-   "text": "Title, emoji tags, a link that opens on tap, pictures right in the alert, files, and up to three buttons that open a page or send a web request.",
+   "text": "Title, emoji, a link that opens on tap, pictures right in the alert, files, and up to three buttons that open a page or send a web request. The sender can change or clear an alert after it's out.",
+   "proofs": []
+  },
+  {
+   "id": "list",
+   "title": "A list you can live with",
+   "text": "Every alert in one place or topic by topic. Sort, search, swipe to delete with Undo. Topics and alerts side by side on tablets and foldables.",
    "proofs": []
   },
   {
    "id": "send",
    "title": "Send from your phone",
-   "text": "Send to any topic now or later, with a live preview. Share text from any app to PLS Notify.",
+   "text": "Words, pictures or files, now or later, with a live preview. Share from any app to PLS Notify.",
    "proofs": []
   },
   {
