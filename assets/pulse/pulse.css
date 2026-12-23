@@ -169,6 +169,8 @@ dialog::backdrop{background:#000c}
 .dlg label{display:block;font-weight:700;margin:14px 0 6px}.dlg input{width:100%;min-height:48px;padding:10px 14px;font:inherit;color:var(--text);background:var(--void);border:2px solid var(--edge-a);border-radius:0}.dlg input:focus{border-color:var(--pulse);outline:0}.dlg .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px}.dlg .msg{min-height:1.5em;margin-top:10px;font-weight:700}
 
 @media (max-width:1080px){.nav{display:none}.only-small{display:grid}.s4,.s5,.s6,.s7{grid-column:span 6}.s8{grid-column:span 12}.bench{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* an open Fold or a tablet: the picture steps right and the words get their own dark ground */
+@media (min-width:761px) and (max-width:1080px){.art{right:-17%}.scene::before{content:"";position:absolute;inset:0 auto 0 0;width:66%;z-index:1;background:linear-gradient(90deg,#000 0 46%,#000000b0 72%,transparent)}.copy h2{font-size:clamp(2.1rem,5vw,3.1rem);max-width:11ch}.copy p{max-width:27ch}.copy .btns{max-width:62%}.pick ol{gap:8px}.sel .nm{font-size:.88rem}}
 @media (max-width:760px){
  .top .w{height:62px;gap:8px}.brand b{font-size:1.3rem}.brand svg{width:36px;height:30px}.tool{width:40px}.tool.login,.tool.bag{display:none}
  .stage{height:auto;padding-top:min(82vw,400px)}.scene{position:relative;display:none;opacity:1}.scene.on{display:block}.scene .art{position:absolute;top:calc(-1*min(82vw,400px));height:min(82vw,400px)}

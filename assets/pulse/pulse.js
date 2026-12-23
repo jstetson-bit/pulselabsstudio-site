@@ -13,7 +13,7 @@ var stage=$('#stage'),scenes=all('.scene'),picks=all('.sel'),cur=0,run=!still.ma
 var cv=$('#beat'),cx=cv.getContext('2d'),W=0,H=0,D=1,rgb='255,60,68',head=0,goal=0,base=0,t0=0,phase='go',raf=0;
 function color(){all('img[data-blue]').forEach(function(m){if(!m.dataset.red)m.dataset.red=m.getAttribute('src');var b=root.dataset.look==='blue';m.classList.toggle('own',b);var w=b?m.dataset.blue:m.dataset.red;if(m.getAttribute('src')!==w)m.src=w});rgb={red:'255,60,68',blue:'96,158,255',bw:'255,255,255'}[root.dataset.look]||'255,60,68';kick()}
 function small(){return innerWidth<=760}
-function size(){D=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=small()?Math.min(innerWidth*.82,400):stage.clientHeight;cv.style.height=H+'px';cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);var aw=H*1920/820;base=H*.8245;goal=W-aw+aw*(+scenes[cur].dataset.hit)/1920;if(small())goal=Math.max(60,goal)}
+function size(){D=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=small()?Math.min(innerWidth*.82,400):stage.clientHeight;cv.style.height=H+'px';cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);var ar=$('.art',scenes[cur]);base=H*.8245;goal=ar.offsetLeft+ar.offsetWidth*(+scenes[cur].dataset.hit)/1920;if(small())goal=Math.max(60,goal)}
 /* one heartbeat every PER pixels: a small bump, the spike, a small bump */
 var PER=460;
 function wave(x){var u=((x+150)%PER)/PER,a=H*.13;
