@@ -14,6 +14,7 @@
   one of two products switched off both; every buyer's email said to open Pulse Dark (now each product says how to unlock itself).
 - **Privacy pages now match what the extensions do**: PlsMark's had no Chrome part at all (Muse asked for it December 11; missed);
   Pulse Focus's said the key check carried less than it does and that the key is not synced.
+  PlsMark's second address, `/plsmark/privacy/`, was an old copy from November; both addresses now show the same page.
 - Tests: `store/test/` runs the real functions on a stand-in database (18 checks), the opener (8) and read-only questions to the
   live store. They run on every change to the store.
 
