@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — File Explorer for Windows: pictures from 0.18.0
+- Nine Windows pictures on File Explorer's page, PLS Zip's page and Products were from 0.9.0 (Nov 21); all are 0.18.0 now, with the tools
+  shown at work on made-up files. Three lines of text follow the new app (Transfer Queue, three looks, sizes).
+- The old picture files stay: the home page still uses one until site PR 155 goes live. The phone pictures (0.178.0) are still to be retaken.
+
 ## 2026-12-17 — Pulse QR
 - New product page `/pulse-qr/` (six capabilities, free + Pro $9.99 once, the Pulse promise), `/pulse-qr/privacy.html` (the Play listing's privacy URL: only a single link leaves the phone, only on the user's tap) and `proofs.json`; card on Products. Owner kickoff 2026-12-16 "kick off Pulse QR"; free/Pro split owner 2026-12-17 10:33.
 
