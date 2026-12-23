@@ -7,7 +7,7 @@ var still=matchMedia('(prefers-reduced-motion:reduce)');
 var looks=['red','blue','bw'];
 $('#eye').onclick=function(){var n=looks[(looks.indexOf(root.dataset.look)+1)%3];root.dataset.look=n;try{localStorage.setItem('pls.look',n);localStorage.setItem('pls.invert',n==='blue'?'1':'0')}catch(e){}color()};
 var ab=$('#about');$('#info').onclick=function(){ab.showModal()};$('#aboutX').onclick=function(){ab.close()};ab.onclick=function(e){if(e.target===ab)ab.close()};
-var mb=$('#menu'),dr=$('#drawer');mb.onclick=function(){dr.hidden=!dr.hidden;mb.setAttribute('aria-expanded',String(!dr.hidden))};
+all('.dialog-close').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});var mb=$('#menu'),dr=$('#drawer');mb.onclick=function(){dr.hidden=!dr.hidden;mb.setAttribute('aria-expanded',String(!dr.hidden))};
 /* hero */
 var stage=$('#stage'),scenes=all('.scene'),picks=all('.sel'),cur=0,run=!still.matches,held=still.matches,seen=true,timer=0,HOLD=8200;
 var cv=$('#beat'),cx=cv.getContext('2d'),W=0,H=0,D=1,rgb='255,60,68',head=0,goal=0,base=0,t0=0,phase='go',raf=0;
