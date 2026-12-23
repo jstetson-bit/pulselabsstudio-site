@@ -9,8 +9,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  var n=looks[(looks.indexOf(root.dataset.look)+1)%3];root.dataset.look=n;try{localStorage.setItem('pls.look',n);localStorage.setItem('pls.invert',n==='blue'?'1':'0')}catch(x){}if(again)again()},true);
 var again=null;
 document.addEventListener('DOMContentLoaded',function(){
- [].forEach.call(document.querySelectorAll('.desktop-theme[data-theme]'),function(b){b.title='Change the look';b.setAttribute('aria-label','Change the look');b.removeAttribute('aria-pressed');
-  b.innerHTML='<svg class="eye" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 14C6 7.4 10 5 14 5s8 2.4 12 9c-4 6.600-8 9-12 9S6 20.600 2 14Z"/><circle cx="14" cy="14" r="5.400"/><path d="M14 8.600a5.400 5.400 0 0 1 0 10.800Z" fill="currentColor" stroke="none"/></svg>'});
+ [].forEach.call(document.querySelectorAll('.desktop-theme[data-theme]'),function(b){b.title='Change the look';b.setAttribute('aria-label','Change the look');b.removeAttribute('aria-pressed')});
  [].forEach.call(document.querySelectorAll('.mobile-nav [data-theme],.foot [data-theme]'),function(b){b.textContent='Change the look'});
  var st=document.getElementById('overview');if(!st||!st.classList.contains('product-section'))return;
  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.createElement('canvas');cv.className='beat';cv.setAttribute('aria-hidden','true');st.insertBefore(cv,st.firstChild);
