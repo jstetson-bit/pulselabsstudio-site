@@ -65,7 +65,7 @@
   {
    "id": "check-this-link",
    "title": "Check this link",
-   "text": "One tap sends that single link to the Pulse check server: it follows the link to where it lands, checks how new the site is and looks it up on the Pulse list of scam links. Nothing about you goes with it.",
+   "text": "One tap sends that single link to the Pulse check server: it follows the link to where it lands, checks how new the site is and looks it up on lists of known scam sites. Nothing about you goes with it.",
    "proofs": [
     {
      "file": "proofs/answer-v0.3.0.jpg",
