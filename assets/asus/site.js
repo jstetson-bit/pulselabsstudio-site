@@ -80,7 +80,7 @@
         if (link.dataset.navPlatform === platform) link.setAttribute("aria-current","page");
         else link.removeAttribute("aria-current");
       });
-      const noun = platform === "Browser" ? "extension" : (platform === "All" ? "product" : "app");
+      const noun = {All:"product",Browser:"Chrome extension",Android:"Android app",Windows:"Windows app"}[platform];
       one("#appCount").textContent = count + " " + noun + (count === 1 ? "" : "s");
       one("#noApps").hidden = count !== 0;
     }
@@ -95,7 +95,11 @@
       if (catalogInput.value) url.searchParams.set("q",catalogInput.value); else url.searchParams.delete("q");
       history[push ? "pushState" : "replaceState"](null,"",url); updateCatalog();
     }
-    filters.forEach(b => b.addEventListener("click", () => { platform=b.dataset.filter; setFilters(true); }));
+    filters.forEach(b => b.addEventListener("click", () => {
+      platform=b.dataset.filter; setFilters(true);
+      // the list moves in on every pick, so a pick is seen even when the first apps stay the same (owner, 2026-12-24: "is just changing colors")
+      const list = one("#catalogCards"); list.classList.remove("swap"); void list.offsetWidth; list.classList.add("swap");
+    }));
     catalogInput.addEventListener("input", () => setFilters(false));
     window.addEventListener("popstate",restoreFilters); new MutationObserver(updateCatalog).observe(one("#catalogCards"), {childList:true}); restoreFilters();
   }

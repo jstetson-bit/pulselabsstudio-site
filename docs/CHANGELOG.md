@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.18.0 — 2026-12-24 — PulseCAD everywhere, and a Chrome Extensions button you can see working
+- Owner, 12:02 PM CT: "and all of this ttf font needs to be Pulse CAD". Headings, menu, buttons, text and the PULSE logo are in PulseCAD v0.004 (Regular, Medium, Bold, Black), on the
+  store pages and on the account, cart, support, legal, tester and forwarding pages. `assets/pulse/pulsecad.css` holds it for pages that do not load `site.css`.
+- License keys and checksums keep their fixed-width letters, so a 0 and an O can't be mixed up. The games (1992, Desert Drift) and Editor of Doom keep their own art letters.
+- PulseCAD has no copyright sign yet: the footer says "Copyright 2026".
+- Owner, 12:01 PM CT: "clicing chrome extensionsis just changing colors..". On an open Fold the first two apps under All software were the same two as under Chrome Extensions, so a click only
+  recolored the button. Now the apps you can get today lead the list, phone and Chrome mixed; the line above the list says what you picked ("3 Chrome extensions") in large letters; and the
+  list moves in on every pick.
+- The 1992 page has the site's look now (its eye was still the old half circle). Headers fit on a 360 pixel phone.
+- Checked: 80 pages at six sizes from a small phone to a PC, the header every 20 pixels from 340 to 1700 on five pages, every text's font. Not seen on a real Fold.
+
 ## v0.17.3 — 2026-12-24 — true words about messages, backup and scanning
 - Owner, 9:05 AM CT: "Put the corrected Clock HUD privacy page on the website" / "say you set the scan corners yourself until the new corner finder is out" / website 161, 168 and 171.
 - **PLS Clock HUD's privacy pages** said notification content is never stored. The app keeps the newest messages (up to 12 per account) on the phone for its mail and messages card, and

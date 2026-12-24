@@ -2,19 +2,18 @@
    studio.css owns every size, grid and position. This file only dresses them: color, steel edges, corners cut at 45 degrees (HR-PILL), the lettering, the eye.
    Owner, 2026-12-23 9:54 PM CT: "i want the asus style, but the pulse visual language" / "the art of the new is good, just not the layout".
    So: nothing here moves or resizes a part of the page. Three looks (HR-INVERT): red, white and blue, black and white. */
-@font-face{font-family:"Pulse Armor";src:url(PulseArmor-Thin.woff2?v=0172) format("woff2");font-weight:100;font-display:swap}
-@font-face{font-family:"Pulse Armor";src:url(PulseArmor-Black.woff2) format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:"Pulse Text";src:url(PulseText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Pulse Text";src:url(PulseText-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:PulseCAD;src:url(PulseCAD-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PulseCAD;src:url(PulseCAD-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:PulseCAD;src:url(PulseCAD-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:PulseCAD;src:url(PulseCAD-Black.woff2) format("woff2");font-weight:900;font-display:swap}
 :root:root:root{color-scheme:dark;--paper:#0a0a0c;--ink:#fff;--soft:#151518;--muted:#e4e6ea;--line:#2a2c30;--accent:#e0141e;--hot:#ff4a52;--deep:#860910;--iron-a:#202024;--iron-b:#141416;--edge-a:#6d7178;--edge-b:#2a2c30;--well:radial-gradient(ellipse at 50% 128%,#6d0a11 0,#260508 40%,#0a0a0b 76%);--art:none}
 :root:root:root[data-look=blue]{color-scheme:light;--paper:#fff;--ink:#05070b;--soft:#eef2f7;--muted:#20262f;--line:#c9d1dc;--accent:#0b5cff;--hot:#3f86ff;--deep:#06379b;--iron-a:#fff;--iron-b:#e3e8ef;--edge-a:#aab3c0;--edge-b:#c9d1dc;--well:radial-gradient(ellipse at 50% 128%,#8db4ff 0,#dce7fb 42%,#f4f7fb 76%);--art:hue-rotate(222deg) saturate(1.25)}
 :root:root:root[data-look=bw]{--accent:#fff;--hot:#fff;--deep:#c9ccd1;--well:linear-gradient(#17181a,#0a0a0b);--art:grayscale(1) contrast(1.05)}
-body{font-family:"Pulse Text","Noto Sans",Inter,system-ui,sans-serif;background:var(--paper)}
-/* thin letters everywhere (owner, 2026-12-23: "def thinner fonts"): headings in the Thin cut of Pulse Armor, everything else in the regular weight.
-   Only the PULSE logo stays heavy. */
-h1,h2,h3,h4,.prodname{font-family:"Pulse Armor","Pulse Text",sans-serif;font-weight:100;letter-spacing:-.004em!important;word-spacing:.09em}
-.caplist h3,.speclist h3,.entry h3,.foot h3{font-family:"Pulse Text","Noto Sans",sans-serif;font-weight:400;letter-spacing:0!important;word-spacing:0}
-.wordmark small,.navs a,.actions a,.actions button,.mobile-nav a,.mobile-nav button,.compact-platforms a,.righttabs a[aria-current=page],.righttabs a[aria-current=location],.eyebrow,.tagline,.smalltype,.slidekey,.status.live,.button,.txtlink,summary,.specgrid dt,.routegrid .entry a,.key-style-grid figcaption{font-weight:400}
+body{font-family:PulseCAD,system-ui,sans-serif;background:var(--paper)}
+/* one lettering everywhere: PulseCAD (owner, 2026-12-24: "all of this ttf font needs to be Pulse CAD"). Regular for headings and text, Bold where a word is
+   marked, Black for the PULSE logo only. */
+h1,h2,h3,h4,.prodname{font-family:PulseCAD,system-ui,sans-serif;font-weight:400;letter-spacing:0!important;word-spacing:0}
+.wordmark small,.navs a,.actions a,.actions button,.mobile-nav a,.mobile-nav button,.compact-platforms a,.righttabs a[aria-current=page],.righttabs a[aria-current=location],.eyebrow,.tagline,.smalltype,.slidekey,.status.live,.button,.storebadge,.txtlink,summary,.specgrid dt,.routegrid .entry a,.key-style-grid figcaption{font-weight:400}
 :focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
 .txtlink{text-decoration-color:var(--accent);text-decoration-thickness:2px}
 /* the cut: --c is its size */
@@ -23,7 +22,7 @@ h1,h2,h3,h4,.prodname{font-family:"Pulse Armor","Pulse Text",sans-serif;font-wei
 /* header: the same bar, our lettering and our eye */
 .site-head,.product-band{background:var(--paper)}
 .wave{color:var(--accent)}
-.wordmark strong{font:900 1.42rem/.95 "Pulse Armor",sans-serif;letter-spacing:0}
+.wordmark strong{font:900 1.5rem/.95 PulseCAD,sans-serif;letter-spacing:.01em}
 .actions .desktop-theme{font-size:0;line-height:0}.desktop-theme::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M2 14C6 7.4 10 5 14 5s8 2.4 12 9c-4 6.6-8 9-12 9S6 20.6 2 14Z'/%3E%3Ccircle cx='14' cy='14' r='5.4'/%3E%3Cpath d='M14 8.6a5.4 5.4 0 0 1 0 10.8Z' fill='%23000' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M2 14C6 7.4 10 5 14 5s8 2.4 12 9c-4 6.6-8 9-12 9S6 20.6 2 14Z'/%3E%3Ccircle cx='14' cy='14' r='5.4'/%3E%3Cpath d='M14 8.6a5.4 5.4 0 0 1 0 10.8Z' fill='%23000' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat}
 .actions a.inline{flex-wrap:nowrap;white-space:nowrap;gap:8px}
 @media(max-width:850px){.desktop-theme{display:inline-flex}}
@@ -76,3 +75,8 @@ dialog{--c:20px;border:0;padding:1.5px;background:linear-gradient(var(--hot),var
 /* narrow windows with the full menu: nothing hangs over the edge */
 @media(max-width:1300px){.actions .search-label,.actions .account-label{display:none}}
 @media(min-width:851px) and (max-width:1000px){.head-in{gap:16px}.navs{gap:14px}.navs a{font-size:.84rem}.actions{gap:4px}.actions .divider{display:none}}
+
+/* products: what you picked and how many, in letters you can't miss, and the list moves in when you pick */
+.count{font-size:1.35rem;color:var(--ink);margin:0 0 16px}
+@keyframes swap{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:no-preference){.cards.swap{animation:swap .28s ease-out}}

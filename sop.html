@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulse Labs Studio SOP</title>
 <meta name="description" content="How Pulse Labs Studio runs its AI build farm: one owner, AI workers, GitHub as the single source of truth.">
+<link rel="stylesheet" href="/assets/pulse/pulsecad.css">
 <style>
 :root{color-scheme:dark;--red:#e63329;--ink:#f2f2f2;--quiet:#a8a8a8;--line:#2a2a2a;--panel:#0d0d0d}
 *{box-sizing:border-box}
-html,body{margin:0;background:#000;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:#000;color:var(--ink);font:16px/1.6 PulseCAD,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body.inv{background:#f4f6f8;color:#111;--ink:#111;--quiet:#555;--line:#d6dbe0;--panel:#fff;--red:#1f5fd6}
 a{color:var(--red)}
 header{border-bottom:2px solid var(--red);padding:28px 20px 18px;position:relative}
@@ -24,6 +25,7 @@ h2{font-size:23px;margin:0 0 10px;color:var(--ink)}
 h2::before{content:"";display:inline-block;width:10px;height:18px;background:var(--red);margin-right:10px;clip-path:polygon(0 0,100% 0,100% 70%,60% 100%,0 100%)}
 .lead{font-size:17px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
 th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
 th{color:var(--quiet);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
 td:first-child{font-weight:600;white-space:nowrap}
