@@ -2,7 +2,7 @@
    studio.css owns every size, grid and position. This file only dresses them: color, steel edges, corners cut at 45 degrees (HR-PILL), the lettering, the eye.
    Owner, 2026-12-23 9:54 PM CT: "i want the asus style, but the pulse visual language" / "the art of the new is good, just not the layout".
    So: nothing here moves or resizes a part of the page. Three looks (HR-INVERT): red, white and blue, black and white. */
-@font-face{font-family:"Pulse Armor";src:url(PulseArmor-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pulse Armor";src:url(PulseArmor-Thin.woff2) format("woff2");font-weight:100;font-display:swap}
 @font-face{font-family:"Pulse Armor";src:url(PulseArmor-Black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Pulse Text";src:url(PulseText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Pulse Text";src:url(PulseText-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -10,8 +10,11 @@
 :root:root:root[data-look=blue]{color-scheme:light;--paper:#fff;--ink:#05070b;--soft:#eef2f7;--muted:#20262f;--line:#c9d1dc;--accent:#0b5cff;--hot:#3f86ff;--deep:#06379b;--iron-a:#fff;--iron-b:#e3e8ef;--edge-a:#aab3c0;--edge-b:#c9d1dc;--well:radial-gradient(ellipse at 50% 128%,#8db4ff 0,#dce7fb 42%,#f4f7fb 76%);--art:hue-rotate(222deg) saturate(1.25)}
 :root:root:root[data-look=bw]{--accent:#fff;--hot:#fff;--deep:#c9ccd1;--well:linear-gradient(#17181a,#0a0a0b);--art:grayscale(1) contrast(1.05)}
 body{font-family:"Pulse Text","Noto Sans",Inter,system-ui,sans-serif;background:var(--paper)}
-h1,h2,h3,h4,.prodname{font-family:"Pulse Armor","Pulse Text",sans-serif;font-weight:400;letter-spacing:-.012em!important}
-.caplist h3,.speclist h3,.entry h3,.foot h3{font-family:"Pulse Text","Noto Sans",sans-serif;font-weight:700;letter-spacing:0!important}
+/* thin letters everywhere (owner, 2026-12-23: "def thinner fonts"): headings in the Thin cut of Pulse Armor, everything else in the regular weight.
+   Only the PULSE logo stays heavy. */
+h1,h2,h3,h4,.prodname{font-family:"Pulse Armor","Pulse Text",sans-serif;font-weight:100;letter-spacing:-.004em!important;word-spacing:.09em}
+.caplist h3,.speclist h3,.entry h3,.foot h3{font-family:"Pulse Text","Noto Sans",sans-serif;font-weight:400;letter-spacing:0!important;word-spacing:0}
+.wordmark small,.navs a,.actions a,.actions button,.mobile-nav a,.mobile-nav button,.compact-platforms a,.righttabs a[aria-current=page],.righttabs a[aria-current=location],.eyebrow,.tagline,.smalltype,.slidekey,.status.live,.button,.txtlink,summary,.specgrid dt,.routegrid .entry a,.key-style-grid figcaption{font-weight:400}
 :focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
 .txtlink{text-decoration-color:var(--accent);text-decoration-thickness:2px}
 /* the cut: --c is its size */
