@@ -80,3 +80,6 @@ dialog{--c:20px;border:0;padding:1.5px;background:linear-gradient(var(--hot),var
 .count{font-size:1.35rem;color:var(--ink);margin:0 0 16px}
 @keyframes swap{from{opacity:0;transform:translateY(18px)}}
 @media(prefers-reduced-motion:no-preference){.cards.swap{animation:swap .28s ease-out}}
+/* a Chrome extension's Add to Chrome is a button like the Google Play one, not a small link */
+.card-body>.storebadge{order:2;align-self:flex-start;margin:auto 0 0!important}.card-body .storebadges~.storebadge{margin:10px 0 0!important}
+.storebadge{font-weight:400!important;text-decoration:none!important}

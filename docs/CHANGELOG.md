@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.1 — 2026-12-24 — Add to Chrome is a button
+- On the products page the three Chrome extensions had a small underlined link where the Android apps have a red button. "Add to Chrome" is the same button now, and all store buttons share one weight.
+- Checked on the products page at PC, open Fold and phone size.
+
 ## v0.18.0 — 2026-12-24 — PulseCAD everywhere, and a Chrome Extensions button you can see working
 - Owner, 12:02 PM CT: "and all of this ttf font needs to be Pulse CAD". Headings, menu, buttons, text and the PULSE logo are in PulseCAD v0.004 (Regular, Medium, Bold, Black), on the
   store pages and on the account, cart, support, legal, tester and forwarding pages. `assets/pulse/pulsecad.css` holds it for pages that do not load `site.css`.
