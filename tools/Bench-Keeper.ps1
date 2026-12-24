@@ -1,11 +1,22 @@
-﻿# Pulse Bench Keeper v3 (HQ, 2026-11-20; v3 2026-12-01). Runs every minute (scheduled task "Pulse Bench Keeper"). No tokens.
+﻿# Pulse Bench Keeper v4 (HQ, 2026-11-20; v4 2026-12-24). Runs every minute (scheduled task "Pulse Bench Keeper"). No tokens.
 # v1 only restarted the bench when the emulator wasn't running. v2 also restarts it when it is running but FROZEN:
 # it asks the emulator "are you booted?" (adb, 15 s limit); 5 failed checks in a row (about 5 minutes) = frozen -> kill + restart.
 # A freshly started bench gets 6 minutes to boot before it is checked. Pause file: <kit>\keeper-pause.
 $kit = @('C:\PulseBench', "$env:LOCALAPPDATA\PulseBench") | Where-Object { Test-Path "$_\Start-Bench.ps1" } | Select-Object -First 1
-if (-not $kit -or (Test-Path "$kit\keeper-pause")) { exit }
+if (-not $kit) { exit }
 $log = "$kit\keeper.log"; $strikes = "$kit\keeper-strikes.txt"; $started = "$kit\keeper-started.txt"
 function Say($m) { "$(Get-Date -f s) $m" | Add-Content $log }
+# v4: a script that pauses the keeper writes "<name> <its process number> <time>" in the file and takes the file away when it is finished. A
+# script that was ended from outside never gets there, and the phone stayed off for the rest of the night. A pause with no number in it was
+# made by hand and stays until a hand takes it away.
+$pause = "$kit\keeper-pause"
+if (Test-Path $pause) {
+  $who = "$(Get-Content $pause -Raw)".Trim(); $id = [regex]::Match($who, '^\S+ (\d+)(\s|$)').Groups[1].Value
+  $p = $(if ($id) { Get-Process -Id ([int]$id) -ErrorAction SilentlyContinue })
+  if (-not $id -or ($p -and $p.ProcessName -match 'powershell|pwsh')) { exit }
+  Move-Item -LiteralPath $pause -Destination "$kit\keeper-pause.left-behind" -Force
+  Say "awake again: the pause of '$who' was left behind, its script is gone"
+}
 function StartBench { Say 'starting bench'; Set-Content $started (Get-Date -f o); Remove-Item $strikes -ErrorAction SilentlyContinue
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$kit\Start-Bench.ps1" *>> $log }
 # v3 (2026-12-01): the keeper watches ONLY its own phone (the pls-bench AVD on emulator-5554). v2 asked `adb shell` with no
