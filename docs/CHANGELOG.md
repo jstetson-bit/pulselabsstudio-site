@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.17.2 — 2026-12-23 — every thin letter the same weight
+- In the Thin cut of Pulse Armor the k, a, r, J, Q and 1 were a third heavier than the letters beside them (Clock, Darkmode, Keyboard, Labs). Redrawn to match, in the site's copy of the font.
+
 ## v0.17.1 — 2026-12-23 — thinner letters
 - Owner, 10:31 PM CT, looking at v0.17.0: "def thinner fonts".
 - Headings and product names use the Thin cut of our own Pulse Armor. The menu, buttons, links and small headings went from bold to regular. Only the PULSE logo stays heavy.
