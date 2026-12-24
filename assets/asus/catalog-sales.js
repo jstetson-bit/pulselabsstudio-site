@@ -21,8 +21,9 @@
     Array.prototype.forEach.call(grid.querySelectorAll('[data-pid]'), function (card) {
       var p = byId[card.getAttribute('data-pid')], buy = card.querySelector('.buy');
       if (card.getAttribute('data-free')) { buy.innerHTML = '<a class="btn" href="' + card.getAttribute('data-free') + '">Free · Open it</a>'; return; }
-      if (!p && (gamesPage || card.querySelector('[data-chrome-install]'))) return;
-      if (!p) { buy.innerHTML = '<span class="badge">Coming soon</span>'; return; }
+      // an app that is already in a store has its own button: no "Coming soon" under it
+      if (!p && (gamesPage || card.querySelector('[data-chrome-install], .storebadge[href^="http"]'))) return;
+      if (!p) { if (!/coming soon|in testing|in development/i.test(card.textContent)) buy.innerHTML = '<span class="badge">Coming soon</span>'; return; }
       var save = p.play_cents && p.play_cents > p.price_cents ? '<span class="play">' + PLS.money(p.play_cents) + ' on Play</span> <span class="save">save ' + PLS.money(p.play_cents - p.price_cents) + '</span>' : '';
       buy.innerHTML = '<div><span class="price">' + PLS.money(p.price_cents) + '</span> ' + save + '</div><button class="btn" style="margin-top:10px" data-add="' + PLS.esc(p.id) + '">' + (card.hasAttribute('data-pro-offer') ? 'Add Pro to cart' : 'Add to cart') + '</button>';
     });

@@ -29,6 +29,9 @@
     el.setAttribute('data-storebadges', '1');
     var d = document.createElement('div'); d.className = 'storebadges'; d.innerHTML = html;
     el.parentNode.insertBefore(d, el.nextSibling);
+    // the prices script may have written "Coming soon" before this button arrived
+    var card = el.closest('[data-pid]'), soon = card && card.querySelector('.buy .badge');
+    if (soon && /^coming soon$/i.test(soon.textContent.trim()) && d.querySelector('[href^="http"]')) soon.remove();
   }
   function sweep() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-pid] h2'), function (h) { decorate(h, h.closest('[data-pid]').getAttribute('data-pid')); });
