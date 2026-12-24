@@ -6,7 +6,7 @@
       "names": [
         "PLS Authenticator"
       ],
-      "play": "",
+      "play": "https://play.google.com/store/apps/details?id=com.pulselabs.plsauthenticator",
       "microsoft": "",
       "chrome": "",
       "edge": "",
@@ -18,7 +18,7 @@
         "PlsMark",
         "PLS Mark"
       ],
-      "play": "",
+      "play": "https://play.google.com/store/apps/details?id=com.pulselabs.plsmark",
       "microsoft": "",
       "chrome": "https://chromewebstore.google.com/detail/plsmark/hlbokaadkohpdecphkcpipiagdmfnfai",
       "edge": "",
@@ -42,7 +42,7 @@
         "Pulse Meds",
         "Pulse-Meds"
       ],
-      "play": "",
+      "play": "https://play.google.com/store/apps/details?id=com.pulselabs.pulsemeds",
       "microsoft": "",
       "chrome": "",
       "edge": "",
@@ -54,7 +54,7 @@
         "PLS PDF",
         "PLS-PDF"
       ],
-      "play": "",
+      "play": "https://play.google.com/store/apps/details?id=com.pulselabs.pdf",
       "microsoft": "",
       "chrome": "",
       "edge": "",
@@ -104,6 +104,29 @@
       "chrome": "https://chromewebstore.google.com/detail/pulse-focus/poohmmcpnbghdbdcbfbklnodgdlakmfn",
       "edge": "",
       "listing": ""
+    },
+    {
+      "pid": "pls-fill-sign",
+      "names": [
+        "PLS Fill & Sign",
+        "PLS Fill and Sign"
+      ],
+      "play": "https://play.google.com/store/apps/details?id=com.pulselabs.fillsign",
+      "microsoft": "",
+      "chrome": "",
+      "edge": "",
+      "listing": "pls-fill-sign"
+    },
+    {
+      "pid": "pls-radar",
+      "names": [
+        "PLS Radar"
+      ],
+      "play": "https://play.google.com/store/apps/details?id=com.pulselabs.plsweather",
+      "microsoft": "",
+      "chrome": "",
+      "edge": "",
+      "listing": "pls-radar"
     }
   ]
 }
