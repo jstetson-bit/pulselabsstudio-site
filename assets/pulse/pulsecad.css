@@ -3,3 +3,5 @@
 @font-face{font-family:PulseCAD;src:url(PulseCAD-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:PulseCAD;src:url(PulseCAD-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:PulseCAD;src:url(PulseCAD-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+/* nothing is rounded (HR-PILL): the browser cuts every corner at 45 degrees and the border follows the cut */
+*,*::before,*::after{corner-shape:bevel}
