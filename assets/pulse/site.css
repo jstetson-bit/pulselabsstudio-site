@@ -2,7 +2,7 @@
    studio.css owns every size, grid and position. This file only dresses them: color, steel edges, corners cut at 45 degrees (HR-PILL), the lettering, the eye.
    Owner, 2026-12-23 9:54 PM CT: "i want the asus style, but the pulse visual language" / "the art of the new is good, just not the layout".
    So: nothing here moves or resizes a part of the page. Three looks (HR-INVERT): red, white and blue, black and white. */
-@font-face{font-family:"Pulse Armor";src:url(PulseArmor-Thin.woff2) format("woff2");font-weight:100;font-display:swap}
+@font-face{font-family:"Pulse Armor";src:url(PulseArmor-Thin.woff2?v=0172) format("woff2");font-weight:100;font-display:swap}
 @font-face{font-family:"Pulse Armor";src:url(PulseArmor-Black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Pulse Text";src:url(PulseText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Pulse Text";src:url(PulseText-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
