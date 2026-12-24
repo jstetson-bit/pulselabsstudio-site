@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.16.1 — 2026-12-23 — new pictures, true privacy pages, no dead links
+- **PLS Authenticator** has 45 pictures from 2.0.0; **PLS PDF** has 23 pictures and its clip from 0.46.4 (pull requests 158 and 161).
+- **Privacy pages match what the apps do** (159 and 160). Both had rewritten the PLS Clock HUD, PLS PDF and PLS Radar pages; each is one text now, checked
+  in the code. PLS Radar names every address it talks to, Drive mode, the alert checks while it is closed, and what a problem report holds.
+- **Dead links:** forwarding pages for `/plsmark/` and `/pls-radar/`, the addresses Google Play shows, and nine product links that went nowhere (159).
+- **A small update list** (`vault/latest.json`) beside the full one, so "Check for updates" no longer needs 8 MB (157).
+
 ## v0.16.0 — 2026-12-23 — every product page in Pulse's own language
 - **All 16 product pages, Products, Games and Support** wear the look of the new home page: one layer (`assets/pulse/site.css`, `look.js`) on top of
   the pages as they were. Each product stands on the stage as its own steel piece from the approved set (art/icons-v3-insides): the vault, the moon,
