@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.3 — 2026-12-24 — PLS PDF finds the corners itself
+- The PLS PDF page says again that Scan finds the page's corners by itself, now that it does (0.46.6): right on 221 of 249 photos it had never seen, wrong on none, no guess on 28, where you place them. Since this morning the page had said you place
+  them yourself (owner, 9:05 AM CT). Goes live the moment Google Play shows 0.46.6, not before.
+
 ## v0.18.2 — 2026-12-24 — no round corners left
 - House rule HR-PILL ("nothing should be rounded anymore"): the account, cart, store listing, tester downloads, share, Pulse QR and Pulse Faceplate pages still had round corners, round
   buttons and pills. Every corner is cut at 45 degrees now and the border follows the cut (`corner-shape: bevel`; a browser that doesn't know it yet shows small round corners).
