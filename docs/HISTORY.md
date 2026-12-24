@@ -75,3 +75,8 @@ Nothing new from James since 9:45 AM. His morning words cover it: "the page shou
 LOOK like this". The farm shot File Explorer for Windows 0.18.0 for that page the same morning.
 Decided: the product pages, Products, Games and Support take the home page's look through one shared layer, on the same branch (v0.16.0). His word
 puts all of it live together. The old layout stays underneath, so taking the layer off brings the old pages back.
+
+## 2026-12-23, 9:53 PM CT: the layout goes back
+An hour after the new look went live, the owner saw it: "woah bro wt FUCK happened to my asus style?" Then: "i want the asus style, but the pulse visual language" and "the art of the new is good, just not the layout".
+Decided: the layout is the ASUS one he had, untouched. The Pulse language is what goes on it: the steel pieces, red and black, cut corners, the lettering, the eye. The home page HQ had rebuilt as a slideshow with
+mixed cards was the mistake; the art stayed. (v0.17.0)

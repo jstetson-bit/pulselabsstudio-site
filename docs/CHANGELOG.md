@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.17.0 — 2026-12-23 — the ASUS layout is back, with the new art on it
+- Owner, 9:53 and 9:54 PM CT: "what happened to my asus style?" / "i want the asus style, but the pulse visual language" / "the art of the new is good, just not the layout".
+- **Home** is the two-column wall of big product tiles again, exactly as it was before v0.15.0. The slideshow, the icon row and the mixed card sizes are gone. Each tile holds its
+  product's steel piece. PLS Radar and Pulse QR have a tile too, and every tile says truly where to get it.
+- **Product pages** open with the picture on the left and the words, the three points and the button on the right again. The bands, column widths, letter sizes and spacing are the original ones.
+- **The rule from here on:** `assets/asus/studio.css` owns every size, grid and position. `assets/pulse/site.css` only dresses it: color, steel edges, cut corners, lettering, the eye.
+- Takes in pull request 163 (privacy pages that match the apps, dead links, new pictures for PLS PDF and PLS Authenticator).
+- Checked: 20 pages at six sizes from a folded Fold to a PC, the header every 20 pixels from 340 to 1680, 333 inside links, all three looks. Not seen on a real Fold.
+
 ## v0.16.1 — 2026-12-23 — new pictures, true privacy pages, no dead links
 - **PLS Authenticator** has 45 pictures from 2.0.0; **PLS PDF** has 23 pictures and its clip from 0.46.4 (pull requests 158 and 161).
 - **Privacy pages match what the apps do** (159 and 160). Both had rewritten the PLS Clock HUD, PLS PDF and PLS Radar pages; each is one text now, checked
