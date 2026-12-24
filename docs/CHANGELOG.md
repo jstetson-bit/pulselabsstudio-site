@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.2 — 2026-12-24 — no round corners left
+- House rule HR-PILL ("nothing should be rounded anymore"): the account, cart, store listing, tester downloads, share, Pulse QR and Pulse Faceplate pages still had round corners, round
+  buttons and pills. Every corner is cut at 45 degrees now and the border follows the cut (`corner-shape: bevel`; a browser that doesn't know it yet shows small round corners).
+- The two music windows on the tester page had no line on their cut corners; they have one now.
+- `sop.html` asks search engines to stay away: it is about how we work, and nothing on the site links to it.
+
 ## v0.18.1 — 2026-12-24 — Add to Chrome is a button
 - On the products page the three Chrome extensions had a small underlined link where the Android apps have a red button. "Add to Chrome" is the same button now, and all store buttons share one weight.
 - Checked on the products page at PC, open Fold and phone size.
