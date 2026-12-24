@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.16.1 — 2026-12-23 — first fixes after going live
+- **Products:** an app with a Google Play or Chrome button no longer says "Coming soon" under it, and no card says it twice. It only showed on the live site,
+  where the price list loads; the check now runs the page with a price list.
+- **Home:** the old headline leaves at once when the show moves on, so two headlines never sit on top of each other. The steel still cross-fades.
+- **Header:** nothing hangs over the edge at 860 to 960 or around 1300 pixels wide (found by Gundam). Checked every 20 pixels from 340 to 1680.
+- The last half circles are gone from the pages' code; the button was already drawn as the eye.
+
 ## v0.16.0 — 2026-12-23 — every product page in Pulse's own language
 - **All 16 product pages, Products, Games and Support** wear the look of the new home page: one layer (`assets/pulse/site.css`, `look.js`) on top of
   the pages as they were. Each product stands on the stage as its own steel piece from the approved set (art/icons-v3-insides): the vault, the moon,

@@ -59,6 +59,8 @@ html[data-look=bw] .btn.go::before{background:#fff}html[data-look=bw] .btn.go{co
 .stage{position:relative;height:clamp(500px,calc(100vh - 250px),760px)}
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .32s,visibility 0s .32s}
 .scene.on{opacity:1;visibility:visible;transition:opacity .16s}
+/* the old words leave at once, so two headlines never sit on top of each other; the steel still cross-fades */
+.scene:not(.on)>:not(.art){opacity:0}
 .art{position:absolute;top:0;right:0;height:100%;aspect-ratio:1920/820;filter:var(--art);transform-origin:72% 60%}
 .art img{width:100%;height:100%;object-fit:cover}
 .scene.on .art{animation:push 9s linear both}
