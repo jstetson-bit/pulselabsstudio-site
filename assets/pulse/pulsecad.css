@@ -1,0 +1,5 @@
+/* PulseCAD, the one lettering of the site (owner, 2026-12-24: "all of this ttf font needs to be Pulse CAD"). For pages that do not load site.css. */
+@font-face{font-family:PulseCAD;src:url(PulseCAD-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PulseCAD;src:url(PulseCAD-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:PulseCAD;src:url(PulseCAD-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:PulseCAD;src:url(PulseCAD-Black.woff2) format("woff2");font-weight:900;font-display:swap}
