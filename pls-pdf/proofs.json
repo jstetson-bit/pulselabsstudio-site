@@ -122,73 +122,108 @@
    "id": "forms",
    "title": "Fill in forms",
    "text": "Type answers into a PDF's form fields, tick boxes, make your own fields and flatten the form when you're done.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/forms-1-v0.46.4.png", "kind": "image", "caption": "Typing answers into a made-up sign-up form and ticking a box", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/forms-2-v0.46.4.png", "kind": "image", "caption": "After Fill in: the answers and the tick are on the page", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "digital-signature",
    "title": "Digital signatures any reader can check",
    "text": "Make your own digital ID on the device, sign a PDF with it, and check signatures; a file changed after signing shows as broken.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/digital-signature-1-v0.46.4.png", "kind": "image", "caption": "Making a digital ID on the phone, protected by a password", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/digital-signature-2-v0.46.4.png", "kind": "image", "caption": "Signing: who signs, the reason, the date and the password", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/digital-signature-3-v0.46.4.png", "kind": "image", "caption": "Checking the signed copy: Intact, unchanged since signing", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "scan",
    "title": "Scan paper with the camera",
    "text": "Take a picture of a page; PLS PDF finds the corners, straightens it and makes a PDF.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/scan-1-v0.46.4.png", "kind": "image", "caption": "A photo of a letter lying at an angle, with the corner handles on its edges", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/scan-2-v0.46.4.png", "kind": "image", "caption": "After Straighten: a flat page in color, grayscale or high contrast", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "ocr",
    "title": "Make scans searchable",
    "text": "On-device text recognition turns pictures of words into text you can search, select and copy.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/ocr-1-v0.46.4.png", "kind": "image", "caption": "A scanned letter after reading the text: finished, on this device", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/ocr-2-v0.46.4.png", "kind": "image", "caption": "Finding \"Tomatoes\" in what used to be only a picture", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "office-view",
    "title": "Read Word, Excel and PowerPoint files",
    "text": "Open .docx, .xlsx and .pptx files right in the app, with a sheet and slide switcher.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/office-view-1-v0.46.4.png", "kind": "image", "caption": "A Word file open in the app, with its table", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/office-view-2-v0.46.4.png", "kind": "image", "caption": "An Excel file: the Budget and Hours sheets are tabs at the bottom", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/office-view-3-v0.46.4.png", "kind": "image", "caption": "A PowerPoint file: slide 1 of 3, with a slide switcher", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "convert",
    "title": "Convert to Word, Excel, PowerPoint and pictures",
    "text": "Save a PDF as an editable Word, Excel or PowerPoint copy, or as PNG or JPG pictures.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/convert-v0.46.4.png", "kind": "image", "caption": "PDF to Word: keep the look or make it easy to edit", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "create",
    "title": "Make PDFs from Word and text files",
    "text": "Turn a Word or text file into a PDF with real, searchable text, or start a new blank PDF.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/create-1-v0.46.4.png", "kind": "image", "caption": "A PDF made from a Word file, table included", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/create-2-v0.46.4.png", "kind": "image", "caption": "A PDF made from a plain text file", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "pdfa",
    "title": "Save as PDF/A for archiving",
    "text": "An archive copy in the PDF/A format that courts, agencies and record keepers ask for.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/pdfa-v0.46.4.png", "kind": "image", "caption": "Save as PDF/A: every check is listed before you save", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "combine-split",
    "title": "Combine and split PDFs",
    "text": "Put several PDFs together into one, or split one into parts.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/combine-split-1-v0.46.4.png", "kind": "image", "caption": "Three PDFs joined into one, 5 pages in all", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/combine-split-2-v0.46.4.png", "kind": "image", "caption": "Split into files: every few pages, one per page, by size or by chapter", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "protect",
    "title": "Lock with a password",
    "text": "Protect a PDF with a strong password and set print and copy limits; open and unlock protected files.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/protect-1-v0.46.4.png", "kind": "image", "caption": "Setting a password, with limits on printing, copying and changes", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/protect-2-v0.46.4.png", "kind": "image", "caption": "The locked copy asks for its password", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "read-aloud",
    "title": "Read aloud and easy reading",
    "text": "Your phone's voice reads from the page you're on and turns pages as it goes; Easy reading shows the words in one big column.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/read-aloud-1-v0.46.4.png", "kind": "image", "caption": "Read aloud: pause, skip a sentence, change the speed", "version": "0.46.4", "captured": "Dec 23, 2026"},
+    {"file": "proofs/read-aloud-2-v0.46.4.png", "kind": "image", "caption": "Easy reading: the words in one big column", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "big-screens",
    "title": "Made for big screens and foldables",
    "text": "Works folded, unfolded and sideways, with two pages side by side on an open foldable.",
-   "proofs": []
+   "proofs": [
+    {"file": "proofs/big-screens-v0.46.4.png", "kind": "image", "caption": "Two pages side by side on an open foldable", "version": "0.46.4", "captured": "Dec 23, 2026"}
+   ]
   },
   {
    "id": "windows",
