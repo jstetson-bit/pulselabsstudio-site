@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.17.3 — 2026-12-24 — true words about messages, backup and scanning
+- Owner, 9:05 AM CT: "Put the corrected Clock HUD privacy page on the website" / "say you set the scan corners yourself until the new corner finder is out" / website 161, 168 and 171.
+- **PLS Clock HUD's privacy pages** said notification content is never stored. The app keeps the newest messages (up to 12 per account) on the phone for its mail and messages card, and
+  Android's own backup can copy them in versions up to 2.18.22. Both pages say so now (171). **PLS Radar's** page got the Android backup part it was missing. New effective date on all three.
+- **PLS PDF:** the scan text says you drag the four corners yourself. It goes back to "finds the corners" with 0.46.6. The list of its pictures is complete (161).
+- **Pulse 128:** two Windows pictures from 0.46.0, with a made-up PC name (168).
+
 ## v0.17.2 — 2026-12-23 — every thin letter the same weight
 - In the Thin cut of Pulse Armor the k, a, r, J, Q and 1 were a third heavier than the letters beside them (Clock, Darkmode, Keyboard, Labs). Redrawn to match, in the site's copy of the font.
 

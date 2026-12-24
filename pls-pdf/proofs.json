@@ -140,7 +140,7 @@
   {
    "id": "scan",
    "title": "Scan paper with the camera",
-   "text": "Take a picture of a page; PLS PDF finds the corners, straightens it and makes a PDF.",
+   "text": "Take a picture of a page and drag the four corners to its edges. PLS PDF straightens it and makes a PDF.",
    "proofs": [
     {"file": "proofs/scan-1-v0.46.4.png", "kind": "image", "caption": "A photo of a letter lying at an angle, with the corner handles on its edges", "version": "0.46.4", "captured": "Dec 23, 2026"},
     {"file": "proofs/scan-2-v0.46.4.png", "kind": "image", "caption": "After Straighten: a flat page in color, grayscale or high contrast", "version": "0.46.4", "captured": "Dec 23, 2026"}
