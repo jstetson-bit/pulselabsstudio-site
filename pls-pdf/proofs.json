@@ -9,7 +9,7 @@
    "title": "Open and read any PDF",
    "text": "Open a file from your phone, see the page sharp and full size, zoom, and move through the pages with the arrows or the page rail.",
    "proofs": [
-    { "file": "proofs/open-read-v0.44.5.png", "kind": "image", "caption": "Sample Doc.pdf open: page 1 of 3, zoom and page arrows at the bottom", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/open-read-v0.46.4.png", "kind": "image", "caption": "Sample Doc.pdf open: page 1 of 3, zoom and page arrows at the bottom", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -17,7 +17,7 @@
    "title": "Every tool in one menu",
    "text": "One MENU button opens every tool in plain words: About and the version at the top, your pinned favorites, the tools you use most, and an A to Z list.",
    "proofs": [
-    { "file": "proofs/tools-menu-v0.44.5.png", "kind": "image", "caption": "Choose a PDF tool: About, Favorites, Most used", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/tools-menu-v0.46.4.png", "kind": "image", "caption": "Choose a PDF tool: About, Favorites, Most used", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -25,16 +25,16 @@
    "title": "Light, dark or follow your phone",
    "text": "Pick how the app looks the first time you open it, and change it any time in Settings, along with menu text size and font.",
    "proofs": [
-    { "file": "proofs/look-1-v0.44.5.png", "kind": "image", "caption": "First run: Light, Dark or Follow my phone", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/look-2-v0.44.5.png", "kind": "image", "caption": "Settings: app look, menu text size, menu font, reading options", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/look-1-v0.46.4.png", "kind": "image", "caption": "First run: Light, Dark or Follow my phone", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/look-2-v0.46.4.png", "kind": "image", "caption": "Settings: app look, menu text size, menu font, reading options", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
    "id": "invert",
    "title": "One-tap invert for night reading",
-   "text": "The eye at the top flips the whole app and the pages: white pages turn black and black letters turn white, while colors keep their hue.",
+   "text": "The eye at the top flips the whole app and the pages: white pages turn black and black letters turn white. Tap through three looks: black and red, white and blue, or plain black and white.",
    "proofs": [
-    { "file": "proofs/invert-v0.44.5.png", "kind": "image", "caption": "After one tap on the eye: black page, white letters, red stays red", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/invert-v0.46.4.png", "kind": "image", "caption": "After one tap on the eye: black page, white letters, red turns blue", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -42,7 +42,7 @@
    "title": "Find words",
    "text": "Search the whole PDF; every match is marked on the page with a count and arrows to jump between them.",
    "proofs": [
-    { "file": "proofs/find-v0.44.5.png", "kind": "image", "caption": "Finding \"Chicago\": match marked on the page, 1 of 2", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/find-v0.46.4.png", "kind": "image", "caption": "Finding \"Chicago\": match marked on the page, 1 of 2", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -50,9 +50,9 @@
    "title": "Change the words already on the page",
    "text": "Tap any paragraph or heading and retype it, with font, size, bold, color and alignment. Every change can be undone or redone until you save.",
    "proofs": [
-    { "file": "proofs/edit-text-1-v0.44.5.png", "kind": "image", "caption": "Edit text on: every paragraph outlined, ready to tap", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/edit-text-2-v0.44.5.png", "kind": "image", "caption": "Retyping the heading as \"Demo project plan\" and picking red", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/edit-text-3-v0.44.5.png", "kind": "image", "caption": "After: the new heading is on the page, with Undo, Redo and Save", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/edit-text-1-v0.46.4.png", "kind": "image", "caption": "Edit text on: every paragraph outlined, ready to tap", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/edit-text-2-v0.46.4.png", "kind": "image", "caption": "Retyping the heading as \"Demo project plan\" and picking red", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/edit-text-3-v0.46.4.png", "kind": "image", "caption": "After: the new heading is on the page, with Undo, Redo and Save", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -60,8 +60,8 @@
    "title": "Find and replace",
    "text": "Swap a word everywhere in the PDF; every match is listed with its page and ticked, so you can leave some alone.",
    "proofs": [
-    { "file": "proofs/find-replace-1-v0.44.5.png", "kind": "image", "caption": "Before: 2 matches for \"Chicago\" listed, both ticked", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/find-replace-2-v0.44.5.png", "kind": "image", "caption": "After Replace all: the table now reads \"Springfield IL\"", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/find-replace-1-v0.46.4.png", "kind": "image", "caption": "Before: 2 matches for \"Chicago\" listed, both ticked", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/find-replace-2-v0.46.4.png", "kind": "image", "caption": "After Replace all: the table now reads \"Springfield IL\"", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -69,8 +69,8 @@
    "title": "Highlight, underline, notes and drawings",
    "text": "Highlight, underline, squiggly, cross out, boxes, arrows, callouts, sticky notes, stickers and links, in six colors.",
    "proofs": [
-    { "file": "proofs/markup-1-v0.44.5.png", "kind": "image", "caption": "The Mark up tools and colors", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/markup-2-v0.44.5.png", "kind": "image", "caption": "A line highlighted in yellow by dragging across it", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/markup-1-v0.46.4.png", "kind": "image", "caption": "The Mark up tools and colors", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/markup-2-v0.46.4.png", "kind": "image", "caption": "A line highlighted in yellow by dragging across it", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -78,8 +78,8 @@
    "title": "Draw or type your signature",
    "text": "Write your signature with a finger or S Pen (or type it, or take it from a photo), save it on the phone, and place it on any page.",
    "proofs": [
-    { "file": "proofs/sign-1-v0.44.5.png", "kind": "image", "caption": "Drawing a demo signature with a finger", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/sign-2-v0.44.5.png", "kind": "image", "caption": "The saved signature placed on page 1", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/sign-1-v0.46.4.png", "kind": "image", "caption": "Drawing a demo signature with a finger", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/sign-2-v0.46.4.png", "kind": "image", "caption": "The saved signature placed on page 1", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -87,8 +87,8 @@
    "title": "Rearrange, rotate and delete pages",
    "text": "Every page as a picture: hold and drag to reorder, pick pages to rotate, duplicate, delete or crop, and insert new ones.",
    "proofs": [
-    { "file": "proofs/pages-1-v0.44.5.png", "kind": "image", "caption": "Page grid: all 3 pages", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/pages-2-v0.44.5.png", "kind": "image", "caption": "Page 2 picked and turned a quarter turn", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/pages-1-v0.46.4.png", "kind": "image", "caption": "Page grid: all 3 pages", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/pages-2-v0.46.4.png", "kind": "image", "caption": "Page 2 picked and turned a quarter turn", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -96,9 +96,9 @@
    "title": "Black out private details for good",
    "text": "Find emails, phone numbers, ID numbers and long numbers for you, or draw boxes yourself; the words under the black boxes are removed from the file, not just covered.",
    "proofs": [
-    { "file": "proofs/redact-1-v0.44.5.png", "kind": "image", "caption": "Find private data: a demo email and a demo account number found", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/redact-2-v0.44.5.png", "kind": "image", "caption": "The confirm: removed for good, or flatten the page", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/redact-3-v0.44.5.png", "kind": "image", "caption": "After: both blacked out", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/redact-1-v0.46.4.png", "kind": "image", "caption": "Find private data: a demo email and a demo account number found", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/redact-2-v0.46.4.png", "kind": "image", "caption": "The confirm: removed for good, or flatten the page", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/redact-3-v0.46.4.png", "kind": "image", "caption": "After: both blacked out", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -106,8 +106,8 @@
    "title": "Watermarks, page numbers and stamps",
    "text": "Faded words across every page, page numbers, headers and footers, Bates numbers, page color and stamps such as Approved or Paid.",
    "proofs": [
-    { "file": "proofs/watermark-1-v0.44.5.png", "kind": "image", "caption": "Watermark settings: text, strength, angle, placement, pages", "version": "0.44.5", "captured": "Nov 19, 2026" },
-    { "file": "proofs/watermark-2-v0.44.5.png", "kind": "image", "caption": "After: SAMPLE across the page", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/watermark-1-v0.46.4.png", "kind": "image", "caption": "Watermark settings: text, strength, angle, placement, pages", "version": "0.46.4", "captured": "Dec 23, 2026" },
+    { "file": "proofs/watermark-2-v0.46.4.png", "kind": "image", "caption": "After: SAMPLE across the page", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -115,7 +115,7 @@
    "title": "Offline and private",
    "text": "The phone app has no internet permission: every tool runs on your device and nothing is uploaded. No ads and no subscription.",
    "proofs": [
-    { "file": "proofs/offline-v0.44.5.png", "kind": "image", "caption": "About PLS PDF: version 0.44.5, offline, no internet permission", "version": "0.44.5", "captured": "Nov 19, 2026" }
+    { "file": "proofs/offline-v0.46.4.png", "kind": "image", "caption": "About PLS PDF: version 0.46.4, offline, no internet permission", "version": "0.46.4", "captured": "Dec 23, 2026" }
    ]
   },
   {
@@ -197,6 +197,6 @@
    "proofs": []
   }
  ],
- "demo": { "file": "proofs/demo-v0.44.5.mp4", "caption": "30 seconds on the test bench: reading Sample Doc.pdf, one-tap invert, the tools menu, undo and redo, and turning pages.", "version": "0.44.5", "captured": "Nov 19, 2026" },
+ "demo": { "file": "proofs/demo-v0.46.4.mp4", "caption": "41 seconds on the test bench: reading Sample Doc.pdf and turning pages, the three looks on the eye, the tools menu, and a highlight with undo and redo.", "version": "0.46.4", "captured": "Dec 23, 2026" },
  "note": "Android captures from the test bench (Fold-sized screen, open). Every document shown is a made-up demo file."
 }

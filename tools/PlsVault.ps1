@@ -73,6 +73,34 @@ function Write-PlsVault([string]$RepoPath, $Vault) {
   $dir = Join-Path $RepoPath 'vault'; New-Item -ItemType Directory -Force $dir | Out-Null
   [IO.File]::WriteAllText((Join-Path $dir 'vault.json'), ($Vault | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding $false))
 }
+# vault/latest.json: the same sealed list, cut down to the newest build of each app and platform that can be downloaded
+# (2026-12-23: every app downloaded all 8 MB of vault.json for one update check). Same shape, same sign-ins, same field
+# names, so an app reads either file with the same code. Apps read this one first and vault.json when it isn't there,
+# so an old copy is worse than none: if it can't be written, it is taken away.
+function Get-PlsLatest($Manifest) {
+  $products = @(foreach ($p in @($Manifest.products | Where-Object { $_ })) {
+    $seen = @{}
+    $newest = @(foreach ($d in @($p.downloads | Where-Object { $_ -and $_.b })) {   # newest first already; no .b = history only
+      if ($seen["$($d.platform)"]) { continue }
+      $seen["$($d.platform)"] = $true
+      $d | Select-Object * -ExcludeProperty meta
+    })
+    if ($newest.Count) { [pscustomobject]@{ id = $p.id; name = $p.name; downloads = $newest } }
+  })
+  return [pscustomobject]@{ v = 2; updated = $Manifest.updated; products = $products }
+}
+function Write-PlsLatest([string]$RepoPath, $Vault, [byte[]]$MK, $Manifest) {
+  $p = Join-Path $RepoPath 'vault\latest.json'
+  try {
+    $small = [pscustomobject]@{ v = $Vault.v; iter = $Vault.iter; users = $Vault.users; manifest = '' }
+    Set-PlsManifest $small $MK (Get-PlsLatest $Manifest)
+    [IO.File]::WriteAllText($p, ($small | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding $false))
+    return $true
+  } catch {
+    Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue
+    return $false
+  }
+}
 function Get-PlsManifest($Vault, [byte[]]$MK) {
   $bytes = Unprotect-PlsBytes $MK ([Convert]::FromBase64String($Vault.manifest))
   return ([Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json)

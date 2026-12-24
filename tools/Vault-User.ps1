@@ -51,7 +51,7 @@ try {
       return
     }
     $mk = Get-PlsMasterKey $KeyPath
-    $null = Get-PlsManifest $vault $mk   # proves this key belongs to this vault before touching users
+    $man = Get-PlsManifest $vault $mk   # proves this key belongs to this vault before touching users
     $id = Get-PlsUserId $Name
     if ($Remove) {
       if (-not $vault.users.PSObject.Properties[$id]) { throw "No sign-in named '$Name'." }
@@ -75,10 +75,11 @@ try {
       $msg = 'Update vault sign-ins'
     }
     Write-PlsVault $RepoPath $vault
+    $null = Write-PlsLatest $RepoPath $vault $mk $man   # the small list carries the same sign-ins
   }
 
   if (-not $NoPush) {
-    git add vault/vault.json | Out-Null; git commit -m $msg | Out-Null; git push | Out-Null
+    git add -A -- vault | Out-Null; git commit -m $msg | Out-Null; git push | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'git push failed.' }
     Say 'Saved. The site picks it up in about a minute.'
   }
