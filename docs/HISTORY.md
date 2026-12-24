@@ -80,3 +80,6 @@ puts all of it live together. The old layout stays underneath, so taking the lay
 An hour after the new look went live, the owner saw it: "woah bro wt FUCK happened to my asus style?" Then: "i want the asus style, but the pulse visual language" and "the art of the new is good, just not the layout".
 Decided: the layout is the ASUS one he had, untouched. The Pulse language is what goes on it: the steel pieces, red and black, cut corners, the lettering, the eye. The home page HQ had rebuilt as a slideshow with
 mixed cards was the mistake; the art stayed. (v0.17.0)
+
+## 2026-12-23, 10:31 PM CT: thinner letters
+Looking at the page with his layout back: "def thinner fonts". Decided: our own Pulse Armor in its Thin cut for headings and names, regular weight for everything that was bold. The PULSE logo stays as it is. (v0.17.1)

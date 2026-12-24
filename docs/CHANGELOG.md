@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.17.1 — 2026-12-23 — thinner letters
+- Owner, 10:31 PM CT, looking at v0.17.0: "def thinner fonts".
+- Headings and product names use the Thin cut of our own Pulse Armor. The menu, buttons, links and small headings went from bold to regular. Only the PULSE logo stays heavy.
+- The Thin cut's dash was as heavy and as wide as the bold one; the site's copy has a short, thin dash. Curly quotes are in it too.
+- Checked: 20 pages at six sizes, the header at every width, the three looks, and every control. Not seen on a real Fold.
+
 ## v0.17.0 — 2026-12-23 — the ASUS layout is back, with the new art on it
 - Owner, 9:53 and 9:54 PM CT: "what happened to my asus style?" / "i want the asus style, but the pulse visual language" / "the art of the new is good, just not the layout".
 - **Home** is the two-column wall of big product tiles again, exactly as it was before v0.15.0. The slideshow, the icon row and the mixed card sizes are gone. Each tile holds its
