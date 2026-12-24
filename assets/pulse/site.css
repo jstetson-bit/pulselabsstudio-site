@@ -1,0 +1,78 @@
+/* Pulse Labs Studio: the products' own look on the ASUS layout. Loads after /assets/asus/studio.css.
+   studio.css owns every size, grid and position. This file only dresses them: color, steel edges, corners cut at 45 degrees (HR-PILL), the lettering, the eye.
+   Owner, 2026-12-23 9:54 PM CT: "i want the asus style, but the pulse visual language" / "the art of the new is good, just not the layout".
+   So: nothing here moves or resizes a part of the page. Three looks (HR-INVERT): red, white and blue, black and white. */
+@font-face{font-family:"Pulse Armor";src:url(PulseArmor-Thin.woff2?v=0172) format("woff2");font-weight:100;font-display:swap}
+@font-face{font-family:"Pulse Armor";src:url(PulseArmor-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Pulse Text";src:url(PulseText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pulse Text";src:url(PulseText-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root:root:root{color-scheme:dark;--paper:#0a0a0c;--ink:#fff;--soft:#151518;--muted:#e4e6ea;--line:#2a2c30;--accent:#e0141e;--hot:#ff4a52;--deep:#860910;--iron-a:#202024;--iron-b:#141416;--edge-a:#6d7178;--edge-b:#2a2c30;--well:radial-gradient(ellipse at 50% 128%,#6d0a11 0,#260508 40%,#0a0a0b 76%);--art:none}
+:root:root:root[data-look=blue]{color-scheme:light;--paper:#fff;--ink:#05070b;--soft:#eef2f7;--muted:#20262f;--line:#c9d1dc;--accent:#0b5cff;--hot:#3f86ff;--deep:#06379b;--iron-a:#fff;--iron-b:#e3e8ef;--edge-a:#aab3c0;--edge-b:#c9d1dc;--well:radial-gradient(ellipse at 50% 128%,#8db4ff 0,#dce7fb 42%,#f4f7fb 76%);--art:hue-rotate(222deg) saturate(1.25)}
+:root:root:root[data-look=bw]{--accent:#fff;--hot:#fff;--deep:#c9ccd1;--well:linear-gradient(#17181a,#0a0a0b);--art:grayscale(1) contrast(1.05)}
+body{font-family:"Pulse Text","Noto Sans",Inter,system-ui,sans-serif;background:var(--paper)}
+/* thin letters everywhere (owner, 2026-12-23: "def thinner fonts"): headings in the Thin cut of Pulse Armor, everything else in the regular weight.
+   Only the PULSE logo stays heavy. */
+h1,h2,h3,h4,.prodname{font-family:"Pulse Armor","Pulse Text",sans-serif;font-weight:100;letter-spacing:-.004em!important;word-spacing:.09em}
+.caplist h3,.speclist h3,.entry h3,.foot h3{font-family:"Pulse Text","Noto Sans",sans-serif;font-weight:400;letter-spacing:0!important;word-spacing:0}
+.wordmark small,.navs a,.actions a,.actions button,.mobile-nav a,.mobile-nav button,.compact-platforms a,.righttabs a[aria-current=page],.righttabs a[aria-current=location],.eyebrow,.tagline,.smalltype,.slidekey,.status.live,.button,.txtlink,summary,.specgrid dt,.routegrid .entry a,.key-style-grid figcaption{font-weight:400}
+:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+.txtlink{text-decoration-color:var(--accent);text-decoration-thickness:2px}
+/* the cut: --c is its size */
+.screen-plate,.screen-plate::before,.stage,.stage::before,.card,.card::before,.platform-tile,.campaign,.game-cover,.serve,.button,.button::before,.chip,.field,.storebadge,.storebadge::before,.thumb,.photo-btn,.key-style-grid figure,.gallery figure>.capture-open,.game-mini,dialog,dialog .dialog-body,.buy button,.buy button::before,#popLog button[type=submit],#pdBuy button{border-radius:0!important;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+
+/* header: the same bar, our lettering and our eye */
+.site-head,.product-band{background:var(--paper)}
+.wave{color:var(--accent)}
+.wordmark strong{font:900 1.42rem/.95 "Pulse Armor",sans-serif;letter-spacing:0}
+.actions .desktop-theme{font-size:0;line-height:0}.desktop-theme::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M2 14C6 7.4 10 5 14 5s8 2.4 12 9c-4 6.6-8 9-12 9S6 20.6 2 14Z'/%3E%3Ccircle cx='14' cy='14' r='5.4'/%3E%3Cpath d='M14 8.6a5.4 5.4 0 0 1 0 10.8Z' fill='%23000' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M2 14C6 7.4 10 5 14 5s8 2.4 12 9c-4 6.6-8 9-12 9S6 20.6 2 14Z'/%3E%3Ccircle cx='14' cy='14' r='5.4'/%3E%3Cpath d='M14 8.6a5.4 5.4 0 0 1 0 10.8Z' fill='%23000' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.actions a.inline{flex-wrap:nowrap;white-space:nowrap;gap:8px}
+@media(max-width:850px){.desktop-theme{display:inline-flex}}
+/* a hazard mark for the short red line in front of a label */
+.eyebrow:before{height:9px;background:repeating-linear-gradient(115deg,var(--accent) 0 4px,transparent 4px 8px)}
+
+/* our letters run wider than the layout's own, so the product name is a touch smaller and keeps its place */
+.product-top h1{font-size:clamp(2.05rem,3.95vw,4.3rem)}@media(min-width:681px) and (max-width:850px){.product-top h1{font-size:1.8rem}}
+
+/* buttons */
+.button,.storebadge,.buy button,#popLog button[type=submit],#pdBuy button{--c:6px;position:relative;isolation:isolate;border:0!important;background:var(--hot)!important;color:#fff!important;transition:none}
+.button::before,.storebadge::before,.buy button::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--accent) 94%,#000),var(--deep));box-shadow:inset 0 1px 0 #ffffff33}
+.button:hover,.storebadge:hover{transform:none}.button:hover::before,.storebadge:hover::before{filter:brightness(1.22)}
+.button.outline::before{background:linear-gradient(var(--iron-a),var(--iron-b))}.button.outline{color:var(--ink)!important;background:var(--accent)!important}
+[data-look=bw] .button:not(.outline),[data-look=bw] .storebadge{color:#000!important}
+.storebadges{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 2px}.storebadge{margin:0!important;display:inline-flex!important;align-items:center;min-height:42px;padding:10px 21px!important;font-size:.9rem!important;line-height:1.36}
+.chip{--c:6px;border:0;background:var(--iron-a)}.chip[aria-pressed=true]{background:var(--accent);color:#fff}[data-look=bw] .chip[aria-pressed=true]{color:#000}
+.field{--c:6px;border:0;box-shadow:inset 0 0 0 1px var(--edge-a)}
+
+/* plates: a steel edge, red corners, a red glow on the floor under a screen */
+.screen-plate,.stage{--c:20px;background:linear-gradient(225deg,var(--accent) 0 calc(var(--c)*.7071 + 3px),transparent 0),linear-gradient(45deg,var(--accent) 0 calc(var(--c)*.7071 + 3px),transparent 0),linear-gradient(var(--edge-a),var(--edge-b))!important;border:0;position:relative;isolation:isolate}
+.screen-plate::before,.stage::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--well)}
+.screen-plate img,.capture-open img{filter:drop-shadow(0 12px 20px #000a)}
+.product-lead-art>.art-caption,.keyboard-swatch-row{color:var(--muted)}
+/* the steel piece fills its plate */
+.steel-art.steel-art.steel-art{padding:1.5px;grid-template:minmax(0,1fr)/minmax(0,1fr)}.steel-art img{object-fit:cover;filter:var(--art);clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.showcase-tile:hover .steel-art,.card:hover .steel-art{background:linear-gradient(var(--hot),var(--accent))!important}.showcase-tile:hover .steel-art img,.card:hover .steel-art img{filter:var(--art) brightness(1.16)}
+:root[data-look=blue] .steel-art img.keys{content:url(tile-keyboard-ice.webp);filter:none}
+.card{--c:14px;border:0;background:linear-gradient(225deg,var(--accent) 0 calc(var(--c)*.7071 + 3px),transparent 0),linear-gradient(45deg,var(--accent) 0 calc(var(--c)*.7071 + 3px),transparent 0),linear-gradient(var(--edge-a),var(--edge-b));position:relative;isolation:isolate}
+.card::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:linear-gradient(var(--iron-a),var(--iron-b))}
+.card:hover,.card:focus-within{background:linear-gradient(var(--hot),var(--accent))}
+.card .screen-plate,.card-art{clip-path:none;background:var(--well)!important}.card .screen-plate::before{display:none}
+.card .catalog-plate.steel-art{height:auto;aspect-ratio:1100/690;padding:0;margin:1.5px 1.5px 0}.card .steel-art img{clip-path:none}
+.card h2 a,.card h3 a{text-decoration:none}.card h2 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}.card h2{margin:6px 0 8px}
+.card-body .storebadges,.card-body>.txtlink{order:2;margin:auto 0 0}.card-body .storebadges+*~.txtlink{margin-top:12px}.card-body .status{order:3}.card-body .buy{order:4}.card-body:has(.storebadges) .status{display:none}
+.platform-tile{--c:16px;border:0;background:linear-gradient(var(--iron-a),var(--iron-b))}.phone .platform-art,.browser .platform-art,.desktop .platform-art{background:var(--well)}
+.campaign,.game-cover,.serve{--c:20px}.serve{background:linear-gradient(var(--iron-a),var(--iron-b))}
+.thumb,.photo-btn,.key-style-grid figure{--c:10px;border:0;background:var(--well)}
+.gallery figure>.capture-open{--c:12px;border:0;background:linear-gradient(var(--edge-a),var(--edge-b));padding:8px;position:relative;isolation:isolate}.gallery figure>.capture-open::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--well);clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)}.gallery figure>.capture-open:hover{background:linear-gradient(var(--hot),var(--accent))}
+
+.dark-block{background:var(--soft);color:var(--ink)}.dark-block p,.dark-block .eyebrow{color:var(--ink)}.compare{--c:16px;border:0;border-radius:0;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}.compare .handle{border-left:4px solid #e0141e;margin-left:-2px;filter:drop-shadow(0 0 7px #e0141e)}.compare .handle:after{content:"";left:-32px;margin-top:-31px;width:62px;height:62px;border-radius:0;background:url(mini-night-mode.webp) center/45px no-repeat #000;clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%)}.compare-legend{color:var(--ink);font-size:.95rem}
+summary{list-style:none;display:flex;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:12px;height:12px;flex:none;background:var(--accent);clip-path:polygon(0 0,100% 50%,0 100%)}details[open]>summary::before{transform:rotate(90deg)}
+
+/* dialogs and footer */
+dialog{--c:20px;border:0;padding:1.5px;background:linear-gradient(var(--hot),var(--accent));box-shadow:none}dialog::backdrop{background:#000c}dialog .dialog-body{--c:19px;background:linear-gradient(var(--iron-a),var(--iron-b))}
+#popLog{background:linear-gradient(var(--iron-a),var(--iron-b))}
+.foot{background:var(--soft);color:var(--ink);border-top:2px solid var(--accent)}.foot p,.foot nav a,.foot nav button,.foot-end{color:var(--muted)}.foot-end{border-color:var(--line)}.footbrand .wave{color:var(--accent)}
+
+/* narrow windows with the full menu: nothing hangs over the edge */
+@media(max-width:1300px){.actions .search-label,.actions .account-label{display:none}}
+@media(min-width:851px) and (max-width:1000px){.head-in{gap:16px}.navs{gap:14px}.navs a{font-size:.84rem}.actions{gap:4px}.actions .divider{display:none}}

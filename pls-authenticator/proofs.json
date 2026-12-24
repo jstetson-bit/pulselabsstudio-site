@@ -12,11 +12,11 @@
    "text": "Your sign-in codes and your passwords live in one encrypted vault on this device. No account, no cloud, no subscription.",
    "proofs": [
     {
-     "file": "proofs/one-vault-v1.4.1.png",
+     "file": "proofs/one-vault-v2.0.0.png",
      "kind": "image",
      "caption": "First screen: codes free forever, passwords, offline",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -26,18 +26,18 @@
    "text": "Pick a master password, confirm it, keep the recovery key, prove you kept it, and finish.",
    "proofs": [
     {
-     "file": "proofs/create-1-v1.4.1.png",
+     "file": "proofs/create-1-v2.0.0.png",
      "kind": "image",
      "caption": "Step 1: create the master password",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/create-2-v1.4.1.png",
+     "file": "proofs/create-2-v2.0.0.png",
      "kind": "image",
      "caption": "Step 2: type it again",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -47,25 +47,25 @@
    "text": "A recovery key is the only other way in. Save it to Downloads, as a PDF, or print it, then type a row back to prove you kept a copy.",
    "proofs": [
     {
-     "file": "proofs/recovery-key-1-v1.4.1.png",
+     "file": "proofs/recovery-key-1-v2.0.0.png",
      "kind": "image",
      "caption": "The recovery key (demo vault)",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/recovery-key-2-v1.4.1.png",
+     "file": "proofs/recovery-key-2-v2.0.0.png",
      "kind": "image",
      "caption": "Type the row back to prove your copy",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/recovery-key-3-v1.4.1.png",
+     "file": "proofs/recovery-key-3-v2.0.0.png",
      "kind": "image",
      "caption": "No back door: nobody can reset it for you",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -75,25 +75,25 @@
    "text": "Open the vault with your master password, or with your fingerprint once it is turned on. A wrong password is refused.",
    "proofs": [
     {
-     "file": "proofs/unlock-1-v1.4.1.png",
+     "file": "proofs/unlock-1-v2.0.0.png",
      "kind": "image",
      "caption": "Unlock with the master password",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/unlock-2-v1.4.1.png",
+     "file": "proofs/unlock-2-v2.0.0.png",
      "kind": "image",
      "caption": "Unlock with your fingerprint",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/unlock-3-v1.4.1.png",
+     "file": "proofs/unlock-3-v2.0.0.png",
      "kind": "image",
      "caption": "Wrong password: refused",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -103,11 +103,11 @@
    "text": "Codes, passwords, quick actions (scan, type a key, add a password, back up) and search on one screen.",
    "proofs": [
     {
-     "file": "proofs/home-v1.4.1.png",
+     "file": "proofs/home-v2.0.0.png",
      "kind": "image",
      "caption": "Home with 3 demo codes and 3 demo passwords",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -117,25 +117,25 @@
    "text": "Time-based (TOTP) and counter (HOTP) codes with a countdown ring, 6 or 8 digits.",
    "proofs": [
     {
-     "file": "proofs/codes-1-v1.4.1.png",
+     "file": "proofs/codes-1-v2.0.0.png",
      "kind": "image",
      "caption": "Three demo accounts with live codes",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/codes-2-v1.4.1.png",
+     "file": "proofs/codes-2-v2.0.0.png",
      "kind": "image",
      "caption": "Code detail with countdown",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/codes-3-v1.4.1.png",
+     "file": "proofs/codes-3-v2.0.0.png",
      "kind": "image",
      "caption": "Counter (HOTP) code",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
      "file": "proofs/codes-bench-v1.4.1.png",
@@ -152,11 +152,11 @@
    "text": "One tap copies the code so you can paste it into the sign-in page.",
    "proofs": [
     {
-     "file": "proofs/copy-v1.4.1.png",
+     "file": "proofs/copy-v2.0.0.png",
      "kind": "image",
      "caption": "Copied banner",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -166,32 +166,32 @@
    "text": "Scan the QR code a site shows you, or type the setup key when there is no QR.",
    "proofs": [
     {
-     "file": "proofs/add-scan-1-v1.4.1.png",
+     "file": "proofs/add-scan-1-v2.0.0.png",
      "kind": "image",
      "caption": "Add an account: scan or type",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/add-scan-2-v1.4.1.png",
+     "file": "proofs/add-scan-2-v2.0.0.png",
      "kind": "image",
      "caption": "QR camera",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/add-scan-3-v1.4.1.png",
+     "file": "proofs/add-scan-3-v2.0.0.png",
      "kind": "image",
      "caption": "Scanned: check and save",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/add-scan-4-v1.4.1.png",
+     "file": "proofs/add-scan-4-v2.0.0.png",
      "kind": "image",
      "caption": "Type a setup key",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -201,18 +201,18 @@
    "text": "Rename an account or remove it, with a clear confirm before anything is deleted.",
    "proofs": [
     {
-     "file": "proofs/edit-delete-1-v1.4.1.png",
+     "file": "proofs/edit-delete-1-v2.0.0.png",
      "kind": "image",
      "caption": "Edit an account",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/edit-delete-2-v1.4.1.png",
+     "file": "proofs/edit-delete-2-v2.0.0.png",
      "kind": "image",
      "caption": "Delete asks first",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -222,11 +222,11 @@
    "text": "Find any code or password by name.",
    "proofs": [
     {
-     "file": "proofs/search-v1.4.1.png",
+     "file": "proofs/search-v2.0.0.png",
      "kind": "image",
      "caption": "Search codes and passwords",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -236,25 +236,25 @@
    "text": "Save sign-ins (site, username, password, notes); passwords stay hidden until you ask.",
    "proofs": [
     {
-     "file": "proofs/passwords-1-v1.4.1.png",
+     "file": "proofs/passwords-1-v2.0.0.png",
      "kind": "image",
      "caption": "Three demo passwords",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/passwords-2-v1.4.1.png",
+     "file": "proofs/passwords-2-v2.0.0.png",
      "kind": "image",
      "caption": "Password detail",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/passwords-3-v1.4.1.png",
+     "file": "proofs/passwords-3-v2.0.0.png",
      "kind": "image",
      "caption": "Add a password",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -264,11 +264,11 @@
    "text": "Make a strong password with the length and characters you choose, with a strength meter.",
    "proofs": [
     {
-     "file": "proofs/generator-v1.4.1.png",
+     "file": "proofs/generator-v2.0.0.png",
      "kind": "image",
      "caption": "Password generator",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -278,18 +278,18 @@
    "text": "Codes are free forever. Passwords are a one-time $10 unlock through Google Play, checked once and never again.",
    "proofs": [
     {
-     "file": "proofs/unlock-passwords-1-v1.4.1.png",
+     "file": "proofs/unlock-passwords-1-v2.0.0.png",
      "kind": "image",
      "caption": "Passwords before the unlock",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/unlock-passwords-2-v1.4.1.png",
+     "file": "proofs/unlock-passwords-2-v2.0.0.png",
      "kind": "image",
      "caption": "The one-time unlock screen",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -299,32 +299,32 @@
    "text": "Export one encrypted backup file, import it, or restore a vault on a new phone with your password or recovery key.",
    "proofs": [
     {
-     "file": "proofs/backup-1-v1.4.1.png",
+     "file": "proofs/backup-1-v2.0.0.png",
      "kind": "image",
      "caption": "Export an encrypted backup",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/backup-2-v1.4.1.png",
+     "file": "proofs/backup-2-v2.0.0.png",
      "kind": "image",
      "caption": "Import a backup",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/backup-3-v1.4.1.png",
+     "file": "proofs/backup-3-v2.0.0.png",
      "kind": "image",
      "caption": "Restore a vault",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/backup-4-v1.4.1.png",
+     "file": "proofs/backup-4-v2.0.0.png",
      "kind": "image",
      "caption": "A wrong key is refused",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -334,11 +334,11 @@
    "text": "Change the master password any time; the vault is locked again under the new one.",
    "proofs": [
     {
-     "file": "proofs/change-password-v1.4.1.png",
+     "file": "proofs/change-password-v2.0.0.png",
      "kind": "image",
      "caption": "Change master password",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -348,67 +348,67 @@
    "text": "Choose when the vault locks itself, turn fingerprint unlock on or off, and hide codes until tapped.",
    "proofs": [
     {
-     "file": "proofs/security-settings-1-v1.4.1.png",
+     "file": "proofs/security-settings-1-v2.0.0.png",
      "kind": "image",
      "caption": "Settings",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/security-settings-2-v1.4.1.png",
+     "file": "proofs/security-settings-2-v2.0.0.png",
      "kind": "image",
      "caption": "Auto-lock timer",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/security-settings-3-v1.4.1.png",
+     "file": "proofs/security-settings-3-v2.0.0.png",
      "kind": "image",
      "caption": "Fingerprint unlock",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/security-settings-4-v1.4.1.png",
+     "file": "proofs/security-settings-4-v2.0.0.png",
      "kind": "image",
      "caption": "Hide codes",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/security-settings-5-v1.4.1.png",
+     "file": "proofs/security-settings-5-v2.0.0.png",
      "kind": "image",
      "caption": "Codes hidden until tapped",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
   {
    "id": "looks",
-   "title": "Pulse dark, Light, or follow the phone",
+   "title": "Three looks, or follow the phone",
    "text": "Choose the look on first start and switch any time with the eye button; text size on the Display screen.",
    "proofs": [
     {
-     "file": "proofs/looks-1-v1.4.1.png",
+     "file": "proofs/looks-1-v2.0.0.png",
      "kind": "image",
      "caption": "Choose your look",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/looks-2-v1.4.1.png",
+     "file": "proofs/looks-2-v2.0.0.png",
      "kind": "image",
-     "caption": "Light look",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "caption": "White & blue look",
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/looks-3-v1.4.1.png",
+     "file": "proofs/looks-3-v2.0.0.png",
      "kind": "image",
      "caption": "Display and text size",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -418,11 +418,11 @@
    "text": "A step-by-step manual with Show me buttons that take you to the real screen.",
    "proofs": [
     {
-     "file": "proofs/manual-v1.4.1.png",
+     "file": "proofs/manual-v2.0.0.png",
      "kind": "image",
      "caption": "The manual",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -432,18 +432,18 @@
    "text": "Write what happened; your own email app opens addressed to support, and you review it before sending. Vault contents are never included.",
    "proofs": [
     {
-     "file": "proofs/report-1-v1.4.1.png",
+     "file": "proofs/report-1-v2.0.0.png",
      "kind": "image",
      "caption": "Report a Problem",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/report-2-v1.4.1.png",
+     "file": "proofs/report-2-v2.0.0.png",
      "kind": "image",
      "caption": "After the email app opens",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -453,18 +453,18 @@
    "text": "Version, what changed, and the facts about how the vault protects you.",
    "proofs": [
     {
-     "file": "proofs/about-1-v1.4.1.png",
+     "file": "proofs/about-1-v2.0.0.png",
      "kind": "image",
      "caption": "About",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     },
     {
-     "file": "proofs/about-2-v1.4.1.png",
+     "file": "proofs/about-2-v2.0.0.png",
      "kind": "image",
      "caption": "What's new",
-     "version": "1.4.1",
-     "captured": "Nov 19, 2026"
+     "version": "2.0.0",
+     "captured": "Dec 22, 2026"
     }
    ]
   },
@@ -488,5 +488,5 @@
   "captured": "Nov 19, 2026"
  },
  "note": "Pictures: the app's own screen check (build b26, v1.4.1) with demo accounts only (example.test). Demo clip and the bench code picture: Fold (open) bench profile, Android 15 emulator, a throwaway demo vault. No real accounts anywhere.",
- "hero": "proofs/codes-1-v1.4.1.png"
+ "hero": "proofs/codes-1-v2.0.0.png"
 }

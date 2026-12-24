@@ -1,5 +1,72 @@
 # Changelog
 
+## v0.17.3 — 2026-12-24 — true words about messages, backup and scanning
+- Owner, 9:05 AM CT: "Put the corrected Clock HUD privacy page on the website" / "say you set the scan corners yourself until the new corner finder is out" / website 161, 168 and 171.
+- **PLS Clock HUD's privacy pages** said notification content is never stored. The app keeps the newest messages (up to 12 per account) on the phone for its mail and messages card, and
+  Android's own backup can copy them in versions up to 2.18.22. Both pages say so now (171). **PLS Radar's** page got the Android backup part it was missing. New effective date on all three.
+- **PLS PDF:** the scan text says you drag the four corners yourself. It goes back to "finds the corners" with 0.46.6. The list of its pictures is complete (161).
+- **Pulse 128:** two Windows pictures from 0.46.0, with a made-up PC name (168).
+
+## v0.17.2 — 2026-12-23 — every thin letter the same weight
+- In the Thin cut of Pulse Armor the k, a, r, J, Q and 1 were a third heavier than the letters beside them (Clock, Darkmode, Keyboard, Labs). Redrawn to match, in the site's copy of the font.
+
+## v0.17.1 — 2026-12-23 — thinner letters
+- Owner, 10:31 PM CT, looking at v0.17.0: "def thinner fonts".
+- Headings and product names use the Thin cut of our own Pulse Armor. The menu, buttons, links and small headings went from bold to regular. Only the PULSE logo stays heavy.
+- The Thin cut's dash was as heavy and as wide as the bold one; the site's copy has a short, thin dash. Curly quotes are in it too.
+- Checked: 20 pages at six sizes, the header at every width, the three looks, and every control. Not seen on a real Fold.
+
+## v0.17.0 — 2026-12-23 — the ASUS layout is back, with the new art on it
+- Owner, 9:53 and 9:54 PM CT: "what happened to my asus style?" / "i want the asus style, but the pulse visual language" / "the art of the new is good, just not the layout".
+- **Home** is the two-column wall of big product tiles again, exactly as it was before v0.15.0. The slideshow, the icon row and the mixed card sizes are gone. Each tile holds its
+  product's steel piece. PLS Radar and Pulse QR have a tile too, and every tile says truly where to get it.
+- **Product pages** open with the picture on the left and the words, the three points and the button on the right again. The bands, column widths, letter sizes and spacing are the original ones.
+- **The rule from here on:** `assets/asus/studio.css` owns every size, grid and position. `assets/pulse/site.css` only dresses it: color, steel edges, cut corners, lettering, the eye.
+- Takes in pull request 163 (privacy pages that match the apps, dead links, new pictures for PLS PDF and PLS Authenticator).
+- Checked: 20 pages at six sizes from a folded Fold to a PC, the header every 20 pixels from 340 to 1680, 333 inside links, all three looks. Not seen on a real Fold.
+
+## v0.16.1 — 2026-12-23 — new pictures, true privacy pages, no dead links
+- **PLS Authenticator** has 45 pictures from 2.0.0; **PLS PDF** has 23 pictures and its clip from 0.46.4 (pull requests 158 and 161).
+- **Privacy pages match what the apps do** (159 and 160). Both had rewritten the PLS Clock HUD, PLS PDF and PLS Radar pages; each is one text now, checked
+  in the code. PLS Radar names every address it talks to, Drive mode, the alert checks while it is closed, and what a problem report holds.
+- **Dead links:** forwarding pages for `/plsmark/` and `/pls-radar/`, the addresses Google Play shows, and nine product links that went nowhere (159).
+- **A small update list** (`vault/latest.json`) beside the full one, so "Check for updates" no longer needs 8 MB (157).
+
+## v0.16.1 — 2026-12-23 — first fixes after going live
+- **Products:** an app with a Google Play or Chrome button no longer says "Coming soon" under it, and no card says it twice. It only showed on the live site,
+  where the price list loads; the check now runs the page with a price list.
+- **Home:** the old headline leaves at once when the show moves on, so two headlines never sit on top of each other. The steel still cross-fades.
+- **Header:** nothing hangs over the edge at 860 to 960 or around 1300 pixels wide (found by Gundam). Checked every 20 pixels from 340 to 1680.
+- The last half circles are gone from the pages' code; the button was already drawn as the eye.
+
+## v0.16.0 — 2026-12-23 — every product page in Pulse's own language
+- **All 16 product pages, Products, Games and Support** wear the look of the new home page: one layer (`assets/pulse/site.css`, `look.js`) on top of
+  the pages as they were. Each product stands on the stage as its own steel piece from the approved set (art/icons-v3-insides): the vault, the moon,
+  the 128 chip, the zipper, the clock, the wire cube. Keyboard Studio has its Mecha keys, PLS Notify its map, and File Explorer the steel folder with
+  its file kinds coming out of it. The heartbeat runs along the floor and lights the piece when it hits.
+- **PLS File Explorer shows File Explorer 0.18.0** for Windows, nine new screens in place of 0.9.0 (owner, 9:44 AM CT: "expolorer doesnt even LOOK
+  like this"). Shot on the farm; also on PLS Zip's page (this takes in pull request 156).
+- **Where to get it is true again.** PLS PDF, PLS Authenticator, Pulse Meds, PLS Fill & Sign and PlsMark have their Google Play button; they said
+  "Coming soon" or "In development". Same on Products, which also gets PLS Radar. `store-links.json` has the Play link of all eight live apps.
+- **The names the stores use:** PlsMark (was PulseMark here), Pulse Sound (was PLS Sound), PLS Clock HUD, Pulse CAD.
+- The eye shows an eye, half black and half white, and goes through the three looks; the choice stays from page to page, home page included.
+- Checked: 20 pages at six sizes from a folded Fold to a PC, 333 links inside the site, none broken; eye, search, picture viewer, filters and phone
+  menu work. Not seen on a real Fold.
+- Not touched: Pulse QR's page (new this morning, in its own style), downloads, account, bag, the policies.
+- Still old on the other product pages: most of the screenshots (the farm keeps a list, oldest first).
+
+## v0.15.0 — 2026-12-23 — the home page in Pulse's own language
+- **New home page.** Steel product art under red light, a heartbeat line that lights each product when it hits, a character-select row of icons
+  (1P cursor), cut-corner plates (HR-PILL), our own Pulse Armor font, and three looks on the eye: black and red, white and blue (with the real
+  Mecha Ice keys), black and white. The moon, the vault, the QR tile and the alert map are the owner's approved art; the other banners are built
+  from the approved steel set (art/icons-v3-insides).
+- **Every app that's live on Google Play has its button.** The old page said "Coming soon" on PLS PDF, PLS Authenticator and Pulse Meds, "In
+  development" on PLS Fill & Sign, and didn't show PLS Radar at all. All five are live.
+- **Current screens** from the store kits in place of old builds (File Explorer's picture was build 8 of 2026-11-21).
+- Pulse Darkmode: drag the moon across a page to see it bright and dark. File Explorer: a real clip of the F-14 turning.
+- Light: 1.5 MB with every picture, no libraries; the animation stops off screen, in a hidden tab and for people who ask for less motion.
+- The tester login box, account, bag, products, games and support links work as before.
+
 ## 2026-12-17 — Pulse QR
 - New product page `/pulse-qr/` (six capabilities, free + Pro $9.99 once, the Pulse promise), `/pulse-qr/privacy.html` (the Play listing's privacy URL: only a single link leaves the phone, only on the user's tap) and `proofs.json`; card on Products. Owner kickoff 2026-12-16 "kick off Pulse QR"; free/Pro split owner 2026-12-17 10:33.
 

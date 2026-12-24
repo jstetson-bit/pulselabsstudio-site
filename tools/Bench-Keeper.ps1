@@ -1,13 +1,30 @@
-﻿# Pulse Bench Keeper v3 (HQ, 2026-11-20; v3 2026-12-01). Runs every minute (scheduled task "Pulse Bench Keeper"). No tokens.
+﻿# Pulse Bench Keeper v5 (HQ, 2026-11-20; v5 2026-12-24). Runs every minute (scheduled task "Pulse Bench Keeper"). No tokens.
 # v1 only restarted the bench when the emulator wasn't running. v2 also restarts it when it is running but FROZEN:
 # it asks the emulator "are you booted?" (adb, 15 s limit); 5 failed checks in a row (about 5 minutes) = frozen -> kill + restart.
 # A freshly started bench gets 6 minutes to boot before it is checked. Pause file: <kit>\keeper-pause.
 $kit = @('C:\PulseBench', "$env:LOCALAPPDATA\PulseBench") | Where-Object { Test-Path "$_\Start-Bench.ps1" } | Select-Object -First 1
-if (-not $kit -or (Test-Path "$kit\keeper-pause")) { exit }
+if (-not $kit) { exit }
 $log = "$kit\keeper.log"; $strikes = "$kit\keeper-strikes.txt"; $started = "$kit\keeper-started.txt"
-function Say($m) { "$(Get-Date -f s) $m" | Add-Content $log }
+# v5: the keeper can't hang and can't be locked out. On one machine a run of December 20 started adb's server, which kept the keeper's log open; the run
+# waited for it for ever, and every run after it found the log locked and started nothing, for four days. Now the start script gets an output file of
+# its own and a time limit, and a locked log is no reason to stop.
+function Say($m) { $l = "$(Get-Date -f s) $m"; try { Add-Content $log $l -ErrorAction Stop } catch { Add-Content "$kit\keeper-2.log" $l -ErrorAction SilentlyContinue } }
+# v4: a script that pauses the keeper writes "<name> <its process number> <time>" in the file and takes the file away when it is finished. A
+# script that was ended from outside never gets there, and the phone stayed off for the rest of the night. A pause with no number in it was
+# made by hand and stays until a hand takes it away.
+$pause = "$kit\keeper-pause"
+if (Test-Path $pause) {
+  $who = "$(Get-Content $pause -Raw)".Trim(); $id = [regex]::Match($who, '^\S+ (\d+)(\s|$)').Groups[1].Value
+  $p = $(if ($id) { Get-Process -Id ([int]$id) -ErrorAction SilentlyContinue })
+  if (-not $id -or ($p -and $p.ProcessName -match 'powershell|pwsh')) { exit }
+  Move-Item -LiteralPath $pause -Destination "$kit\keeper-pause.left-behind" -Force
+  Say "awake again: the pause of '$who' was left behind, its script is gone"
+}
 function StartBench { Say 'starting bench'; Set-Content $started (Get-Date -f o); Remove-Item $strikes -ErrorAction SilentlyContinue
-  & powershell -NoProfile -ExecutionPolicy Bypass -File "$kit\Start-Bench.ps1" *>> $log }
+  $o = Join-Path $env:TEMP "keeper-start-$PID.txt"
+  $p = Start-Process $env:ComSpec -ArgumentList "/d /s /c `"powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$kit\Start-Bench.ps1`" > `"$o`" 2>&1`"" -WindowStyle Hidden -PassThru
+  if ($p.WaitForExit(360000)) { Get-Content $o -ErrorAction SilentlyContinue | Where-Object { "$_".Trim() } | ForEach-Object { Say "  $_" } } else { Say 'the start script is still busy after 6 minutes; left to itself' }
+  Remove-Item $o -ErrorAction SilentlyContinue }
 # v3 (2026-12-01): the keeper watches ONLY its own phone (the pls-bench AVD on emulator-5554). v2 asked `adb shell` with no
 # device named; with a second phone attached adb answered "more than one device", the keeper counted that as frozen and
 # killed every emulator on the machine (RT0, 15:19 CT, a test phone mid-run). Other phones are never touched.

@@ -20,7 +20,7 @@
       if (s === 'chrome' && el.parentNode.querySelector('[data-chrome-install]')) return;
       if (p[s]) out += '<a class="storebadge" target="_blank" rel="noopener" href="' + p[s].replace(/"/g, '') + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:999px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + LABELS[s] + '</a>';
     });
-    if (p.listing && p.has_listing) out += '<a class="storebadge" href="' + root + 'listing.html?app=' + encodeURIComponent(p.listing) + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:999px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">Store listing</a>';
+    if (p.listing && p.has_listing && !p.play) out += '<a class="storebadge" href="' + root + 'listing.html?app=' + encodeURIComponent(p.listing) + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:999px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">Store listing</a>';
     return out;
   }
   function decorate(el, key) {
@@ -29,6 +29,9 @@
     el.setAttribute('data-storebadges', '1');
     var d = document.createElement('div'); d.className = 'storebadges'; d.innerHTML = html;
     el.parentNode.insertBefore(d, el.nextSibling);
+    // the prices script may have written "Coming soon" before this button arrived
+    var card = el.closest('[data-pid]'), soon = card && card.querySelector('.buy .badge');
+    if (soon && /^coming soon$/i.test(soon.textContent.trim()) && d.querySelector('[href^="http"]')) soon.remove();
   }
   function sweep() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-pid] h2'), function (h) { decorate(h, h.closest('[data-pid]').getAttribute('data-pid')); });

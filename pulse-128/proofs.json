@@ -74,11 +74,11 @@
    "text": "Processor, every core, memory, graphics card, drives and network, from Windows' own interfaces with no driver to install, plus a full parts list of the PC.",
    "proofs": [
     {
-     "file": "proofs/pc-live-v0.3.3.png",
+     "file": "proofs/pc-live-v0.46.0.png",
      "kind": "image",
      "caption": "Windows: live readings (test sample values)",
-     "version": "0.3.3",
-     "captured": "Nov 22, 2026"
+     "version": "0.46.0",
+     "captured": "Dec 24, 2026"
     }
    ]
   },
@@ -94,11 +94,11 @@
    "text": "Open a .sensorpanel, .spzip or .rslcd file and Pulse 128 draws it with live readings. It sizes itself to the screen it is on, stays on its own screen when monitors change, and tells you which readings and fonts this PC can show.",
    "proofs": [
     {
-     "file": "proofs/pc-panel-v0.3.3.png",
+     "file": "proofs/pc-panel-v0.46.0.png",
      "kind": "image",
-     "caption": "Windows: a .spzip sensor panel drawn with live readings (test panel)",
-     "version": "0.3.3",
-     "captured": "Nov 22, 2026"
+     "caption": "Windows: a sensor panel that comes with it, live readings; a dash means this PC does not give that reading",
+     "version": "0.46.0",
+     "captured": "Dec 24, 2026"
     }
    ]
   }

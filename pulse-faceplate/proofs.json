@@ -4,12 +4,12 @@
   "Android car stereo"
  ],
  "tagline": "A better home screen for your Android car stereo.",
- "overview": "Pulse Faceplate replaces the stock home screen on vertical Android car stereos with a light, fully adjustable Pulse home screen and its own OBD link. It's in development, so proofs will come from the app once it exists.",
+ "overview": "Pulse Faceplate replaces the stock home screen on Android car stereos with a light, fully adjustable one. It's in development; real screens will be added as it gets ready for Google Play.",
  "capabilities": [
   {
    "id": "mph",
    "title": "Speed in mph",
-   "text": "GPS speed in mph (or km/h), from OBD when an adapter is connected.",
+   "text": "GPS speed in mph or km/h.",
    "proofs": []
   },
   {
@@ -22,18 +22,6 @@
    "id": "no-clipping",
    "title": "Nothing cut off",
    "text": "Labels and status text sized for the screen, never clipped or stacked.",
-   "proofs": []
-  },
-  {
-   "id": "obd-vpw",
-   "title": "OBD that talks to older GM trucks",
-   "text": "ELM327-type adapters over Bluetooth, J1850 VPW included; plain-words message when an adapter can't connect.",
-   "proofs": []
-  },
-  {
-   "id": "trouble-codes",
-   "title": "Read and clear trouble codes",
-   "text": "Check-engine codes in plain words.",
    "proofs": []
   },
   {
@@ -56,5 +44,5 @@
   }
  ],
  "demo": null,
- "note": "The app isn't built yet, so nothing is shown here. Proofs come from the app once it exists."
+ "note": "In development. Real screens are on the way."
 }

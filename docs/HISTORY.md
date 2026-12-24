@@ -60,3 +60,26 @@ button; built once in assets/proofs.js so all 16 pages follow. Pulse Dark first 
 James: "Do we have a pictures and screenshots side as well? That's where like when you got to that main page, it just
 scrolled forever like it was on Angel Fire."
 Decided: a Gallery tab (all pictures, pick a feature, tap for full size); Overview cut to hero + prices + three cards. Site v0.13.1.
+
+## 2026-12-23 9:43-9:45 AM CT — "it feels.. bland?"
+James: "this is our website. I wanted it molded after asus.com. wich it mostly is. but it feels.. bland?" Then: "Pulse Labs Studio has strong
+visual language, look at our products. the page should have that same language." And, with a screenshot of File Explorer's page showing build 8
+from November 21: "i mean expolorer doesnt even LOOK like this,".
+Found: Asus opens with about a dozen full-size banners before its product grid; our copy (2026-12-18, PR #150) kept the grid and dropped the
+banners, and with them the steel moon he loved on 2026-12-08.
+Decided: home page rebuilt in the products' own look (v0.15.0) on branch home-pulse-look-20261223, shown to him as a private working page. It
+goes live only on his word. Next: the product pages in the same look, and a farm check that every picture on the site matches the newest build.
+
+## 2026-12-23 12:30-1:30 PM CT — the product pages follow
+Nothing new from James since 9:45 AM. His morning words cover it: "the page should have that same language", and File Explorer's page "doesnt even
+LOOK like this". The farm shot File Explorer for Windows 0.18.0 for that page the same morning.
+Decided: the product pages, Products, Games and Support take the home page's look through one shared layer, on the same branch (v0.16.0). His word
+puts all of it live together. The old layout stays underneath, so taking the layer off brings the old pages back.
+
+## 2026-12-23, 9:53 PM CT: the layout goes back
+An hour after the new look went live, the owner saw it: "woah bro wt FUCK happened to my asus style?" Then: "i want the asus style, but the pulse visual language" and "the art of the new is good, just not the layout".
+Decided: the layout is the ASUS one he had, untouched. The Pulse language is what goes on it: the steel pieces, red and black, cut corners, the lettering, the eye. The home page HQ had rebuilt as a slideshow with
+mixed cards was the mistake; the art stayed. (v0.17.0)
+
+## 2026-12-23, 10:31 PM CT: thinner letters
+Looking at the page with his layout back: "def thinner fonts". Decided: our own Pulse Armor in its Thin cut for headings and names, regular weight for everything that was bold. The PULSE logo stays as it is. (v0.17.1)
