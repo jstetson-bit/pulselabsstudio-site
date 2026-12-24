@@ -169,7 +169,8 @@ function Invoke-PlsPublish {
       if ($LASTEXITCODE -ne 0) { throw 'Upload to the vault release failed; nothing on the site changed.' }
     }
     Write-PlsVault $RepoPath $vault
-    git add vault/vault.json | Out-Null
+    if (-not (Write-PlsLatest $RepoPath $vault $MK $man)) { & $Log 'The small update list (vault/latest.json) could not be written; apps read the full list until the next run.' }
+    git add -A -- vault | Out-Null
     git commit -q -m $Message | Out-Null
     git push -q 2>$null | Out-Null
     if ($LASTEXITCODE -ne 0) {
