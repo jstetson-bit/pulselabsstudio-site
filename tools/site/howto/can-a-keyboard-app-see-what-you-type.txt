@@ -1,0 +1,39 @@
+title: Can a keyboard app see what you type? How to check yours
+short: Can your keyboard see what you type?
+search: is my keyboard app safe, can a keyboard app see my passwords, Android keyboard privacy, keyboard without internet permission
+description: Yes, every keyboard can. What matters is whether it can send it anywhere. How to check an Android keyboard in a minute, and what the warning really means.
+app: keyboard-studio
+card: keyboard-studio
+checked: 2026-12-24, Keyboard Studio 1.24.335
+
+Yes. Whatever keyboard you use, every letter goes through it, passwords too. That is how a keyboard works. The question that matters is whether the app can send any of it away. On Android you can check that yourself in a minute, for free and without our app: look at whether it has internet access, and read what its store page says about data.
+
+## What the warning means
+
+When you turn on a new keyboard, Android warns that it may be able to collect everything you type, including personal data like passwords and credit card numbers. You see it for every keyboard you add, good or bad. It says what a keyboard could do, not what this one does.
+
+![Android's warning when a keyboard is turned on](/keyboard-studio/proofs/howto-warning-v1.24.335.png)
+
+## Check your keyboard in a minute
+
+1. **Open Settings, then "Apps",** and tap your keyboard. If you don't know its name, look for "On-screen keyboard" in the settings first.
+2. **Tap "Permissions",** then the three dots at the top, then "All permissions".
+3. **Look for "have full network access".** If it is there, the app can go online. If it is not there, the app has no internet connection of its own.
+   ![All permissions of Keyboard Studio: no network access in the list](/keyboard-studio/proofs/howto-permissions-v1.24.335.png)
+4. **Open the app's page on Google Play and read "Data safety".** The maker states there what is collected and shared.
+5. **Look at the other permissions.** The microphone is for voice typing. A keyboard has little reason to ask for your location or your call list.
+
+A keyboard with internet access is not a bad one. Many use it to search for GIFs, translate, or carry your words to a new phone. You are then trusting the maker's word instead of a lock.
+
+## How Keyboard Studio does it
+
+It has no internet permission, so it can't send what you type. What it learns stays on the phone. To suggest them again, it remembers words you type, and also email addresses, phone numbers, street addresses and web addresses. It doesn't do that in password boxes. Voice typing uses your phone's own speech service, which has its own rules.
+
+You can turn suggestions off, and "Forget the words I taught it" clears what it learned.
+
+## Good habits with any keyboard
+
+- **Let a password manager fill in passwords.** Then you don't type them at all.
+- **Get keyboards from Google Play only,** and be careful with one you have never heard of that asks for a lot.
+- **Look for the learning switch.** Most keyboards have a setting for personal suggestions, and one for sending usage data to the maker.
+- **Remove keyboards you don't use.** Switch them off in the list, then uninstall them.

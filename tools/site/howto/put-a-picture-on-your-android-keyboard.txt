@@ -1,0 +1,46 @@
+title: How to put your own picture on your Android keyboard
+short: Put your own picture on the keyboard
+search: put a picture on Android keyboard, keyboard background photo, custom keyboard wallpaper, change keyboard theme to my photo
+description: Use a photo of your own as the keyboard background on Android, for free: in SwiftKey, Gboard and Keyboard Studio, and how to keep the letters easy to read.
+app: keyboard-studio
+card: keyboard-studio
+checked: 2026-12-24, Keyboard Studio 1.24.335
+
+Most big keyboards can show your own photo behind the keys, and it is free. You pick the picture in the keyboard's theme settings, move it into place and darken it a little so the letters stand out. Photos with a calm middle, such as a sky, water or a wall, work best.
+
+## Without our app
+
+**In Microsoft SwiftKey**
+
+1. **Tap the "Themes" icon on the keyboard's toolbar, then the "Custom" tab, then "Start".**
+2. **Press "Add Image"** and choose a JPG or PNG.
+3. **Pinch to zoom, drag to move it, and set the brightness.** Tap "Done", or the design is lost.
+
+The steps are from [Microsoft's page](https://support.microsoft.com/topic/839761ea-04dd-4779-bba6-0c21dc5a01dc). Photo themes are not part of its backup, so keep the picture.
+
+**In Gboard**
+
+1. **Open the menu at the top of the keyboard and tap "Theme".**
+2. **Look for your own themes and add a picture there.** Then tap "Apply". [Google's page](https://support.google.com/gboard/answer/6102154) shows where the menu is.
+
+## In Keyboard Studio
+
+Your own wallpaper is free, and the picture stays on your phone: the app has no internet permission.
+
+1. **Open Keyboard Studio and go to "Wallpaper, letters and keys".** The Wallpaper card is at the top.
+   ![The Wallpaper card, under the keyboard you are building](/keyboard-studio/proofs/howto-wallpaper-v1.24.335.png)
+2. **Tap "+ Choose a wallpaper picture"** and pick one.
+3. **Under "Where it shows", tap "Frame + behind keys".** "Frame only" puts it around the keys, "Behind keys only" leaves the border plain.
+   ![A sunset behind the keys](/keyboard-studio/proofs/howto-behind-keys-v1.24.335.png)
+4. **Use "Darken picture"** until every letter is easy to read.
+5. **Press the green APPLY button** at the end, and it is your keyboard in every app.
+   ![The finished keyboard, typing a name](/keyboard-studio/proofs/howto-typing-v1.24.335.png)
+
+Turning a flat picture of a whole keyboard into working keys is something else. That is part of Pro, $9.99 once.
+
+## Pictures that work, and pictures that don't
+
+- **Calm beats busy.** Faces and small patterns vanish behind the letters.
+- **Wide beats tall.** A keyboard is a wide strip, so a photo taken with the phone on its side loses less.
+- **Dark behind white letters,** light behind dark ones. If you have to look for a letter, darken the picture.
+- **Watch who sees it.** The keyboard shows up in every app, also when you hand someone the phone.

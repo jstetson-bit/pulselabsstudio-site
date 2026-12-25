@@ -1,0 +1,46 @@
+title: How to use an old phone as a clock for your desk or nightstand
+short: Use an old phone as a clock
+search: use old phone as a clock, bedside clock app Android, keep the clock on while charging, phone as desk clock
+description: Turn a spare Android phone into a desk or bedside clock: the free screen saver Android already has, a big clock that stays on, and how to dim it at night.
+app: pls-clock-hud
+card: pls-clock-hud
+checked: 2026-12-24, PLS Clock HUD 2.18.25
+
+Put the phone on its charger and turn on Android's own screen saver with a clock. It costs nothing and you need no app. If you want bigger numbers, the date and the weather on the same screen, or a clock that also runs without the charger, use a clock app that keeps the screen on.
+
+## The free way, without our app
+
+Most Android phones have a screen saver that shows a clock. On a Pixel it goes like this; other phones use slightly different names, so search the settings for "screen saver".
+
+1. **Open Settings, then "Display & touch", then "Screen saver",** and turn on "Use screen saver".
+   ![Android's own screen saver page](/pls-clock-hud/proofs/howto-screen-saver-v2.18.25.png)
+2. **Pick a clock** from the list.
+3. **Tap "When to show"** and choose "While charging".
+4. **Set "Low light mode"** if your phone has it. In a dark room it switches to a dim clock or turns the screen off.
+
+The clock comes up when the screen times out. If you press the power button, it stays away. [Google's page about it](https://support.google.com/pixelphone/answer/2818748) has the details.
+
+## A big clock that stays on
+
+PLS Clock HUD fills the screen with the time and the date. The clock, the date, the battery line and one weather place are free, with no ads.
+
+1. **Open the app and stand the phone on its side.** The clock is there right away.
+   ![The free clock on a phone standing on its side](/pls-clock-hud/proofs/howto-clock-v2.18.25.png)
+2. **Tap DIM until it suits the room.** Each tap goes one step down: 75, 50, 25, 15 and 10 percent. One more tap brings back full brightness.
+   ![The same clock, dimmed for the night](/pls-clock-hud/proofs/howto-dim-v2.18.25.png)
+3. **Leave the phone alone.** The buttons at the top go away by themselves. "Keep the screen on" and "Burn-in protection", which shifts the picture a tiny bit each minute, are already on in Settings.
+   ![Keep the screen on, in the app's settings](/pls-clock-hud/proofs/howto-keep-on-v2.18.25.png)
+
+The color themes, more weather places, and the app as the phone's screen saver are part of Pro, $9.99 once.
+
+## Before you leave it running for months
+
+- **Clean out the old phone first.** Remove accounts and photos you don't need there. A clock doesn't need a SIM card.
+- **Take off a thick case** and give the phone some air. A phone that is always charging gets warm.
+- **Limit the charge** if the phone offers it. Look for "battery protection" or "80%" in the battery settings.
+- **Look at the back now and then.** If it bulges or the screen lifts, unplug it and don't use it any more.
+- **Turn off notifications,** or switch on Do Not Disturb, so nothing lights up at night.
+
+## For your alarm
+
+Keep using the phone's own Clock app for the alarm that gets you up, and try it once on the old phone: turn the alarm volume up, set it two minutes ahead and wait for it.

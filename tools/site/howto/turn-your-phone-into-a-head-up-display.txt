@@ -1,0 +1,44 @@
+title: How to turn your phone into a head-up display on the windshield
+short: Use your phone as a head-up display
+search: phone as HUD, head-up display app Android, mirror screen on windshield, show speed on windshield with phone
+description: Your phone can show the time and your speed as a reflection in the windshield. What you need, how to lay the phone, why you see double, and when it works.
+app: pls-clock-hud
+card: pls-clock-hud
+checked: 2026-12-24, PLS Clock HUD 2.18.25
+
+Lay the phone flat on the dash, screen up, and run an app that flips its picture. The windshield works like a mirror, so a flipped picture reads the right way in the glass. It works at night and at dusk. In full daylight no phone screen is bright enough to show up well.
+
+## What you need
+
+- An app with a flipped or "HUD" view. Android can't mirror its own screen, so an ordinary clock or map reads backwards in the glass.
+- A mat that keeps the phone from sliding. A dark one is best, because the dash reflects too.
+- A black background with bright letters. Everything that is not black shows up as a gray haze.
+
+## Without our app
+
+Several speedometer apps have a flipped view. [HUD Speedometer Speed Monitor](https://play.google.com/store/apps/details?id=com.funapps.hud) on Google Play is one you can install for free; its page says it has ads and purchases in the app. Look for the words "HUD mode" or "mirror" in an app's description before you install it.
+
+## With PLS Clock HUD
+
+It is called Windshield mode, and it is part of Pro, $9.99 once, no subscription. The clock without it is free.
+
+1. **Open Settings in the app** and scroll to "Windshield mode (a HUD in the glass)". Switch it on.
+   ![Windshield mode, and the question how the phone lies on the dash](/pls-clock-hud/proofs/howto-windshield-v2.18.25.png)
+2. **Say how the phone lies:** its top toward the glass, or its top toward you. If the reflection is upside down, pick the other one.
+3. **Tap THEMES and choose "TEAL HUD" or "NIGHT VISION".** Both are bright letters on black.
+4. **Set DIM to 100 percent** and lay the phone down. On the phone itself the letters are backwards now. That is right: they read normally in the glass.
+   ![Flipped on the phone, so it reads right as a reflection](/pls-clock-hud/proofs/howto-mirrored-v2.18.25.png)
+
+For speed and direction, tap DRIVE. They come from the phone's GPS, so give it a clear view of the sky.
+
+## Why you see everything twice
+
+A windshield has two faces, and each one reflects. The second, fainter picture sits just beside the first. Thick, simple letters make it less noticeable. A piece of clear film made for head-up displays, stuck where the picture lands, helps more.
+
+## Safety first
+
+1. **Set everything up while you are parked.** Don't touch the phone on the road.
+2. **Keep the picture low,** near the bottom of the glass, and away from the spot where an airbag opens.
+3. **Check your state's rules.** Many limit what may sit on the dash or show in the windshield.
+4. **Take the phone with you when you park in the sun.** A dash gets hot enough to harm a battery.
+5. **Trust the car's own speedometer.** GPS speed lags a moment when you speed up or brake.
