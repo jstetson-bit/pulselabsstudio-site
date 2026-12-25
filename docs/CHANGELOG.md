@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.22 (2026-12-25): what PLS PDF 0.46.8 does
+- Goes live with PLS PDF 0.46.8, not before. The black-out answer: from that version on a drawn signature or barcode under a box is removed by itself; older versions only covered it; a soft color blend is still only covered.
+- The scanning answer: Chinese, Japanese, Korean and Hindi, and the cleanup brush. The app's own page names the languages too.
+
 ## v0.18.21 (2026-12-25): the answers are on the home page
 - Until now the home page named the How-to pages only in its foot. Under the apps it now shows one answer per app, six at the most, and the way to all of them. `tools/site/howto.py` writes it, so a new answer finds its way there by itself; its `--check` keeps it.
 - Looked at in Chrome at 1400 and 390 wide.
