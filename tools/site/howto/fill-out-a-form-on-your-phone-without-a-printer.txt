@@ -1,0 +1,42 @@
+title: How to fill out a form on your phone and send it back, no printer
+short: Fill out and send back a form without a printer
+search: fill out a form on my phone and email it back, fill and sign a form without printing, fill out a form on Android without paying
+description: Somebody emailed you a form to fill out, sign and send back. Do it all on your Android phone. What each way costs, and which ones are free.
+app: pls-fill-sign
+card: pls-fill-sign
+checked: 2026-12-24, PLS Fill & Sign 0.4.1
+how: Steps checked
+not ours: Open with, N/A
+
+Save the form from the email, open it in an app that can write on a PDF, fill it in, sign with your finger and send the new file back as a reply. No printer, no scanner. What catches people is the end: some apps let you do all the work and ask for money when you want to save. So here is what costs what, before you start.
+
+## Which way is free?
+
+- **The form has real boxes** (you tap, and the keyboard comes up): the Google Drive app fills those in for free. So does our other app, PLS PDF, and signing is free there, too: [how to sign a PDF for free](/how-to/sign-a-pdf-on-android-for-free/).
+- **The form is a flat page or a scan:** you need an app that puts words on top. PLS Fill & Sign does that. Filling in and signing are free; saving and sending are part of its Pro, $9.99 once, no subscription.
+- **It's only a signature and a word or two:** Files by Google has a Pen for PDFs, free. The signed copy goes to your Google Drive.
+
+## With PLS Fill & Sign, step by step
+
+It needs no account. It has no internet permission, so the form stays on your phone until you send it.
+
+1. **Get the form out of the email.** Tap the attachment, then Share or "Open with", and pick PLS Fill & Sign. Or save it, open the app and tap "Open a form".
+2. **Fill it in.** Tap "Text", tap the line, type, and tap "Put it on the form". "Date" is today's date in one tap. "Check" and "X" are for the boxes.
+   ![A made-up client form, filled in and signed](/assets/product-media/fs41-form.webp)
+3. **Sign it.** Tap "Sign", tap the line, and draw your name. The app keeps it on your phone, so next time it is one tap. "Initials" works the same way.
+   ![Drawing a made-up signature, with blue, black or red ink](/assets/product-media/fs41-sign.webp)
+4. **Tap "Save & send".** This is the Pro part. Your answers are kept while you decide.
+5. **Tap "Send it"** and pick your mail app. The file is a new PDF; the empty form isn't changed.
+   ![Saved: send it, open it or keep filling](/assets/product-media/fs41-saved.webp)
+
+## The form is on paper
+
+Scan it first. The Google Drive app has a scanner that turns paper into a PDF, and so does PLS PDF: [turn a photo of paper into a PDF](/how-to/turn-a-photo-of-paper-into-a-searchable-pdf/). Lay the paper flat and take the picture straight from above, in good light. After that it is a flat form like any other.
+
+## Before you press send
+
+1. **Read it once from the top,** as if you were the office. An empty box is the most common reason a form comes back.
+2. **Write "N/A" where a question isn't for you,** if they want every field filled in.
+3. **Check the date format.** 3/4 is March in the United States and April in most of Europe.
+4. **Reply to the same email,** so it lands with the right person, and attach the new file, not the empty one.
+5. **Is there a Social Security or bank number on it?** Email isn't a safe place for those. Ask whether they have an upload page.

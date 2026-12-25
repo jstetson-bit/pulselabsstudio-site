@@ -28,7 +28,7 @@ How much does it save? We tried it on a made-up four-page lease, scanned at 300 
 - "Balanced": 2.0 MB
 - "Smallest": 0.5 MB
 
-Your file will come out differently. One that is mostly typed words is small already and hardly shrinks. And one gap to know about: scans made with PLS PDF itself keep their size in version 0.46.8. We found that while testing for this page and are fixing it. For those, use one of the free ways below.
+Your file will come out differently. One that is mostly typed words is small already and hardly shrinks. And one thing to know: scans made with PLS PDF itself kept their size in versions before 0.47.0. We found that while testing for this page and repaired it the same day. If yours is older, update the app first.
 
 A PDF with a password has to be unlocked first. One with a digital signature can't be shrunk at all: any change would break the signature.
 

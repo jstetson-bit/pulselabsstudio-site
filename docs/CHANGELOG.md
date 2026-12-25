@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.28 (2026-12-25): PLS Fill & Sign 0.4.1 is public
+- **PLS Fill & Sign's page** says what is free (opening, filling in, signing) and what Pro does (saving and sending, $9.99 once), and that whoever had the app before keeps it free. Six new pictures from version 0.4.1. The price stands in the table.
+- **Its privacy page** says how buying Pro works: Google Play handles the payment, we never see the details.
+- **Two How-to pages:** "How to fill out a PDF that won't let you type in it" and "How to fill out a form on your phone and send it back, no printer". The price stands on both pages before the first step, and so do the free ways, from Google's own help pages.
+- **Make a PDF small enough to email:** since PLS PDF 0.47.0, public today, scans made with the app shrink like any other PDF. The page said they kept their size.
+
 ## v0.18.27 (2026-12-25): pictures of what is public today
 - **PLS PDF's page:** 49 new pictures from version 0.46.9, the five big ones too, with the version and the day under each. New subjects: the menu in the light look, the cleanup brush before and after.
 - **PLS Authenticator's page:** 50 pictures from version 2.1.0 and the words for it. Setup asks for the top or the bottom row of the recovery key.
