@@ -4,7 +4,7 @@
   python3 tools/site/page_pictures.py pulse-meds --check    says what is wrong, writes nothing (exit 1)
   python3 tools/site/page_pictures.py pulse-meds --take DIR --version 0.6.5 --taken "Dec 25, 2026"
        first brings DIR/<name>.png in as proofs/<name>-v0.6.5.webp, for every picture proofs.json names in that version
-proofs.json: capabilities[].proofs[] = {file, kind, caption, version, captured}. A feature on the page names its picture by its caption's file: "features": {"<heading>": "proofs/<file>"} (optional).
+proofs.json: capabilities[].proofs[] = {file, kind, caption, version, captured}. A feature on the page names its picture by its caption's file: "features": {"<heading>": "proofs/<file>"} (optional; a list where a feature has two pictures).
 Needs Pillow. Nothing else on the page changes, but for the number of captures."""
 import argparse, html, json, os, re, sys
 from PIL import Image
@@ -41,10 +41,13 @@ def page(slug, d, s):
         s = s[:i] + '<article id="cap-%s"><h3>%s</h3><p>%s</p>' % (c['id'], text(c['title']), text(c['text'])) + (link if images(c) else '') + s[j:]
     if d.get('demo'): i = s.index('<h3>Product demo</h3><p>') + 24; s = s[:i] + text(d['demo']['caption']) + s[s.index('</p>', i):]
     # the big pictures beside the features
-    for head, f in d.get('features', {}).items():
-        p = next(p for c in d['capabilities'] for p in c['proofs'] if p['file'] == f); w, h = Image.open(os.path.join(ROOT, slug, f)).size; c = esc(p['caption']); u = '/%s/%s' % (slug, f)
-        i = s.index('<h3>%s</h3>' % esc(head)); i = s.index('<button type="button" class="capture-open"', i); j = s.index('</button>', i)
-        s = s[:i] + '<button type="button" class="capture-open" data-photo="%s" data-caption="%s" aria-label="Enlarge image: %s"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">' % (u, c, c, u, c, w, h) + s[j:]
+    for head, fs in d.get('features', {}).items():
+        i = s.index('<h3>%s</h3>' % esc(head)); end = s.index('</article>', i)
+        for f in [fs] if isinstance(fs, str) else fs:
+            p = next(p for c in d['capabilities'] for p in c['proofs'] if p['file'] == f); w, h = Image.open(os.path.join(ROOT, slug, f)).size; c = esc(p['caption']); u = '/%s/%s' % (slug, f)
+            i = s.index('<button type="button" class="capture-open"', i, end); j = s.index('</button>', i)
+            new = '<button type="button" class="capture-open" data-photo="%s" data-caption="%s" aria-label="Enlarge image: %s"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">' % (u, c, c, u, c, w, h)
+            s = s[:i] + new + s[j:]; end += len(new) - (j - i); i += len(new)
     return s
 
 
