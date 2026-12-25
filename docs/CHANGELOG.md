@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.18.11 (2026-12-24): the black-out page says what a box can miss
+- PLS PDF up to 0.46.7 only covers a signature, a logo or a barcode that is made of lines; words and photos are taken out. Found by the Gundam seat in the code tonight, repaired in 0.46.8 (in test). Until that is public the page tells people to tap "Flatten those pages" for such a page, and to do old ones again from the original.
+- The check at the end of the page says that searching and copying can't find a drawing, whatever tool made the box.
+- **When 0.46.8 is public:** change "Up to version 0.46.7 ... The next version does it by itself" to "From version 0.46.8 on".
+
+## v0.18.10 (2026-12-24): do the How-to pages still name the right buttons?
+- **New check, `tools/site/howto_buttons.py`:** takes every "quoted button" of a page and looks for it in the code of the version Google Play gives people today. A button that got a new name is reported with its line and the closest new name. When a release tag doesn't hold the app's code it says "can't tell" and does not pass.
+- Today: 5 pages, 34 names, all there. Against PLS PDF 0.46.4 it finds the one that changed since ("Add another page" became "Add page"). Its own test: `tests/test_howto_buttons.py`, 6 of 6.
+- "Turn a photo of paper into a PDF you can search" no longer sends people to the setting for Chinese, Japanese, Korean and Hindi. Read in the app's code: on Android 15 those words don't reach the file. The fix is built (farm pull request 975) and waits for its phone test; the line comes back with the version that has it.
+
+## v0.18.9 (2026-12-24): two privacy pages say what the apps do today
+- **Pulse Gallery:** the page still described the plan of December 18 (cloud folders, "internet only for cloud folders"). Version 0.16.0, the one Google is looking at, has no cloud folders; it finds pictures by what is in them, groups people and reads places, all on the phone. The page says what is worked out, where it stays, how to erase it, what each permission is for, and that the locked folder goes with the app.
+- **Pulse 128:** the page said "no internet permission". Since 0.15 the app has it for one thing, PC link: your own PC's readings on your phone, over your home Wi-Fi, after a 6-digit code, read-only. The page says so, with the permission named.
+- Both checked against the permissions in the apps' own code (Pulse Gallery 0.16.0, Pulse 128 for Android 0.23.1). From pull requests 154 and 143, which had never gone in.
+
 ## v0.18.8 (2026-12-24): two How-to pages for PLS PDF
 - "How to sign a PDF on an Android phone for free" and "How to turn a photo of paper into a PDF you can search". Both ways are free in PLS PDF 0.46.7; every button name was read in that version's code. What costs money (words added to a PDF you already have) is named with its price.
 - The ways without our app come from Google's and Apple's own help pages, read on December 24: Files by Google, the Drive scanner, Google Docs, Preview. What could not be confirmed there is not on the pages.

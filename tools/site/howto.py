@@ -4,6 +4,8 @@
   python3 tools/site/howto.py            writes /how-to/ and every /how-to/<name>/ page, the links on the apps' own pages and the site search
   python3 tools/site/howto.py --check    changes nothing, exit 1 when something is missing, old or breaks a rule
 Then run tools/site/found.py: page names, descriptions, share cards and the site map (it reads the same text files by itself).
+And tools/site/howto_buttons.py: are the "quoted buttons" still in the app people have? Run it after every release of an app that has pages here.
+(One more line a page may have, not ours: Transfer accounts, Google Docs: quoted names of other programs.)
 
 A page is one text file, tools/site/howto/<name>.txt; <name> becomes the address, so choose it like a question: black-out-text-in-a-pdf.
   title:        the question or "How to …", the page's big headline (70 letters at most)

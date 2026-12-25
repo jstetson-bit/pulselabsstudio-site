@@ -26,6 +26,8 @@ PLS PDF does it right on the phone, and the file is never uploaded. Blacking out
 
 "Flatten those pages" in step 3 is the most thorough way: it turns the marked pages into pictures. Nothing on them can be selected afterward, not even the harmless parts.
 
+**A signature, a logo or a barcode under the box? Then tap "Flatten those pages".** Such a drawing is often made of lines, not of letters or a photo. Up to version 0.46.7, PLS PDF takes out the words and the photos under a box, but it only covers a drawing like that. The next version does it by itself. If you blacked out a drawn signature before, do it again from the original.
+
 ## Without our app, and without paying
 
 - **On a Mac:** open a copy in Preview and choose Tools, then Redact. Apple says the words are removed for good once you close the document.
@@ -41,3 +43,4 @@ The free Adobe Acrobat Reader has no redact tool; it is part of Acrobat Pro.
 2. Copy the whole page into a note and read it.
 3. Look at the file name and the title: a name can stand there, too. In PLS PDF, "Remove hidden information" clears the author, the title and attachments.
 4. Look for the same detail in other places: the header, the footer, another page.
+5. Search and copy find words only. A drawn signature or a logo under a box can't be found that way, whatever tool made the box. If one is there, turn that page into a picture.
