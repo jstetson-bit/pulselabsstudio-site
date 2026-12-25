@@ -36,6 +36,6 @@ Something in the wrong place? Tap "Select", then tap the drawing. Drag the yello
 - **Leave the name of the page or app in the picture,** so they know where they are.
 - **Start the arrow in an empty spot.** Then it doesn't run across the words they need to read.
 - **Don't let color do the work alone.** "The red one" doesn't help somebody who can't tell red from green. A box and a word do.
-- **Look for private things** before you send it: names, numbers, codes. Go over them with the pen in solid black, not with the highlighter.
+- **Look for private things** before you send it: names, numbers, codes. Go over them with the pen in black until nothing shows. A highlighter lets the words through, and a blurred code or number can sometimes still be read.
 
 On a computer? The same works in Chrome, for the whole page if you like: [how to take a screenshot of a whole web page](/how-to/capture-a-whole-web-page-in-chrome/).
