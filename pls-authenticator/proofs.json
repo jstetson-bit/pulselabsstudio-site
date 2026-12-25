@@ -22,20 +22,20 @@
   },
   {
    "id": "create",
-   "title": "Create your vault in five steps",
-   "text": "Pick a master password, confirm it, keep the recovery key, prove you kept it, and finish.",
+   "title": "Create your vault on three pages",
+   "text": "Type a master password twice, keep the recovery key, then type its top row back to prove you kept it. Your first account comes right after.",
    "proofs": [
     {
      "file": "proofs/create-1-v2.0.0.png",
      "kind": "image",
-     "caption": "Step 1: create the master password",
+     "caption": "Create the master password",
      "version": "2.0.0",
      "captured": "Dec 22, 2026"
     },
     {
      "file": "proofs/create-2-v2.0.0.png",
      "kind": "image",
-     "caption": "Step 2: type it again",
+     "caption": "Type it again (on the same page since 2.1.0)",
      "version": "2.0.0",
      "captured": "Dec 22, 2026"
     }
@@ -194,6 +194,12 @@
      "captured": "Dec 22, 2026"
     }
    ]
+  },
+  {
+   "id": "import-codes",
+   "title": "Bring your codes from another app",
+   "text": "Open an export from Aegis, 2FAS, Proton Authenticator or Stratum, also one locked with a password: type the password and it opens on your phone. Free.",
+   "proofs": []
   },
   {
    "id": "edit-delete",
@@ -411,6 +417,12 @@
      "captured": "Dec 22, 2026"
     }
    ]
+  },
+  {
+   "id": "read-aloud",
+   "title": "Every button has a name",
+   "text": "A screen reader says what each button does and reads a code digit by digit. Buttons, rows and switches are at least as tall as a thumb.",
+   "proofs": []
   },
   {
    "id": "manual",
