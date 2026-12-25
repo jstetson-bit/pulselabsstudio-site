@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.18.x, waits for the day PLS Fill & Sign 0.4.1 is public: the version with Pro
+- The Fill & Sign page says what is free (opening, filling, signing) and what Pro does (saving and sending, $9.99 once), and that whoever had the app before keeps it free. Six new pictures from the real 0.4.1.
+
 ## v0.18.7 (2026-12-24): two How-to pages for PLS Authenticator
 - "How to move Google Authenticator to a new phone" and "Lost your phone with the authenticator app? How to get back in". Google's own free way comes first; the menu names are from Google's help pages, read on December 24.
 - The pictures are the real ones of 2.0.0 from December 22. Looked at in a browser at 1400 and 390 wide, dark look only; nothing hangs over the edge on a phone.
