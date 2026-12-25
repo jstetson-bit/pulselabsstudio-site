@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.11 (2026-12-24): the black-out page says what a box can miss
+- PLS PDF up to 0.46.7 only covers a signature, a logo or a barcode that is made of lines; words and photos are taken out. Found by the Gundam seat in the code tonight, repaired in 0.46.8 (in test). Until that is public the page tells people to tap "Flatten those pages" for such a page, and to do old ones again from the original.
+- The check at the end of the page says that searching and copying can't find a drawing, whatever tool made the box.
+- **When 0.46.8 is public:** change "Up to version 0.46.7 ... The next version does it by itself" to "From version 0.46.8 on".
+
 ## v0.18.10 (2026-12-24): do the How-to pages still name the right buttons?
 - **New check, `tools/site/howto_buttons.py`:** takes every "quoted button" of a page and looks for it in the code of the version Google Play gives people today. A button that got a new name is reported with its line and the closest new name. When a release tag doesn't hold the app's code it says "can't tell" and does not pass.
 - Today: 5 pages, 34 names, all there. Against PLS PDF 0.46.4 it finds the one that changed since ("Add another page" became "Add page"). Its own test: `tests/test_howto_buttons.py`, 6 of 6.
