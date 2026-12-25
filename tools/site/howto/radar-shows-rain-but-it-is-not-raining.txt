@@ -1,0 +1,39 @@
+title: Why does the radar show rain when it isn't raining?
+short: Radar shows rain, but it isn't raining
+search: radar shows rain but it's not raining, why is the weather radar wrong, green on radar but no rain, raining but nothing on radar
+description: The rain is often real, it just dries up before it lands. The five usual reasons, how to check in a minute, and why it can also rain with nothing on the radar.
+app: pls-radar
+checked: 2026-12-24, PLS Radar 0.8.1
+how: Steps checked
+
+Most of the time the radar is right and the rain is real, but it never reaches you: it falls into dry air and evaporates on the way down. Weather people call that virga. Other times the picture is a few minutes old, or the green on your map is a forecast and not radar at all. Here is how to tell which one it is.
+
+## The five usual reasons
+
+- **It dries up on the way down.** The radar isn't lying, says the National Weather Service: the rain or snow [just isn't hitting the ground](https://www.weather.gov/lmk/VirgaExplainedGraphically). It happens most when the air near the ground is dry. The first rain after a dry spell often does it for a while, then it gets through.
+- **The radar looks above your head.** Its beam leaves the station almost level while the ground curves away under it, so the farther you are from the station, the higher up it looks. What it sees up there can drift or dry out before it lands.
+- **The picture is old.** A radar picture is always some minutes behind, and a shower can pass in that time. Look for the time on the map.
+- **It isn't rain.** Very weak echoes can be ground clutter, birds or insects. By [NOAA's own table](https://www.noaa.gov/jetstream/reflectivity), anything under 15 dBZ, the palest colors, means no rain at the ground.
+- **You're looking at a forecast.** Many weather maps lay "rain expected" areas over the radar, often in green too.
+
+## How to check in a minute
+
+These are the steps in PLS Radar, which is free for this and has no ads. It covers the United States.
+
+1. **Read the time.** Open the map with "Full radar". Every picture in the loop has its time on it, and a tag says LIVE or how many minutes old it is.
+2. **Compare the green with the key under the map.** The bright scale called "Rain / radar" is radar. The pale green box, "Rain expected", is the forecast for today, not rain that is falling now.
+   ![The map and its color key: the bright scale is radar, the pale green box is the forecast](/pls-radar/proofs/home-v0.8.0.webp)
+3. **Take the forecast areas off the map.** Tap "Layers" and turn off "Today's rain areas". What is still colored under "Radar" is what the radar really saw.
+   ![Map Layers, where radar and today's forecast areas are switched one by one](/pls-radar/proofs/layers-v0.8.0.webp)
+4. **Play the loop.** A patch that moves along with its neighbors and grows is weather. A faint speckle that sits around the same spot all day usually isn't.
+5. **Look at the nearest weather station.** The card under the map shows what a real station near you reports, with the time. If it says clear while the map is light green, the rain is most likely drying up above you.
+
+## Without our app
+
+The National Weather Service has the same radar for free at [radar.weather.gov](https://radar.weather.gov), in any browser. Search for your town, press play and read the time of the picture. For what is reaching the ground, type your town into [weather.gov](https://www.weather.gov): the page shows the latest report from a station near you.
+
+## The other way around: it's raining and the radar is empty
+
+That is the same beam again. Drizzle and light snow often come from low clouds, and far from a station the beam passes right over them. The Weather Service counts this [among the largest errors](https://www.weather.gov/mrx/radarrainfallestimates) when radar measures rain, more so in the cold months. Mountains between you and the station can hide rain, too, and now and then a station is off for repair.
+
+So trust the window for drizzle, and the radar for what is coming. For warnings, use neither: keep the emergency alerts on your phone switched on, and have a weather radio if storms are common where you live.

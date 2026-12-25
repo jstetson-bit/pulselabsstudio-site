@@ -1,0 +1,44 @@
+title: What do the colors on a weather radar mean?
+short: What the colors on a weather radar mean
+search: what do radar colors mean, weather radar colors, what does red mean on radar, purple on weather radar, dBZ scale explained
+description: Green is light rain, yellow is steady, red is a downpour and purple can be hail. What each color means in inches an hour, and where the colors can fool you.
+app: pls-radar
+checked: 2026-12-24, PLS Radar 0.8.1
+how: Steps checked
+
+Green is light rain, yellow and orange are moderate to heavy, red is a downpour, and pink or purple means extreme rain, often with hail. The color shows how strongly the radar's signal bounced back, in a unit called dBZ. More and bigger drops send back more.
+
+## From color to rain
+
+These are the usual National Weather Service colors. The amounts come from [NOAA's table](https://www.noaa.gov/jetstream/reflectivity) and are rough: they tell you what an hour of it would bring, not what has fallen.
+
+- **Pale blue and blue, under 20 dBZ:** next to nothing. Under 15, NOAA's table says no rain at all; it can be mist, dust or insects.
+- **Green, 20 to 35:** light rain, from a trace up to about a fifth of an inch an hour.
+- **Yellow, 35 to 45:** proper rain, about a quarter of an inch to an inch an hour. You want a coat.
+- **Orange, 45 to 50:** heavy, 1 to 2 inches an hour.
+- **Red, 50 to 65:** a downpour, 2 inches an hour and up, often a thunderstorm and sometimes hail.
+- **Pink and purple, over 65:** extreme rain with hail in it.
+
+Not every app or TV station uses the same colors, so look for the key on the map first. Some draw snow in blue and ice in pink, and there blue doesn't mean weak rain.
+
+## See it on your own map
+
+In PLS Radar this is free, with no account and no ads. It works in the United States.
+
+1. **Find the key.** It stands right under the map: "Rain / radar", from Light to Hail.
+   ![The color key under the map: rain from light to hail, wind, and the forecast areas](/pls-radar/proofs/key-v0.8.0.webp)
+2. **Don't mix up radar and forecast.** The pale boxes below it, "Rain expected", "Snow areas" and "Ice / freezing rain", are areas from today's forecast. The bright colors are what the radar saw.
+3. **Tap "Full radar" and play the loop.** The color tells you how hard it rains; the loop tells you whether it's coming to you. Every picture has its time on it.
+   ![The radar page with the time of the picture and the loop under the map](/pls-radar/proofs/radar-v0.8.0.webp)
+
+## Where the colors fool you
+
+- **Red isn't a warning.** The color says how much comes back, not how dangerous it is. A line of plain yellow can carry damaging wind, and a tornado has no color of its own on this kind of map. Go by the warnings of the National Weather Service.
+- **Snow looks weaker than it is.** Dry snow sends back little, so heavy snow can show up green.
+- **A few big drops look like a lot of rain.** NOAA's example: one drop three millimeters wide sends back as much as 729 drops of one millimeter.
+- **Melting snow looks like a downpour.** Flakes turn wet on the way down and shine like big drops, so a band of yellow can be ordinary rain.
+- **Color doesn't always reach the ground.** In dry air the rain can be gone before it lands: [why the radar shows rain when it isn't raining](/how-to/radar-shows-rain-but-it-is-not-raining/).
+
+## Without our app
+
+The National Weather Service shows the same radar at [radar.weather.gov](https://radar.weather.gov), free and in any browser. Its key has the dBZ numbers on it, so you can use the list above as it stands.

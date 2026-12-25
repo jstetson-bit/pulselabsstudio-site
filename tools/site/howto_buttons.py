@@ -22,6 +22,7 @@ APPS = {
     'pls-fill-sign': (FARM, 'pls-fill-sign-v', 'pls-fill-sign', 'com.pulselabs.fillsign'),
     'pulsemark': (FARM, 'plsmark-android-v', 'projects/plsmark/android', 'com.pulselabs.plsmark'),
     'pls-authenticator': (FARM, 'pls-authenticator-v', 'pls-authenticator', 'com.pulselabs.plsauthenticator'),
+    'pls-radar': (FARM, 'pls-radar-v', 'pls-weather/app', 'com.pulselabs.plsweather'),
     'pulse-meds': (FARM, 'pulse-meds-v', 'projects/pulse-meds/android/app', 'com.pulselabs.pulsemeds'),
     'keyboard-studio': (KEYS, 'v', '.', 'com.pulselabs.mechakeyboards'),
     'pls-clock-hud': (FARM, 'pls-clock-hud-v', 'pls-clock-hud', 'com.pulselabs.hud'),
