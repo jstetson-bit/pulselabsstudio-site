@@ -162,7 +162,8 @@ def on_app_page(s, mine):
 
 
 def in_the_foot(s):
-    """"How to" beside "Support" at the foot of every page that has our foot."""
+    """"How to" beside "Support" at the foot of every page that has our foot; before the privacy link in the short foot some app pages still have."""
+    s = re.sub(r'(<footer class="wrap"[^>]*>[^<]*)(<a href="\.\./privacy\.html">)', r'\1<a href="../how-to/">How to</a> · \2', s, count=1)
     return re.sub(r'(<nav aria-label="Customer service"><h3>Customer service</h3><a href="/support\.html"[^>]*>Support</a>)(?!<a href="/how-to/")', r'\1<a href="/how-to/">How to</a>', s, count=1)
 
 

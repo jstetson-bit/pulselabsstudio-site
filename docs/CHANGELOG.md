@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.19 (2026-12-25): "How to" on every app page
+- Pulse QR and Pulse Faceplate still have the short foot, and it had no link to the How-to pages. `tools/site/howto.py` puts it there now, and its `--check` keeps it there.
+- Looked at for the question "which of our own pages link to the How-to pages?": every app page that has answers shows them in a "How to" block and each answer links back to its app; every other app page has "How to" at its foot.
+
 ## v0.18.18 (2026-12-25): Keyboard Studio 1.25.0, and "Can a keyboard see what you type?"
 - 1.25.0 is public on Google Play since 1:23 AM CT, so the page may say what it does.
 - Keyboard Studio's page: "Save everything" with a real screen, and the space bar that moves the cursor. 22 features, 12 captures.
