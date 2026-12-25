@@ -1,0 +1,47 @@
+title: How to turn an old phone into a dash clock with speed
+short: An old phone as a dash clock with speed
+search: old phone as speedometer, dash clock with speed for truck, GPS speedometer on old phone, where can I mount a phone in a semi
+description: Big time and GPS speed on a spare Android phone: what it needs, a free way, how to set it up, and what the federal rule says about the windshield of a truck.
+app: pls-clock-hud
+card: pls-clock-hud
+checked: 2026-12-25, PLS Clock HUD 2.19.0
+how: Steps checked
+not ours: About phone
+
+A spare Android phone, a charger and a firm mount are enough. Speed comes from the phone's own GPS, so it needs no SIM card and no cable to the truck. You need an app that shows the time and the speed in big numbers and keeps the screen on. Mount it on the dash and not on the glass, and set it up while you are parked.
+
+## A free way, without our app
+
+Search Google Play for "GPS speedometer". Many are free, usually with ads. Before you keep one, look for three things: it stays on, it can be dimmed at night, and nothing pops up over the numbers.
+
+## With PLS Clock HUD
+
+The big clock, the date and the weather for one place are free, with no ads. Speed is part of Pro, $9.99 once, no subscription. The phone needs Android 10 or newer; the version is in Settings, under "About phone".
+
+1. **Mount the phone on its side and plug it in.** Open the app: the clock is there.
+2. **Tap "DRIVE ON"** and pick a dashboard. "MINIMAL" has the least on it; "BIG RIG" and "PULSE" show more. The green check keeps it.
+   ![A dashboard with the speed, the time, the heading and the trip](/pls-clock-hud/proofs/drive-phone.png)
+3. **Allow precise location.** Without it there is no speed. The app uses it only while a driving box is on.
+4. **Wait for the first number** with a clear view of the sky. An old phone that hasn't used its GPS for months can take a few minutes.
+5. **Tap DIM for the night.** Each tap goes one step darker, and one more tap after the darkest brings back full brightness.
+
+"DRIVE OFF" brings back the plain clock. RPM and gear on the dashboards are worked out from your speed and marked BETA. They don't come from the engine.
+
+## Where it may sit in a commercial truck
+
+The federal rule about the windshield is [49 CFR 393.60](https://www.law.cornell.edu/cfr/text/49/393.60). In plain words, for antennas and similar devices mounted on the inside of the glass:
+
+- no more than 6 inches below the upper edge of the windshield
+- outside the area the wipers sweep
+- outside your view of the road, the signs and the signals
+
+There is more room for what the rule calls vehicle safety technology. It doesn't name phones or clocks, so don't count on that part. A mount on the dash, low and off to the side, stays off the glass, but it must not block your view either. States and carriers can have stricter rules, so ask your safety department.
+
+## Hands off while you drive
+
+A commercial driver may not [text](https://www.law.cornell.edu/cfr/text/49/392.80) or [hold a phone for a call](https://www.law.cornell.edu/cfr/text/49/392.82) while driving, and waiting at a red light counts as driving. Treat the old phone the same way: set it, then leave it alone.
+
+1. **Turn off its notifications,** or switch on Do Not Disturb.
+2. **Keep it out of the way of the airbag.**
+3. **Go by the truck's own speedometer.** GPS speed lags when you speed up or brake, and it drops out in tunnels.
+4. **Take it with you when you park in the sun.** Heat ruins the battery. If the phone bulges, stop using it.

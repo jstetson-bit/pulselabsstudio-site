@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.24 (2026-12-25): four answers for truck drivers
+- Scan a bill of lading and send it as a PDF. Sign a rate confirmation on your phone. Both with PLS PDF, where scanning and signing are free, and both with ways that need no app of ours.
+- Is it too windy to pull an empty trailer? No number of our own: the National Weather Service's three wind alerts, what Wyoming, Montana and the Mackinac Bridge do, each linked, and how to check a route.
+- An old phone as a dash clock with speed, and what the federal rule 49 CFR 393.60 says about devices on the windshield of a truck. Speed is part of PLS Clock HUD Pro, and the page says so.
+
 ## v0.18.23 (2026-12-25): what PLS PDF 0.46.8 does
 - PLS PDF 0.46.8 is on Google Play since 3:20 AM CT. The black-out answer: from that version on a drawn signature or barcode under a box is removed by itself; older versions only covered it; a soft color blend is still only covered.
 - The scanning answer: Chinese, Japanese, Korean and Hindi, and the cleanup brush. The app's own page names the languages too.

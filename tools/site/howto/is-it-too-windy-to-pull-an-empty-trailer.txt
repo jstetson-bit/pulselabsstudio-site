@@ -1,0 +1,53 @@
+title: Is it too windy to pull an empty trailer?
+short: Too windy for an empty trailer?
+search: is it too windy to drive a semi, wind speed for empty trailer, high wind warning trucks, can wind blow over an empty trailer, crosswind truck
+description: No single number is safe for every truck. What the Weather Service's wind alerts mean, where states close roads to light trailers, and how to check your route.
+app: pls-radar
+checked: 2026-12-25, PLS Radar 0.8.1
+how: Steps checked
+
+There is no wind speed that is safe for every empty trailer. It depends on your weight, the trailer, the direction of the wind, the road and the gusts, and an empty box is the one most easily blown over. So don't look for a number that says go. Look for the reasons to stop: a wind warning on your route, a road closed to light trailers, or a truck that is already being pushed around. Any one of them is enough to park.
+
+## What the official alerts mean
+
+The National Weather Service puts out three wind alerts. Its [general numbers](https://forecast.weather.gov/glossary.php?letter=h) are below, but [each local office sets its own](https://www.weather.gov/safety/wind-ww), so read the text of the alert.
+
+- **Wind Advisory:** steady wind of about 30 to 39 mph for an hour or longer.
+- **High Wind Watch:** a high wind event is possible, but when and where isn't certain yet.
+- **High Wind Warning:** steady wind of about 40 mph or more for an hour or longer, or 58 mph or more for any length of time.
+
+None of them is a limit for trucks. No alert doesn't mean it is safe for an empty trailer.
+
+## What states and bridges do
+
+- **Wyoming** closes stretches of road to light, high-profile vehicles, often by weight. The state says [enclosed trailers, such as 53-foot boxes and doubles, are the most likely to be blown over](https://www.dot.state.wy.us/home/travel/wyoming-wind.html). The closures of the moment are on [wyoroad.info](https://www.wyoroad.info/highway/conditions/RoadClosures.html).
+- **The Mackinac Bridge** in Michigan holds high-profile vehicles to 20 mph in winds of 20 to 35 mph, makes them wait for an escort from 35, and [closes to them from 50](https://www.mackinacbridge.org/fares-traffic/frequently-asked-questions/). It may act sooner.
+- **Montana** can send certain vehicles, or everybody, [off I-90 through Livingston](https://www.mdt.mt.gov/travinfo/livingston-detour.aspx) when the crosswind is bad.
+
+Other states have their own rules. Call 511 or open the state's 511 site for every state you will cross.
+
+## Check your route before you leave
+
+These are the steps in PLS Radar, which is free and has no ads. It covers the United States.
+
+1. **Search for the windiest places on your route,** not only for where you are: open plains, passes, long bridges. Save each one.
+2. **Read the wind and the gusts.** The first screen shows both. Gusts matter more than the steady wind.
+   ![The first screen: the map, the wind key and the weather with its wind line](/pls-radar/proofs/home-v0.8.0.webp)
+3. **Open "Hourly"** and look at the wind for the hours when you will be there. A few hours can make all the difference.
+4. **Open "Full radar" and look at the alerts.** Advisories have yellow outlines, watches orange, warnings red. Read the text.
+   ![The radar page, with the alerts and the crosswind line above the map](/pls-radar/proofs/radar-v0.8.0.webp)
+
+The app can also work out the crosswind while you move. It goes by reported or forecast wind for the area, not by a meter on your trailer, and its colors are not a safe limit. Set it up parked and don't read it while you drive.
+
+## Without our app
+
+Type each place into [weather.gov](https://www.weather.gov). The forecast page shows wind, gusts and every alert, and "Hourly Weather Forecast" shows them hour by hour. For the road itself, use the state's 511.
+
+## If the wind catches you on the road
+
+1. **Slow down** and keep both hands on the wheel.
+2. **Expect a hard push** where you come out from behind a hill, a cut, an overpass or another truck.
+3. **Get off the road early,** at an exit, a truck stop or a rest area, not on an open shoulder.
+4. **Tell dispatch you are parked for wind.** Say which alert it is and where.
+
+The federal rule on hazardous conditions, [49 CFR 392.14](https://www.law.cornell.edu/cfr/text/49/392.14), tells commercial drivers to slow down when weather hurts visibility or traction, and to stop when it becomes dangerous enough. It lists snow, ice, fog and dust; it doesn't name wind. The idea is the same: a late load can be delivered tomorrow.
