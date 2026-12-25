@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.21 (2026-12-25): the answers are on the home page
+- Until now the home page named the How-to pages only in its foot. Under the apps it now shows one answer per app, six at the most, and the way to all of them. `tools/site/howto.py` writes it, so a new answer finds its way there by itself; its `--check` keeps it.
+- Looked at in Chrome at 1400 and 390 wide.
+
 ## v0.18.20 (2026-12-25): which of our pages brings people to Google Play?
 - Every link to Google Play now carries the name of the page it stands on: on the apps' pages, the How-to pages, and the buttons the products and downloads pages make while they load. The Play Console counts visits by that name (Grow users > Store presence > Store listings, traffic source "Ads and referrals", UTM source "pulselabsstudio", UTM campaign = the page).
 - It says which page, never who. The privacy policy says so, under "This website".

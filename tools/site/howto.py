@@ -164,6 +164,18 @@ def on_app_page(s, mine):
     i = s.rindex('</main>'); return s[:i] + block + s[i:]
 
 
+def on_home_page(s, every):
+    """The home page shows one answer per app (the first), six at the most, and the way to all of them."""
+    a = s.find(BEGIN)
+    if a >= 0: s = s[:a] + s[s.index(END, a) + len(END):]
+    first = [next(d for d in every if d['app'] == app) for app in APPS if any(d['app'] == app for d in every)][:6]
+    if not first: return s
+    block = (f'{BEGIN}<section class="wrap section home-howto" aria-label="How to"><div class="tab-intro"><h2>How to</h2><p class="lead">Straight answers, with the free way wherever there is one.</p></div><div class="routegrid">' + ''.join(
+        f'<article class="entry"><h3>{esc(d["short"])}</h3><p>{esc(d["description"])}</p><a href="{d["address"]}" class="txtlink">Read how</a></article>' for d in first)
+        + f'</div><p><a href="/how-to/" class="txtlink">All {len(every)} answers</a></p></section>{END}')
+    i = s.rindex('</main>'); return s[:i] + block + s[i:]
+
+
 def in_the_foot(s):
     """"How to" beside "Support" at the foot of every page that has our foot; before the privacy link in the short foot some app pages still have."""
     s = re.sub(r'(<footer class="wrap"[^>]*>[^<]*)(<a href="\.\./privacy\.html">)', r'\1<a href="../how-to/">How to</a> · \2', s, count=1)
@@ -220,6 +232,7 @@ def main():
     for app in APPS:
         f = app + '/index.html'
         if os.path.exists(os.path.join(ROOT, f)): put(f, on_app_page(read(f), [d for d in every if d['app'] == app]))
+    put('index.html', on_home_page(read('index.html'), every))
     f = 'assets/asus/search.json'; old = json.loads(read(f)); keep = [e for e in old if not e['href'].startswith('/how-to/')]
     new = keep + [{'name': d['short'], 'info': 'How to: ' + d['title'].removeprefix('How to ').rstrip('?') + '.', 'href': d['address']} for d in every]
     if new != old:
