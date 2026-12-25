@@ -1,8 +1,15 @@
 # Changelog
 
-## v0.18.22 (2026-12-25): what PLS PDF 0.46.8 does
-- Goes live with PLS PDF 0.46.8, not before. The black-out answer: from that version on a drawn signature or barcode under a box is removed by itself; older versions only covered it; a soft color blend is still only covered.
+## v0.18.23 (2026-12-25): what PLS PDF 0.46.8 does
+- PLS PDF 0.46.8 is on Google Play since 3:20 AM CT. The black-out answer: from that version on a drawn signature or barcode under a box is removed by itself; older versions only covered it; a soft color blend is still only covered.
 - The scanning answer: Chinese, Japanese, Korean and Hindi, and the cleanup brush. The app's own page names the languages too.
+- The black-out answer also says what 0.46.8 does not do yet: PDFs from office programs and browsers can repeat words in a hidden copy for screen readers. It says how to be safe until the next version, which takes that copy out.
+
+## v0.18.22 (2026-12-25): four sentences put right
+- PLS Authenticator's privacy page said backups happen only when you export one yourself. Since 1.8.0 the app can also save them by itself, if you turn that on, in the folder you picked; the page says so now, and what a cloud app may do with that folder.
+- PLS Clock HUD's privacy page: the town's name on a LIVE card comes from the phone's own place name service (on most phones, Google's), and gets the same position the forecast gets. Both addresses of the page say it.
+- Pulse Meds: every kind of schedule is free. The page said weekly and other patterns cost the unlock; they never did in the version on Google Play. The two November pictures that showed an unlock there are off the page.
+- How-to "Circle or point to something on a screenshot": why a blurred code or number is not hidden, and a highlighter neither.
 
 ## v0.18.21 (2026-12-25): the answers are on the home page
 - Until now the home page named the How-to pages only in its foot. Under the apps it now shows one answer per app, six at the most, and the way to all of them. `tools/site/howto.py` writes it, so a new answer finds its way there by itself; its `--check` keeps it.
