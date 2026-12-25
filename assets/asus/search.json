@@ -98,5 +98,15 @@
   "name": "Black out text in a PDF for good",
   "info": "How to: black out text in a PDF so nobody can get it back.",
   "href": "/how-to/black-out-text-in-a-pdf/"
+ },
+ {
+  "name": "Lost phone: get back into your accounts",
+  "info": "How to: Lost your phone with the authenticator app? How to get back in.",
+  "href": "/how-to/lost-phone-with-authenticator-app/"
+ },
+ {
+  "name": "Move Google Authenticator to a new phone",
+  "info": "How to: move Google Authenticator to a new phone.",
+  "href": "/how-to/move-google-authenticator-to-a-new-phone/"
  }
 ]

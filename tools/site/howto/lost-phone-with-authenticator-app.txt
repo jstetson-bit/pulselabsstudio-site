@@ -1,0 +1,45 @@
+title: Lost your phone with the authenticator app? How to get back in
+short: Lost phone: get back into your accounts
+search: lost phone with authenticator app, authenticator codes gone, get back in without authenticator
+description: The phone with your sign-in codes is lost, stolen or broken. What to do first, the ways back into each account, and how to be ready the next time.
+app: pls-authenticator
+card: pls-authenticator
+checked: 2026-12-22, PLS Authenticator 2.0.0
+
+You can usually get back in. Look for a backup of the codes first, then a device where you are still signed in, then the backup codes each site gave you. If you have none of these, each site has its own recovery. Start with your email account, because most other sites send their reset links there.
+
+## If the phone is lost or stolen, do this first
+
+1. **Lock or erase it from another device.** For Android, sign in at [google.com/android/find](https://www.google.com/android/find).
+2. **Call your phone company** and have the number moved to a new SIM. Text messages with codes then reach you again, and not whoever has the phone.
+3. **Change the password of your email account** and sign the lost phone out of it.
+
+## Ways back in, without our app and for free
+
+- **Your codes were synced.** If you were signed in to your Google Account inside Google Authenticator, install it on another phone and sign in. The codes come back.
+- **You are still signed in somewhere.** A computer or tablet you already use may let you in without a code. Go to the security settings there and set up the new phone.
+- **Backup codes.** Many sites gave you a list when you turned on two-step sign-in. Look in your papers, downloads and printed pages. Google's come in sets of ten, and each one works once.
+- **Another way to prove it's you.** On the sign-in page, look for "Try another way": a text to your number, a security key, a passkey on another device.
+- **Account recovery.** The last resort. Use the site's own recovery page and expect to wait. For a work or school account, call the help desk.
+
+Beware of anyone who offers to get your codes back for money. Nobody can do that, and they will ask for your password.
+
+## If you used PLS Authenticator
+
+We can't bring the codes back for you: we never have them. You can, if you have a backup file and either your master password or your recovery key.
+
+1. **Install the app on the new phone** and choose "Restore a vault" on the first screen.
+2. **Pick your backup file,** type the recovery key or the master password, and tap "Restore vault".
+   ![Restore your vault with the backup file and your recovery key or master password](/pls-authenticator/proofs/backup-3-v2.0.0.png)
+
+Without the backup file, the ways above are the ones that are left.
+
+## Be ready the next time
+
+1. **Save backup codes** for your email, bank and work accounts, on paper, not on the phone.
+2. **Keep a copy of your codes away from the phone.** In PLS Authenticator, "Back up by itself" puts a locked copy into a folder you choose after every change. Pick an SD card, a USB stick or a folder your own cloud app copies.
+   ![Automatic backup and where to keep the file](/pls-authenticator/proofs/backup-1-v2.0.0.png)
+3. **Add a second way in** where a site allows it: a security key, a passkey or a second phone.
+4. **Try it once.** Sign in with a backup code while nothing is wrong, and cross that one off.
+
+Getting a new phone while the old one still works? That is much easier: [Move Google Authenticator to a new phone](/how-to/move-google-authenticator-to-a-new-phone/).

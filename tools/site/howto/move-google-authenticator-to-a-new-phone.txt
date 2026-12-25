@@ -1,0 +1,43 @@
+title: How to move Google Authenticator to a new phone
+short: Move Google Authenticator to a new phone
+search: transfer Google Authenticator to new phone, move authenticator codes, Google Authenticator export codes
+description: Move your sign-in codes while the old phone still works: with Google's own transfer code, by sync, or into another app. And what to check before you erase it.
+app: pls-authenticator
+card: pls-authenticator
+checked: 2026-12-22, PLS Authenticator 2.0.0
+
+If the old phone still works, it takes a few minutes. Google Authenticator can show your accounts as a QR code, and the new phone scans it. **Keep the old phone until every code works on the new one.** If the old phone is already gone, go to [Lost phone: get back into your accounts](/how-to/lost-phone-with-authenticator-app/).
+
+## The free way, without our app
+
+1. **On the new phone,** install Google Authenticator and open it.
+2. **On the old phone,** open its menu and choose "Transfer codes", then "Export codes". Older versions say "Transfer accounts". Unlock the phone, pick the accounts and tap Next. A QR code appears; with many accounts there is more than one.
+3. **On the new phone,** open the menu, choose "Transfer codes", then "Import codes", and scan each code.
+
+Are you signed in to your Google Account inside Google Authenticator? Then your codes are synced, and they show up on the new phone as soon as you sign in there. That is the easiest way. It also means the codes are stored with your Google Account, so protect that account well.
+
+## Into an app that keeps the codes only on your phone
+
+PLS Authenticator reads the same transfer code. Sign-in codes are free in it, there is no account, and the app has no internet permission.
+
+1. **On the old phone,** make the QR code as in step 2 above.
+2. **On the new phone,** open PLS Authenticator, tap "Add an account", then "Scan a QR code", and hold it over the old phone's screen.
+   ![Add an account: scan a QR code, pick a picture or type the key](/pls-authenticator/proofs/add-scan-1-v2.0.0.png)
+3. **Look over what it found and tap Add.** If Google split your accounts over several codes, the app tells you which one comes next.
+4. **Make a backup.** Nothing is copied to a cloud, so this part is yours: choose "Back up my vault" and save the locked file somewhere that isn't this phone.
+   ![Export encrypted backup: the file, where to save it, and automatic backup](/pls-authenticator/proofs/backup-1-v2.0.0.png)
+
+## Before you erase the old phone
+
+1. Sign out of one account and back in, using the code from the new phone. Then do the same for the ones that matter most: email, bank, work.
+2. Compare the lists. Every account on the old phone should be on the new one.
+3. Get fresh backup codes for your email account and keep them on paper.
+4. Then remove the accounts from the old phone, or erase it.
+
+## When the codes don't work
+
+- **A code is refused:** check that the date and time on the new phone are set automatically. The codes depend on the clock.
+- **The QR code won't scan:** turn the old phone's brightness up and wipe the camera.
+- **One account is missing:** sign in to that site with a code from the old phone, turn two-step sign-in off and on again, and scan the new code it shows.
+
+Never send the transfer code to anyone, and don't leave a screenshot of it lying around. Whoever scans it can make your codes.

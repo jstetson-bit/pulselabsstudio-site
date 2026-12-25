@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.7 (2026-12-24): two How-to pages for PLS Authenticator
+- "How to move Google Authenticator to a new phone" and "Lost your phone with the authenticator app? How to get back in". Google's own free way comes first; the menu names are from Google's help pages, read on December 24.
+- The pictures are the real ones of 2.0.0 from December 22. Looked at in a browser at 1400 and 390 wide, dark look only; nothing hangs over the edge on a phone.
+
 ## v0.18.6 (2026-12-24): How to, straight answers to what people really ask
 - **New part of the site, `/how-to/`:** one page for each real question people type into a search box that one of our apps answers. The answer first, then the steps with real pictures from our test devices, the way without our app
   and without paying, and how to check that it worked. One plain link to the app at the end.
