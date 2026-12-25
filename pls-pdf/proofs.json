@@ -149,7 +149,7 @@
   {
    "id": "ocr",
    "title": "Make scans searchable",
-   "text": "On-device text recognition turns pictures of words into text you can search, select and copy.",
+   "text": "On-device text recognition turns pictures of words into text you can search, select and copy. Latin letters, Chinese, Japanese, Korean and Hindi.",
    "proofs": [
     {"file": "proofs/ocr-1-v0.46.4.png", "kind": "image", "caption": "A scanned letter after reading the text: finished, on this device", "version": "0.46.4", "captured": "Dec 23, 2026"},
     {"file": "proofs/ocr-2-v0.46.4.png", "kind": "image", "caption": "Finding \"Tomatoes\" in what used to be only a picture", "version": "0.46.4", "captured": "Dec 23, 2026"}

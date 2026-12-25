@@ -4,7 +4,7 @@ search: photo to searchable PDF, scan a document with my phone, OCR a PDF for fr
 description: A photo of a page is only a picture. How to get a straight, clean PDF whose words you can find and copy, with your phone, for free.
 app: pls-pdf
 card: pls-pdf
-checked: 2026-12-24, PLS PDF 0.46.7
+checked: 2026-12-25, PLS PDF 0.46.8
 
 A photo of a page is only a picture: your phone can't find a word in it. A scanning app straightens the page, reads the words and lays them invisibly over the picture. This is called **OCR**, text recognition. After that you can search the PDF and copy from it. On an Android phone it costs nothing, and here are two ways to do it.
 
@@ -34,7 +34,8 @@ Somebody sent you a PDF, and searching it finds nothing? Then its pages are pict
 
 - **Blurry or dark?** Take it again. The reader can't guess letters you can hardly read yourself.
 - **Handwriting:** don't count on it. PLS PDF reads print; handwriting is hit or miss.
-- **Other alphabets:** PLS PDF reads Latin letters, as in English, Spanish, French and German. With any other alphabet, try one page first and search it for a word you can see.
+- **Other alphabets:** PLS PDF reads Latin letters, as in English, Spanish, French and German, and from version 0.46.8 on Chinese, Japanese, Korean and Hindi: pick the language on the "Make searchable" page. With any other alphabet, try one page first and search it for a word you can see.
+- **A finger, a punched hole or a stain in the picture?** The cleanup brush (0.46.8 and newer) is on the page where you finish the scan. Paint over the spot and the paper comes back.
 - **Numbers that matter:** compare account numbers and amounts with the paper. An 8 can turn into a B.
 
 Keep the paper until you have checked the PDF, and keep originals that somebody may ask for, like a title or a birth certificate.
