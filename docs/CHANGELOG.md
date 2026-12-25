@@ -1,10 +1,18 @@
 # Changelog
 
-## v0.18.15 (2026-12-25): Keyboard Studio 1.25.0, and "Can a keyboard see what you type?"
-- Goes live with Keyboard Studio 1.25.0, not before: the page names what that version does.
+## v0.18.18 (2026-12-25): Keyboard Studio 1.25.0, and "Can a keyboard see what you type?"
+- 1.25.0 is public on Google Play since 1:23 AM CT, so the page may say what it does.
 - Keyboard Studio's page: "Save everything" with a real screen, and the space bar that moves the cursor. 22 features, 12 captures.
 - Its privacy policy now names everything the keyboard learns. Until today it spoke of words only; it also remembers email addresses, phone numbers, street and web addresses you type, to offer them again, and has for a long time. New since 1.25.0: card, social security and account numbers never, nothing in private browser tabs, number and date boxes.
 - A tenth How-to page: "Can a keyboard app see what you type? How to check yours", with Android's own warning explained. By the RT0 seat; the paragraph about our keyboard brought up to 1.25.0.
+
+## v0.18.17 (2026-12-25): Keyboard Studio's page says what the app asks for
+- The page said "The only permission at install is vibration." Not true: the app also declares the microphone and screen capture. It now says when each is asked for, the way the privacy page already does. Read in the app's own code: the microphone on the first use of voice typing, screen capture by Android's own question.
+
+## v0.18.16 (2026-12-25): the How-to pages really are on the website
+- **They never were.** Every address under /how-to/ answered "That page isn't here" since the first one went in on December 24, while the site map sent search engines there. Seen on December 25, 1:16 AM CT. The recipe that picks the public folders (`tools/site/assemble.sh`) only took folders with a `proofs.json` or a `privacy.html`, and how-to/ has neither. Now every folder the site map names ships too.
+- **New check, `tools/site/served.py`:** runs the real recipe on a hollow copy of the site and says which address of the site map, and which link or picture in a page, would lead nowhere, and whether anything internal would be public. `--live` asks the website for every address in the site map. With the old recipe it names 10 of 38 addresses; now 0, and 2,616 links lead somewhere. Its own test: `tests/test_served.py`, 7 of 7.
+- The server's README no longer asks to change two recipes together: GitHub's own copy only forwards here.
 
 ## v0.18.14 (2026-12-25): PLS Radar has its own page, and two answers
 - PLS Radar is live on Google Play, but its address here only forwarded to the products page. Now a real page like the other apps have: features, specs, nine real screens, support, share card, in the site map. The home page, the products page and the site search lead to it; its button goes to Google Play.

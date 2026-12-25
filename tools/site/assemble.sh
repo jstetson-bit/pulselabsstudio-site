@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Builds the public pages of pulselabsstudio.com from this repo into a folder: the same recipe as the "Assemble site"
-# step in .github/workflows/pages.yml, minus the sealed build files (those come from the "vault" release).
-# Used by our own server (tools/server/pulse-site-sync.sh). Keep the two recipes the same: when one changes, change both.
+# Builds the public pages of pulselabsstudio.com from this repo into a folder: without the sealed build files
+# (those come from the "vault" release). GitHub's own copy only forwards here, so this is the one recipe.
+# Used by our own server (tools/server/pulse-site-sync.sh).
+# After a change: python3 tools/site/served.py (does every page the site map and the links name really ship?)
 #   usage: tools/site/assemble.sh <output-folder>      (run from the repo root; the folder is created, must be empty)
 set -euo pipefail
 out=${1:?output folder}
@@ -11,8 +12,11 @@ cp ./*.html CNAME store-links.json robots.txt sitemap.xml "$out"/
 cp -r store-listings "$out"/
 [ -d pls-zip ] && cp -r pls-zip "$out"/
 [ -d assets ] && cp -r assets "$out"/
-# Product folders ship when they hold a proofs.json (features page) or a privacy.html (store listings link to it).
-for d in */; do if [ -f "${d}proofs.json" ] || [ -f "${d}privacy.html" ]; then cp -r "$d" "$out"/; fi; done
+# Product folders ship when they hold a proofs.json (features page) or a privacy.html (store listings link to it), and
+# every folder the site map names ships too: how-to/ has neither file and answered 404 while search engines were sent there.
+for d in */; do
+  if [ -f "${d}proofs.json" ] || [ -f "${d}privacy.html" ] || grep -qF "<loc>https://pulselabsstudio.com/${d}" sitemap.xml; then cp -r "$d" "$out"/; fi
+done
 cp ./*.js "$out"/ 2>/dev/null || true
 if [ -d EOD ]; then cp -r EOD "$out"/; rm -rf "$out"/EOD/engine; fi
 # Lowercase /eod/ redirect is generated here, not stored in the repo (a repo holding both EOD/ and eod/ breaks Windows clones).
