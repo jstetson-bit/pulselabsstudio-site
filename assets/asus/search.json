@@ -100,6 +100,16 @@
   "href": "/how-to/black-out-text-in-a-pdf/"
  },
  {
+  "name": "Fill out and send back a form without a printer",
+  "info": "How to: fill out a form on your phone and send it back, no printer.",
+  "href": "/how-to/fill-out-a-form-on-your-phone-without-a-printer/"
+ },
+ {
+  "name": "Fill out a PDF that won’t let you type",
+  "info": "How to: fill out a PDF that won’t let you type in it.",
+  "href": "/how-to/fill-out-a-pdf-that-wont-let-you-type/"
+ },
+ {
   "name": "Lost phone: get back into your accounts",
   "info": "How to: Lost your phone with the authenticator app? How to get back in.",
   "href": "/how-to/lost-phone-with-authenticator-app/"
@@ -108,5 +118,15 @@
   "name": "Move Google Authenticator to a new phone",
   "info": "How to: move Google Authenticator to a new phone.",
   "href": "/how-to/move-google-authenticator-to-a-new-phone/"
+ },
+ {
+  "name": "Sign a PDF on Android for free",
+  "info": "How to: sign a PDF on an Android phone for free.",
+  "href": "/how-to/sign-a-pdf-on-android-for-free/"
+ },
+ {
+  "name": "Turn a photo of paper into a searchable PDF",
+  "info": "How to: turn a photo of paper into a PDF you can search.",
+  "href": "/how-to/turn-a-photo-of-paper-into-a-searchable-pdf/"
  }
 ]

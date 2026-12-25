@@ -1,0 +1,40 @@
+title: How to turn a photo of paper into a PDF you can search
+short: Turn a photo of paper into a searchable PDF
+search: photo to searchable PDF, scan a document with my phone, OCR a PDF for free, make a scanned PDF searchable
+description: A photo of a page is only a picture. How to get a straight, clean PDF whose words you can find and copy, with your phone, for free.
+app: pls-pdf
+card: pls-pdf
+checked: 2026-12-24, PLS PDF 0.46.7
+
+A photo of a page is only a picture: your phone can't find a word in it. A scanning app straightens the page, reads the words and lays them invisibly over the picture. This is called **OCR**, text recognition. After that you can search the PDF and copy from it. On an Android phone it costs nothing, and here are two ways to do it.
+
+## With PLS PDF, step by step
+
+Scanning paper is free in PLS PDF, and so is reading the words while you scan. It all happens on the phone; the page is never uploaded.
+
+1. **Lay the page flat on something darker than the paper,** in good light, without your own shadow on it.
+2. **Tap "Scan paper" on the first screen.** Leave "Searchable OCR" on. The round button takes the picture. "Gallery" takes photos you already have.
+3. **Check the four corners.** The app looks for the edges of the page. If a red dot sits wrong, drag it onto the corner, then tap "Straighten".
+   ![A photo of a letter lying at an angle, with the four corners marked](/pls-pdf/proofs/scan-1-v0.46.4.png)
+4. **Pick a look:** Color, Grayscale or High contrast. High contrast is good for plain print, Color for stamps and photos. "Add page" takes the next sheet into the same PDF.
+   ![The straightened page, three looks and the Searchable OCR switch](/pls-pdf/proofs/scan-2-v0.46.4.png)
+5. **Tap "Create PDF" and choose where to save it.** Then open it and search for a word you can see on the page.
+   ![Searching the scan: "Tomatoes" is found and marked on the page](/pls-pdf/proofs/ocr-2-v0.46.4.png)
+
+## You already have a scan nobody can search
+
+Somebody sent you a PDF, and searching it finds nothing? Then its pages are pictures. In PLS PDF, "Make searchable (OCR)" adds the words to a PDF you already have. This one is part of PLS PDF Pro, $19.99 once, no subscription. With only a page or two, there is a free way around it: take a screenshot of each page and bring it in through "Scan paper" and "Gallery".
+
+## Without our app, for free
+
+- **Google Drive on Android:** open the Drive app, tap the camera at the bottom right, take the picture, tap Done, choose .pdf and save. Google says these scans are searchable. They are stored in your Google account.
+- **Google Docs on a computer:** put the photo or PDF into Google Drive, right-click it, choose "Open with", then "Google Docs". You get the words as text you can edit, not a copy of the page. Google recommends files of 2 MB or less, and tables and columns often don't make it.
+
+## When words are missing or wrong
+
+- **Blurry or dark?** Take it again. The reader can't guess letters you can hardly read yourself.
+- **Handwriting:** don't count on it. PLS PDF reads print; handwriting is hit or miss.
+- **Other alphabets:** PLS PDF starts out reading Latin letters, as in English, Spanish, French and German. For Chinese, Japanese, Korean or Hindi, open Settings and change "Language of your scans" before you scan.
+- **Numbers that matter:** compare account numbers and amounts with the paper. An 8 can turn into a B.
+
+Keep the paper until you have checked the PDF, and keep originals that somebody may ask for, like a title or a birth certificate.

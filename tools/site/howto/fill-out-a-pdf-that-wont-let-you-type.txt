@@ -1,0 +1,42 @@
+title: How to fill out a PDF that won’t let you type in it
+short: Fill out a PDF that won’t let you type
+search: can't type in PDF form, fill out a non-fillable PDF on Android, PDF form has no boxes to type in, write on a PDF on my phone
+description: Many forms are only a picture of a form, with nothing to type into. Put your words on top of it instead, on your phone. Plus the free ways without our app.
+app: pls-fill-sign
+card: pls-fill-sign
+checked: 2026-12-24, PLS Fill & Sign 0.4.1
+
+There are two kinds of PDF forms. One has real boxes: you tap, and the keyboard comes up. The other only looks like a form. It is a flat page, often a scan, and no app will find a box in it. You don't need the boxes. You need an app that puts your words **on top** of the page. Here is how, on an Android phone and on a computer.
+
+## On an Android phone, step by step
+
+PLS Fill & Sign treats every PDF this way, with or without boxes. Opening, filling in and signing are free. Saving and sending the finished form is part of its Pro, $9.99 once, no subscription. You can fill in the whole form first and decide then.
+
+1. **Tap "Open a form"** and pick the PDF. If it came by email, use Share or "Open with" there and pick PLS Fill & Sign.
+2. **Tap "Text" at the bottom, then the line where the words go.** Type, and tap "Put it on the form".
+   ![A made-up client form, filled in right on the page](/assets/product-media/fs41-form.webp)
+3. **Not quite on the line?** Tap your words and drag the yellow "Move". "Resize" and the A− and A+ buttons change how big they are.
+   ![The small bar beside a word: smaller, bigger, change, color, copy, delete](/assets/product-media/fs41-bar.webp)
+4. **Boxes to check:** pick "Check" or "X" and tap the box. "Date" puts in today's date. Spread two fingers to zoom in on the tiny ones.
+5. **Sign it:** tap "Sign", tap the line, and draw your name with your finger.
+6. **Tap "Save & send".** You get a new PDF. The empty form stays as it was.
+
+## Without our app, and without paying
+
+- **Try the boxes first.** In the Google Drive app, open the PDF, tap Edit, then Form Filling. If Form Filling isn't there, the form is most likely a flat one.
+- **On a Mac:** open it in Preview, show the Markup toolbar, and add a text box for each answer.
+- **On Windows, Mac or Linux:** LibreOffice is free. Open the PDF in LibreOffice Draw, put a text box on each line, and export it as a PDF.
+- **By hand on the phone:** Files by Google lets you write on a PDF with its Pen. "Save copy" puts the result in your Google Drive. That works for a few words and a signature, less well for a whole page.
+- **On paper:** print it, fill it in, and scan it with your phone.
+
+## Other reasons a form won't let you type
+
+- **It asks for a password.** Whoever sent it locked it. Ask them for the password or an open copy.
+- **It only says "Please wait…".** That is an older kind of form that most phone apps can't show. Ask the office for a plain PDF, or open it on a computer in Adobe Acrobat Reader.
+- **You are looking at a preview.** Mail apps often show a PDF without letting you change it. Save the file first, then open it in the app you want.
+
+## Before you send it
+
+1. Open the finished PDF once more and look at every page.
+2. Check that no words run over a line or into the next box.
+3. Look for a second signature or initials on the last page. That is the one people miss.
