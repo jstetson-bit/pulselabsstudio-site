@@ -71,7 +71,7 @@
           .catch(function (x) { if (/confirm/i.test(x.message)) { say('Your email isn\'t verified yet. '); var b = document.createElement('a'); b.href = '#'; b.textContent = 'Send the link again'; b.onclick = function (ev) { ev.preventDefault(); PLS.resend(v('em')).then(function () { say('Sent. Check your email.', true); }); }; document.getElementById('msg').appendChild(b); } else say(/invalid/i.test(x.message) ? 'That email or password didn\'t work.' : x.message); }); };
     }
   }
-  var tab = 'products';
+  var tab = 'products', waiting = 0; // waiting: just paid, the key is still on its way (1), or late (2)
   function dash() {
     var u = PLS.user();
     root.innerHTML = (note ? '<div class="card" style="border-color:var(--green);margin-bottom:14px">' + note + '</div>' : '') +
@@ -81,9 +81,11 @@
     var pane = document.getElementById('pane');
     if (tab === 'products') Promise.all([PLS.keys(), PLS.catalog().catch(function () { return []; })]).then(function (r) {
       var ks = r[0], names = {}; r[1].forEach(function (p) { names[p.id] = p.name; });
-      pane.innerHTML = !ks.length ? '<p>Nothing bought yet. <a href="products.html">See the products</a></p>' : ks.map(function (k) {
+      if (waiting && ks.some(function (k) { return Date.now() - new Date(k.issued_at) < 6e5; })) waiting = 0;
+      var soon = waiting ? '<p><b>Your payment went through.</b> ' + (waiting === 1 ? 'Your key is on its way and shows up here by itself, usually within a minute. It also comes by email.' : 'Your key is taking longer than usual. It comes by email too. If neither is here in an hour, write to <a href="mailto:support@pulselabsstudio.com">support@pulselabsstudio.com</a>.') + '</p>' : '';
+      pane.innerHTML = soon + (!ks.length ? (soon ? '' : '<p>Nothing bought yet. <a href="products.html">See the products</a></p>') : ks.map(function (k) {
         return '<div class="row" style="display:block"><b>' + PLS.esc(names[k.product_id] || k.product_id) + '</b> <span class="sub" style="font-size:13px">since ' + new Date(k.issued_at).toLocaleDateString('en-US') + '</span>' + (k.revoked ? ' <span class="badge">refunded</span>' : '') +
-          '<div class="key">' + PLS.esc(k.pulse_key) + '</div><button class="btn ghost" style="margin-top:8px" data-copy="' + PLS.esc(k.pulse_key) + '">Copy key</button> <span class="sub" style="font-size:13px">In the app: ghost "i" → Unlock → paste.</span></div>'; }).join('');
+          '<div class="key">' + PLS.esc(k.pulse_key) + '</div><button class="btn ghost" style="margin-top:8px" data-copy="' + PLS.esc(k.pulse_key) + '">Copy key</button> <span class="sub" style="font-size:13px">In the app: ghost "i" → Unlock → paste.</span></div>'; }).join(''));
     }).catch(function (e) { pane.innerHTML = '<p class="msg err">' + PLS.esc(e.message) + '</p>'; });
     else if (tab === 'orders') PLS.orders().then(function (os) {
       pane.innerHTML = !os.length ? '<p>No orders yet.</p>' : os.map(function (o) {
@@ -108,8 +110,8 @@
   PLS.fromEmailLink().then(function (type) {
     if (type === 'recovery') { view = 'reset'; return draw(); }
     if (type) note = '<b>Email verified ✔</b> Your account is ready.';
-    if (paid) { history.replaceState(null, '', location.pathname); note = '<b>Thank you! ✔</b> Your keys appear under My products within a minute.'; tab = 'products'; PLS.clearCart();
-      var n = 0, t = setInterval(function () { if (++n > 8 || tab !== 'products' || !PLS.user()) return clearInterval(t); dash(); }, 8000); }
+    if (paid) { history.replaceState(null, '', location.pathname); note = '<b>Thank you! ✔</b> Your keys appear under My products within a minute.'; tab = 'products'; waiting = 1; PLS.clearCart();
+      var n = 0, t = setInterval(function () { if (!waiting || !PLS.user()) return clearInterval(t); if (++n > 30) { waiting = 2; clearInterval(t); } if (tab === 'products') dash(); }, 8000); }
     return PLS.refresh();
   }).then(function () { PLS.header(); draw(); }).catch(function () { draw(); });
 })();

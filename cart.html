@@ -41,13 +41,13 @@
   var body = document.getElementById('body');
   if (!PLS.ready) { body.innerHTML = '<div class="soon">The store opens soon.</div>'; return; }
   function draw() {
-    Promise.all([PLS.refresh().then(PLS.catalog), PLS.cart()]).then(function (r) {
-      var cat = {}, c = r[1]; r[0].forEach(function (p) { cat[p.id] = p; });
+    PLS.refresh().then(function () { return Promise.all([PLS.catalog(), PLS.cart(), PLS.user() ? PLS.keys().catch(function () { return []; }) : []]); }).then(function (r) {
+      var cat = {}, c = r[1], own = {}; (r[2] || []).forEach(function (k) { if (!k.revoked) own[k.product_id] = 1; }); r[0].forEach(function (p) { cat[p.id] = p; });
       var ids = Object.keys(c).filter(function (id) { return cat[id]; });
       if (!ids.length) { body.innerHTML = '<p>Your cart is empty.</p><a class="btn" style="display:inline-block;text-decoration:none" href="products.html">See the products</a>'; return; }
       var total = 0;
       var rows = ids.map(function (id) { var p = cat[id]; total += p.price_cents * c[id];
-        return '<div class="row"><div class="grow"><b>' + PLS.esc(p.name) + '</b>' + (c[id] > 1 ? ' × ' + c[id] : '') + '<div class="sys">' + PLS.sys(p.systems) + '</div></div><div class="price" style="font-size:18px">' + PLS.money(p.price_cents * c[id]) + '</div><button class="round undo" style="width:44px;height:44px;font-size:20px" data-remove="' + PLS.esc(id) + '" aria-label="Take ' + PLS.esc(p.name) + ' out">↶</button></div>'; }).join('');
+        return '<div class="row"><div class="grow"><b>' + PLS.esc(p.name) + '</b>' + (c[id] > 1 ? ' × ' + c[id] : '') + '<div class="sys">' + PLS.sys(p.systems) + '</div>' + (own[id] ? '<div class="msg">You already have this one. <a href="account.html">Your key is on your account page</a>.</div>' : '') + '</div><div class="price" style="font-size:18px">' + PLS.money(p.price_cents * c[id]) + '</div><button class="round undo" style="width:44px;height:44px;font-size:20px" data-remove="' + PLS.esc(id) + '" aria-label="Take ' + PLS.esc(p.name) + ' out">↶</button></div>'; }).join('');
       var who = !PLS.user() ? '<p class="msg">Sign in (or make an account) to check out, so your purchase is saved to you. <a href="account.html">Sign in</a></p>'
               : !PLS.verified() ? '<p class="msg err">Verify your email first: tap the link in the email we sent. <button class="btn ghost" id="resend">Send it again</button></p>' : '';
       body.innerHTML = rows + '<div class="row"><div class="grow"><b>Total</b><div class="sub" style="margin:0;font-size:13px">Sales tax, if any, is added in the payment window.</div></div><div class="price">' + PLS.money(total) + '</div></div>' + who +
