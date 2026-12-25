@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.18.27 (2026-12-25): pictures of what is public today
+- **PLS PDF's page:** 49 new pictures from version 0.46.9, the five big ones too, with the version and the day under each. New subjects: the menu in the light look, the cleanup brush before and after.
+- **PLS Authenticator's page:** 50 pictures from version 2.1.0 and the words for it. Setup asks for the top or the bottom row of the recovery key.
+- **How to black out text in a PDF:** what 0.46.9 takes out that older versions left in the file, and what to do with a file made by an older one.
+- Seven How-to pages show the new pictures. Each step and button name was compared with the public version.
+- **Keyboard Studio's page:** KeyBasher's right name, 26 fonts, and which parts are Pro.
+- `tools/site/page_pictures.py` writes a page's gallery from its `proofs.json`.
+
 ## v0.18.26 (2026-12-25): two answers, a PDF for email and a keyboard for a new phone
 - Make a PDF small enough to email: on a phone, a Mac and a PC, with the sizes we measured and the free ways. It says that scans made with PLS PDF itself keep their size in version 0.46.8.
 - Move your keyboard and its words to a new phone: what Gboard, SwiftKey and Samsung Keyboard bring along, and Keyboard Studio's one file, saved and brought back for free.
