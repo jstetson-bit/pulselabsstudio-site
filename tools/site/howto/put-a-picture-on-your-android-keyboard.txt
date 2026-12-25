@@ -27,13 +27,13 @@ The steps are from [Microsoft's page](https://support.microsoft.com/topic/839761
 
 Your own wallpaper is free, and the picture stays on your phone: the app has no internet permission.
 
-1. **Open Keyboard Studio and go to "Wallpaper, letters and keys".** The Wallpaper card is at the top.
+1. **Open Keyboard Studio, tap "SIMPLE", then "Next" until you are at step 3,** "Wallpaper, letters and keys". The wallpaper choices are there.
    ![The Wallpaper card, under the keyboard you are building](/keyboard-studio/proofs/howto-wallpaper-v1.24.335.png)
 2. **Tap "+ Choose a wallpaper picture"** and pick one.
 3. **Under "Where it shows", tap "Frame + behind keys".** "Frame only" puts it around the keys, "Behind keys only" leaves the border plain.
    ![A sunset behind the keys](/keyboard-studio/proofs/howto-behind-keys-v1.24.335.png)
-4. **Use "Darken picture"** until every letter is easy to read.
-5. **Press the green APPLY button** at the end, and it is your keyboard in every app.
+4. **Darken the picture** if you have to look for a letter: "None", "Light", "Medium" or "Heavy".
+5. **Go on to the last step and press the green "APPLY" button,** and it is your keyboard in every app.
    ![The finished keyboard, typing a name](/keyboard-studio/proofs/howto-typing-v1.24.335.png)
 
 Turning a flat picture of a whole keyboard into working keys is something else. That is part of Pro, $9.99 once.

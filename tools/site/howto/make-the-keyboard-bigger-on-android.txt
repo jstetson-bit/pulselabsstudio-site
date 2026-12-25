@@ -5,6 +5,7 @@ description: Keys too small for your thumbs? Where the size setting is on Samsun
 app: keyboard-studio
 card: keyboard-studio
 checked: 2026-12-24, Keyboard Studio 1.24.335
+not ours: Size and transparency, Resize
 
 The keyboard has its own size setting, separate from the phone's text size. On a Samsung phone it is called "Size and transparency", in Gboard it is "Resize". Both are free and take a minute. If the keys are still too small, turn the phone on its side or use a keyboard that lets you close the gaps between the keys.
 
@@ -27,14 +28,14 @@ Not sure which keyboard you have? Look in the phone's settings for "On-screen ke
 
 The size settings are free. You see the result on the keyboard at the top of the screen while you slide.
 
-1. **Open Keyboard Studio and go to "Wallpaper, letters and keys".**
-2. **Slide "Keyboard height" to the right.** It goes up to 140 percent.
+1. **Open Keyboard Studio, tap "SIMPLE", then "Next" until you are at step 3,** "Wallpaper, letters and keys".
+2. **Slide the keyboard height to the right.** It goes up to 140 percent.
    ![Keyboard height turned up; the keyboard above grows with it](/keyboard-studio/proofs/howto-height-v1.24.335.png)
 3. **Tap "Close the gaps (keys touch)".** The keys grow into the space between them, so each one is easier to hit and the keyboard takes no more room.
    ![Close the gaps, and the gap slider under it](/keyboard-studio/proofs/howto-gaps-v1.24.335.png)
-4. **Turn "Border around the keys" off** on a small phone. That gives its room to the keys.
+4. **Turn the border around the keys off** on a small phone. That gives its room to the keys.
 
-"Reset keys" puts all of it back.
+"Reset keys (size, gaps, colors)" puts all of it back.
 
 ## Three things that help without any setting
 

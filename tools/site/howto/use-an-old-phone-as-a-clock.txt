@@ -15,7 +15,7 @@ Most Android phones have a screen saver that shows a clock. On a Pixel it goes l
 1. **Open Settings, then "Display & touch", then "Screen saver",** and turn on "Use screen saver".
    ![Android's own screen saver page](/pls-clock-hud/proofs/howto-screen-saver-v2.18.25.png)
 2. **Pick a clock** from the list.
-3. **Tap "When to show"** and choose "While charging".
+3. **Tap "When to show"** (older versions say "When to start") and choose "While charging".
 4. **Set "Low light mode"** if your phone has it. In a dark room it switches to a dim clock or turns the screen off.
 
 The clock comes up when the screen times out. If you press the power button, it stays away. [Google's page about it](https://support.google.com/pixelphone/answer/2818748) has the details.
@@ -28,7 +28,7 @@ PLS Clock HUD fills the screen with the time and the date. The clock, the date, 
    ![The free clock on a phone standing on its side](/pls-clock-hud/proofs/howto-clock-v2.18.25.png)
 2. **Tap DIM until it suits the room.** Each tap goes one step down: 75, 50, 25, 15 and 10 percent. One more tap brings back full brightness.
    ![The same clock, dimmed for the night](/pls-clock-hud/proofs/howto-dim-v2.18.25.png)
-3. **Leave the phone alone.** The buttons at the top go away by themselves. "Keep the screen on" and "Burn-in protection", which shifts the picture a tiny bit each minute, are already on in Settings.
+3. **Leave the phone alone.** The buttons at the top go away by themselves. "Keep the screen on" and "Burn-in protection (tiny shift each minute)" are already on in Settings.
    ![Keep the screen on, in the app's settings](/pls-clock-hud/proofs/howto-keep-on-v2.18.25.png)
 
 The color themes, more weather places, and the app as the phone's screen saver are part of Pro, $9.99 once.
@@ -37,7 +37,7 @@ The color themes, more weather places, and the app as the phone's screen saver a
 
 - **Clean out the old phone first.** Remove accounts and photos you don't need there. A clock doesn't need a SIM card.
 - **Take off a thick case** and give the phone some air. A phone that is always charging gets warm.
-- **Limit the charge** if the phone offers it. Look for "battery protection" or "80%" in the battery settings.
+- **Limit the charge** if the phone offers it. Look for battery protection, or a limit of 80 percent, in the battery settings.
 - **Look at the back now and then.** If it bulges or the screen lifts, unplug it and don't use it any more.
 - **Turn off notifications,** or switch on Do Not Disturb, so nothing lights up at night.
 

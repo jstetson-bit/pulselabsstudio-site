@@ -5,6 +5,7 @@ description: Yes, every keyboard can. What matters is whether it can send it any
 app: keyboard-studio
 card: keyboard-studio
 checked: 2026-12-24, Keyboard Studio 1.24.335
+not ours: Apps, On-screen keyboard, Permissions, All permissions, have full network access, Data safety
 
 Yes. Whatever keyboard you use, every letter goes through it, passwords too. That is how a keyboard works. The question that matters is whether the app can send any of it away. On Android you can check that yourself in a minute, for free and without our app: look at whether it has internet access, and read what its store page says about data.
 
