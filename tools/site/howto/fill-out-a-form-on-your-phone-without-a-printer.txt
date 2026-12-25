@@ -5,6 +5,7 @@ description: Somebody emailed you a form to fill out, sign and send back. Do it 
 app: pls-fill-sign
 card: pls-fill-sign
 checked: 2026-12-24, PLS Fill & Sign 0.4.1
+not ours: Open with, N/A
 
 Save the form from the email, open it in an app that can write on a PDF, fill it in, sign with your finger and send the new file back as a reply. No printer, no scanner. What catches people is the end: some apps let you do all the work and ask for money when you want to save. So here is what costs what, before you start.
 

@@ -6,6 +6,11 @@
 ## v0.18.x, waits for the day PLS Fill & Sign 0.4.1 is public: the version with Pro
 - The Fill & Sign page says what is free (opening, filling, signing) and what Pro does (saving and sending, $9.99 once), and that whoever had the app before keeps it free. Six new pictures from the real 0.4.1.
 
+## v0.18.10 (2026-12-24): do the How-to pages still name the right buttons?
+- **New check, `tools/site/howto_buttons.py`:** takes every "quoted button" of a page and looks for it in the code of the version Google Play gives people today. A button that got a new name is reported with its line and the closest new name. When a release tag doesn't hold the app's code it says "can't tell" and does not pass.
+- Today: 5 pages, 34 names, all there. Against PLS PDF 0.46.4 it finds the one that changed since ("Add another page" became "Add page"). Its own test: `tests/test_howto_buttons.py`, 6 of 6.
+- "Turn a photo of paper into a PDF you can search" no longer sends people to the setting for Chinese, Japanese, Korean and Hindi. Read in the app's code: on Android 15 those words don't reach the file. The fix is built (farm pull request 975) and waits for its phone test; the line comes back with the version that has it.
+
 ## v0.18.9 (2026-12-24): two privacy pages say what the apps do today
 - **Pulse Gallery:** the page still described the plan of December 18 (cloud folders, "internet only for cloud folders"). Version 0.16.0, the one Google is looking at, has no cloud folders; it finds pictures by what is in them, groups people and reads places, all on the phone. The page says what is worked out, where it stays, how to erase it, what each permission is for, and that the locked folder goes with the app.
 - **Pulse 128:** the page said "no internet permission". Since 0.15 the app has it for one thing, PC link: your own PC's readings on your phone, over your home Wi-Fi, after a 6-digit code, read-only. The page says so, with the permission named.
