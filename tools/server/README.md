@@ -11,7 +11,7 @@ The code, the records and the farm keep going through GitHub exactly as before; 
 | Piece | What it does |
 |---|---|
 | `pulse-site-sync.sh` (timer, every 2 min, user `pulse-site`) | Copies the newest pages (git) and sealed build files (the `vault` release) from GitHub. Publishes a commit only after every build file it needs is here. Removes build files GitHub retired. No tokens. |
-| `tools/site/assemble.sh` | The recipe for which files are public: the same as the "Assemble site" step in `.github/workflows/pages.yml`. **Change both together.** |
+| `tools/site/assemble.sh` | The recipe for which files are public. **After a change, and after a new kind of page, run `python3 tools/site/served.py`; once it is live, the same with `--live`.** |
 | `pulse-site-golive.sh` (timer, every min, root) | Writes Caddy's site file from what GoDaddy's name servers say. The test address is always served; `pulselabsstudio.com` and `www` turn on by themselves when their records point at this server, and off again if they move back. |
 | `caddy-sites-import.sh` | Keeps the website's line in Caddy's main file when the PLS Notify installer rewrites it. |
 | `install.sh` | Sets all of it up; safe to run again. Run through a droplet job (farm repo, `droplet-jobs` branch). |
