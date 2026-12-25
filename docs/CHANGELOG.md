@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.26 (2026-12-25): two answers, a PDF for email and a keyboard for a new phone
+- Make a PDF small enough to email: on a phone, a Mac and a PC, with the sizes we measured and the free ways. It says that scans made with PLS PDF itself keep their size in version 0.46.8.
+- Move your keyboard and its words to a new phone: what Gboard, SwiftKey and Samsung Keyboard bring along, and Keyboard Studio's one file, saved and brought back for free.
+
 ## v0.18.25 (2026-12-25): the cart tells the price as it is
 - **Cart:** it said sales tax is added in the payment window. Our prices include it: what the cart shows is what you pay.
 - **PLS Clock HUD's page:** ten one-tap looks, not nine; the speed limit sign needs data too; the status bar shows mobile data, not 5G or LTE; how alarms and reminders ring.
