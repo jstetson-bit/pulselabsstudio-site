@@ -18,11 +18,11 @@ PLS PDF does it right on the phone, and the file is never uploaded. Blacking out
 
 1. **Work on a copy.** Taking words out is meant to be final. Keep the original somewhere else.
 2. **Open the PDF, tap MENU, then "Black out (redact)".** "Draw black-out boxes" lets you drag a box over anything on the page. "Find private data" looks for emails, phone numbers, Social Security numbers, long numbers and words you type in.
-   ![Find private data: an email and an account number found, both checked](/pls-pdf/proofs/redact-1-v0.46.4.png)
+   ![Find private data: an email, a phone number and an account number found, all checked](/pls-pdf/proofs/redact-1-v0.46.9.webp)
 3. **Uncheck what should stay,** then tap "Black out selected". The app says what will happen before it does anything.
-   ![The question before it happens: black it out, go back, or flatten those pages](/pls-pdf/proofs/redact-2-v0.46.4.png)
+   ![The question before it happens: black it out, go back, or flatten those pages](/pls-pdf/proofs/redact-2-v0.46.9.webp)
 4. **Tap "Black it out", look over the page and save.** Until you save, Undo brings the words back. After that nobody can select or copy them any more; the rest of the page stays normal text.
-   ![Both spots blacked out, everything else still selectable text](/pls-pdf/proofs/redact-3-v0.46.4.png)
+   ![All of them blacked out, everything else still selectable text](/pls-pdf/proofs/redact-3-v0.46.9.webp)
 
 "Flatten those pages" in step 3 is the most thorough way: it turns the marked pages into pictures. Nothing on them can be selected afterward, not even the harmless parts.
 

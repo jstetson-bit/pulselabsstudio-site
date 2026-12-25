@@ -16,9 +16,9 @@ Scanning, saving and sending are free in PLS PDF. There is no account, and the p
 1. **Take the sheets off the clipboard and lay the first one flat** on something darker than the paper. Smooth out the folds and keep your own shadow off it.
 2. **Tap "Scan paper" on the first screen,** then the round button, and take the picture. Get all four corners in.
 3. **Check the corners.** If a red dot sits wrong, drag it onto the corner of the page. Then tap "Straighten".
-   ![A photo of a letter lying at an angle, with the four corners marked](/pls-pdf/proofs/scan-1-v0.46.4.png)
+   ![A photo of a letter lying at an angle, with the four corners marked](/pls-pdf/proofs/scan-1-v0.46.9.webp)
 4. **Pick a look.** "High contrast" makes plain print stand out. Take "Color" when there are stamps, colored copies or a signature in blue ink.
-   ![The straightened page, three looks and the way to add another page](/pls-pdf/proofs/scan-2-v0.46.4.png)
+   ![The straightened page, three looks and the way to add another page](/pls-pdf/proofs/scan-2-v0.46.9.webp)
 5. **Tap "Add page" for the next sheet,** and again until all of them are in: the back side too, if anything is written on it.
 6. **Tap "Create PDF" and save it** under a name the office can find, such as the load number and the letters BOL.
 7. **Send it.** Tap MENU, then "Save, share & protect", then "Share or email", and pick your email or messaging app.
