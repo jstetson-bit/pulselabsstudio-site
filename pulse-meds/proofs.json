@@ -59,11 +59,8 @@
   {
    "id": "schedules",
    "title": "Schedules",
-   "text": "Once a day or several times a day, free. Every other day, weekly and custom patterns come with the one-time unlock.",
-   "proofs": [
-     {"file": "proofs/schedules-1-v0.2.1.png", "kind": "image", "caption": "Once a day at a set time, or add more times", "version": "0.2.1", "captured": "Nov 19, 2026"},
-     {"file": "proofs/schedules-2-v0.2.1.png", "kind": "image", "caption": "Other schedules (one-time unlock)", "version": "0.2.1", "captured": "Nov 19, 2026"}
-   ]
+   "text": "Once a day or several times a day, every other day, on chosen weekdays, every few days, days on and days off, or every so many hours. All of it is free.",
+   "proofs": []
   },
   {
    "id": "alarm-takeover",
