@@ -209,7 +209,7 @@
   {
    "id": "offline",
    "title": "Offline and private",
-   "text": "No internet permission: nothing you type leaves the phone. The only permission at install is vibration.",
+   "text": "No internet permission: the keyboard can't send anything you type. It asks for the microphone only when you first use voice typing, which your phone's own speech service does. Android asks you before a screen capture.",
    "proofs": []
   }
  ],

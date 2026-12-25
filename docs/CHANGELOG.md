@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.18.17 (2026-12-25): Keyboard Studio's page says what the app asks for
+- The page said "The only permission at install is vibration." Not true: the app also declares the microphone and screen capture. It now says when each is asked for, the way the privacy page already does. Read in the app's own code: the microphone on the first use of voice typing, screen capture by Android's own question.
+
 ## v0.18.14 (2026-12-25): PLS Radar has its own page, and two answers
 - PLS Radar is live on Google Play, but its address here only forwarded to the products page. Now a real page like the other apps have: features, specs, nine real screens, support, share card, in the site map. The home page, the products page and the site search lead to it; its button goes to Google Play.
 - Two How-to pages: "Why does the radar show rain when it isn't raining?" and "What do the colors on a weather radar mean?" Facts from the National Weather Service and NOAA, read on December 24, linked where they stand.
