@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 APPS = {
     'pls-pdf': ('PLS PDF', 'Scan, edit, fill out and sign PDFs on Android and Windows. Works offline, no subscription.', 'plspdf'),
     'pls-fill-sign': ('PLS Fill & Sign', 'Open a PDF form, fill it out right on the page and sign it with your finger.', 'pls-fill-sign'),
+    'pls-radar': ('PLS Radar', 'Live radar, the whole forecast and severe weather alerts across the United States. No ads.', 'pls-radar'),
     'pulsemark': ('PlsMark', 'Screenshots and markup for Windows, Android and Chrome. Works offline, no account.', 'plsmark'),
     'pls-authenticator': ('PLS Authenticator', 'Sign-in codes and a password vault that stays on your phone.', 'plsauth'),
     'pulse-meds': ('Pulse Meds', 'Pill reminders that ring like an alarm, refills and history. The app can’t go online at all.', 'pulsemeds'),

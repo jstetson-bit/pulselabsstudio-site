@@ -13,6 +13,7 @@ CARDS = {
     'pulse': ('Pulse Labs Studio', 'Apps that do the job themselves.', 'scene-launcher.webp', 'scene'),
     'pls-pdf': ('PLS PDF', 'Scan, edit, fill out and sign.', 'scene-pdf.webp', 'scene'),
     'pls-fill-sign': ('PLS Fill & Sign', 'Fill out a form. Sign it. Send it.', 'scene-fill.webp', 'scene'),
+    'pls-radar': ('PLS Radar', 'Live radar and the whole forecast. No ads.', 'scene-radar.webp', 'scene'),
     'keyboard-studio': ('Keyboard Studio', 'Build your own keyboard.', 'scene-keyboard.webp', 'scene'),
     'pls-clock-hud': ('PLS Clock HUD', 'Your phone is a clock.', 'scene-clock.webp', 'scene'),
     'pls-authenticator': ('PLS Authenticator', 'Codes and passwords that stay on your phone.', 'scene-vault.webp', 'scene'),

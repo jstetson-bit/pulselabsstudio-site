@@ -7,7 +7,7 @@
  {
   "name": "PLS Radar",
   "info": "Live NOAA radar, wind, forecasts and severe weather alerts across the United States. On Google Play.",
-  "href": "https://play.google.com/store/apps/details?id=com.pulselabs.plsweather"
+  "href": "/pls-radar/"
  },
  {
   "name": "PLS Fill & Sign",
@@ -120,6 +120,11 @@
   "href": "/how-to/point-to-something-on-a-screenshot/"
  },
  {
+  "name": "Radar shows rain, but it isn't raining",
+  "info": "How to: Why does the radar show rain when it isn't raining.",
+  "href": "/how-to/radar-shows-rain-but-it-is-not-raining/"
+ },
+ {
   "name": "Sign a PDF on Android for free",
   "info": "How to: sign a PDF on an Android phone for free.",
   "href": "/how-to/sign-a-pdf-on-android-for-free/"
@@ -128,5 +133,10 @@
   "name": "Turn a photo of paper into a searchable PDF",
   "info": "How to: turn a photo of paper into a PDF you can search.",
   "href": "/how-to/turn-a-photo-of-paper-into-a-searchable-pdf/"
+ },
+ {
+  "name": "What the colors on a weather radar mean",
+  "info": "How to: What do the colors on a weather radar mean.",
+  "href": "/how-to/what-the-colors-on-a-weather-radar-mean/"
  }
 ]
