@@ -83,3 +83,7 @@ mixed cards was the mistake; the art stayed. (v0.17.0)
 
 ## 2026-12-23, 10:31 PM CT: thinner letters
 Looking at the page with his layout back: "def thinner fonts". Decided: our own Pulse Armor in its Thin cut for headings and names, regular weight for everything that was bold. The PULSE logo stays as it is. (v0.17.1)
+
+## 2026-12-24, 8:30 PM CT: the site can be found
+James, 12-18: "We really got to defeat this whole no stars thing and no being seen". Tonight, 7:53 PM: "its reset. lets burn baby burn the next 2 days", and his rule from a minute before: HQ puts every tested farm and website pull request in by itself.
+Found on the way: the site map and the share cards of December 18 had never gone live, so search engines had no list of our pages and a link sent to a friend showed no picture. Done again on today's site (v0.18.4). Nothing on a page looks different.
