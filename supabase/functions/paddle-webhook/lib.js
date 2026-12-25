@@ -59,10 +59,11 @@ export async function checkPulseKey(publicRaw, pulseKey, productId) {
 // customData.user_id (set by our checkout) links the purchase to the signed-in account.
 export function orderFromPaddle(evt, catalogByPriceId) {
   const d = evt.data || {};
+  const lines = (d.details && d.details.line_items) || [];             // each has the txnitm_ id a later refund names
   const items = (d.items || []).map((it) => {
     const priceId = (it.price && it.price.id) || it.price_id;
     const prod = catalogByPriceId[priceId] || null;
-    return { price_id: priceId, product_id: prod ? prod.id : null, quantity: it.quantity || 1,
+    return { price_id: priceId, product_id: prod ? prod.id : null, item_id: (lines.find((l) => l.price_id === priceId) || {}).id || null, quantity: it.quantity || 1,
              unit_cents: Number((it.price && it.price.unit_price && it.price.unit_price.amount) || 0) };
   });
   const totals = (d.details && d.details.totals) || {};
@@ -81,4 +82,32 @@ export function productsToUnlock(order, catalogById) {
     for (const pid of (prod && prod.bundle && prod.bundle.length ? prod.bundle : [it.product_id])) if (!out.includes(pid)) out.push(pid);
   }
   return out;
+}
+
+// An approved refund: which products does it take back? A whole refund takes every product of the order; a refund of
+// single lines takes only those (someone who bought two and returns one keeps the other). Money back on part of a line
+// (a goodwill credit) takes nothing. orderItems: [{ product_id, item_id }].
+export function refundedProducts(adj, orderItems, catalogById) {
+  const lines = (adj && adj.items) || [];
+  const back = lines.filter((l) => l.type === 'full').map((l) => l.item_id);
+  const whole = adj.type === 'full' || !lines.length || (lines.every((l) => l.type === 'full') && orderItems.every((o) => back.includes(o.item_id)));
+  const taken = orderItems.filter((o) => o.product_id && (whole || back.includes(o.item_id)));
+  return { whole, products: productsToUnlock({ items: taken }, catalogById) };
+}
+
+// The email with the key. Every product says how to unlock ITSELF.
+export function keyEmail(items) { // items: [{ id, name, systems, key }]
+  const names = items.map((i) => i.name), app = (n) => n.replace(/ Pro$/, '');
+  const how = (i) => i.id === 'pulse-dark-pro'
+    ? `open ${app(i.name)}'s settings, paste the key in the Pro box and tap the check mark. Or tap "Email me a code" and use this email address.`
+    : (i.systems || []).includes('chrome')
+      ? `click ${app(i.name)} in your browser's toolbar, open Settings, paste the key in the ${i.name} box and press Unlock. Or type this email address there and use the 6-digit code we send you.`
+      : `open ${app(i.name)}, tap the "i", then Unlock, and paste the key.`;
+  const browser = items.some((i) => (i.systems || []).includes('chrome'));
+  const text = `Thank you for buying ${names.join(' and ')}.\n\n` +
+    items.map((i) => `${i.name}, your key:\n${i.key}\n\nTo unlock: ${how(i)}`).join('\n\n') + '\n\n' +
+    (browser ? 'One purchase works on 5 browsers at a time, and every Chrome or Edge signed in to your browser account picks it up by itself.\n\n' : '') +
+    'Your keys are also on your account page: https://pulselabsstudio.com/account.html\n' +
+    'Questions or a refund: support@pulselabsstudio.com\n\nPulse Labs Studio';
+  return { subject: names.length > 1 ? `Your ${names.join(' and ')} keys` : `Your ${names[0]} key`, text };
 }

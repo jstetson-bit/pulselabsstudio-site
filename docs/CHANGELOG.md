@@ -1,5 +1,14 @@
 # Changelog
 
+## Store repairs (2026-12-25): paid means key
+- **Server:** when an order or its key could not be saved, the payment service was told "fine" and never asked again: paid, no key. Now it gets an error, sends its message again, and the second try finishes the order.
+- **Server:** a refund approved at once takes the key back; money back on a part of the price doesn't. A refund the server could not look up is no longer lost.
+- **Server:** a database hiccup no longer answers "no such key" to somebody who just bought one.
+- **Cart:** one of each. Pressing "Add" again, for example after closing the payment window, made it two, at twice the price, for one key. The cart also says when you already have a product.
+- **Account page after paying:** says the key is on its way and looks for up to four minutes, where it said "Nothing bought yet".
+- The key email names the right product and says how to unlock that one.
+- Needs the store's "setup" job once after the merge (migration 006, then the functions).
+
 ## v0.18.24 (2026-12-25): four answers for truck drivers
 - Scan a bill of lading and send it as a PDF. Sign a rate confirmation on your phone. Both with PLS PDF, where scanning and signing are free, and both with ways that need no app of ours.
 - Is it too windy to pull an empty trailer? No number of our own: the National Weather Service's three wind alerts, what Wyoming, Montana and the Mackinac Bridge do, each linked, and how to check a route.

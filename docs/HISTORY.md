@@ -2,6 +2,10 @@
 
 The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
 
+## 2026-12-25: is buying Pro honest from the first click to a refund?
+The whole way was walked with a pretend payment service: closed halfway, no signal, a key that comes late, buying twice, refunds. 11 of 29 checks failed, all in the store's server, the cart and the account page. The server repair was partly written on December 22
+together with two new products; it is taken out of there, finished and offered by itself, because Pulse Darkmode Pro is on sale today.
+
 ## 2026-12-24, 10 PM CT: two pages for PLS Authenticator (E1)
 From the "Get found" list. Left out on purpose: a Pulse Meds page about a reminder that rings until you take the pill (not proven that ours does), and one on "did I take my pill?" until there are pictures of today's version.
 

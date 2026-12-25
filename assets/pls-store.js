@@ -71,14 +71,16 @@
   // ---------- catalog, cart, orders, keys ----------
   S.catalog = function () { return S.ready ? call('/rest/v1/products?select=*&order=sort.asc', { auth: false }) : Promise.resolve([]); };
   // the cart lives in this browser until you sign in, then in your account (so it follows you between phone and PC)
-  S.localCart = function () { return LS.get('pls.cart') || {}; };
+  // one of each: a key opens a program for good, so a second "Add" (after a payment window closed halfway) never makes it two
+  function ones(c) { var o = {}; for (var k in c) o[k] = 1; return o; }
+  S.localCart = function () { return ones(LS.get('pls.cart') || {}); };
   function setLocal(c) { LS.set('pls.cart', c); badge(); }
   S.cart = function () {
     if (!S.user() || !S.verified()) return Promise.resolve(S.localCart());
-    return call('/rest/v1/cart_items?select=product_id,quantity').then(function (rows) { var c = {}; (rows || []).forEach(function (r) { c[r.product_id] = r.quantity; }); setLocal(c); return c; });
+    return call('/rest/v1/cart_items?select=product_id,quantity').then(function (rows) { var c = {}; (rows || []).forEach(function (r) { c[r.product_id] = 1; }); setLocal(c); return c; });
   };
   S.add = function (pid) {
-    var c = S.localCart(); c[pid] = Math.min(10, (c[pid] || 0) + 1); setLocal(c);
+    var c = S.localCart(); c[pid] = 1; setLocal(c);
     if (S.user() && S.verified()) return call('/rest/v1/cart_items', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { user_id: S.user().id, product_id: pid, quantity: c[pid] } }).catch(function () {});
     return Promise.resolve();
   };
