@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.5 (2026-12-24): the Fill & Sign page says what the app does today
+- The page still spoke of plans from November: taking a picture of a paper form, boxes that fill in place, a stored name and address, "it's in development". The app on Google Play has none of these.
+  It now names what is really in it: open any PDF form, type, date, check and X, zoom, signature and initials, Move and Resize, save as a new file and send.
+- The description for search engines (written this evening from that page) and the product card said the same; both are right now.
+- Checked against the app's own code and its store text. The other live apps' pages show pictures from the app beside every feature; no such claim was found there.
+
 ## v0.18.4 — 2026-12-24 — the site can be found
 - **Every public page says what it is:** a name with the words people type into a search box, a description of its own, one true address. Terms and Refund carried the privacy page's description until now.
 - **Share cards:** send somebody a link to a page and they see our art, the product's name and one line in PulseCAD (`assets/share/`, 21 cards, drawn by `tools/site/share_cards.py`).
