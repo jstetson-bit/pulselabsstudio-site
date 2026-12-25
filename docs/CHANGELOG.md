@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.30 (2026-12-25): Pulse Darkmode's privacy page says what Pro really does
+- A Pro key is checked about once a day, not once a week; the request holds the key, a random number for the browser and its kind; the key is also kept in the browser's own sync.
+- What the extension keeps on your computer: a history of your changes, and which sites are dark on their own. From 1.3.19 on that list is kept under codes, not under names.
+
 ## v0.18.29 (2026-12-25): PLS PDF's privacy page and the scanner's camera
 - From 0.48.0 on the scanner can use the camera itself, after Android asked. The page says when it is on, where the pictures stay, and what happens after a no.
   It is true for the versions before as well, so it can stand before the new one is out.
