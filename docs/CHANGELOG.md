@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.22 (2026-12-25): four sentences put right
+- PLS Authenticator's privacy page said backups happen only when you export one yourself. Since 1.8.0 the app can also save them by itself, if you turn that on, in the folder you picked; the page says so now, and what a cloud app may do with that folder.
+- PLS Clock HUD's privacy page: the town's name on a LIVE card comes from the phone's own place name service (on most phones, Google's), and gets the same position the forecast gets. Both addresses of the page say it.
+- Pulse Meds: every kind of schedule is free. The page said weekly and other patterns cost the unlock; they never did in the version on Google Play. The two November pictures that showed an unlock there are off the page.
+- How-to "Circle or point to something on a screenshot": why a blurred code or number is not hidden, and a highlighter neither.
+
 ## v0.18.21 (2026-12-25): the answers are on the home page
 - Until now the home page named the How-to pages only in its foot. Under the apps it now shows one answer per app, six at the most, and the way to all of them. `tools/site/howto.py` writes it, so a new answer finds its way there by itself; its `--check` keeps it.
 - Looked at in Chrome at 1400 and 390 wide.
