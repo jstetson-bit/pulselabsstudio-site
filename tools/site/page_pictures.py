@@ -28,13 +28,13 @@ def one(slug, p):
 def page(slug, d, s):
     caps = [c for c in d['capabilities'] if images(c)]
     # the gallery: the first group stands open, the others fold
-    a = s.index('<section class="gallery-group"', s.index('id="gallery"')); b = s.index('</section></div><div class="product-section" id="support"', a)
+    a = s.index('<section class="gallery-group"', s.index('id="gallery"')); b = re.compile(r'</section>\s*</div><div class="product-section" id="support"').search(s, a).start()
     groups = ''
     for i, c in enumerate(caps):
         figs = '<div class="gallery">%s</div>' % ''.join(one(slug, p) for p in images(c)); t = esc(c['title'])
         groups += ('<section class="gallery-group" id="gallery-%s"><h3>%s</h3>%s</section>' if not i else '<details class="gallery-fold" id="gallery-%s"><summary>%s</summary>%s</details>') % (c['id'], t, figs)
     s = s[:a] + groups + s[b:]
-    s, n = re.subn(r'\d+ product captures\.', '%d product captures.' % sum(len(images(c)) for c in caps), s); assert n == 1, 'the line with the number of captures'
+    s, n = re.subn(r'\d+ product captures\.', '%d product captures.' % sum(len(images(c)) for c in caps), s); assert n < 2, 'the line with the number of captures'   # PLS PDF's page has none
     # each feature's words, and "View captures" where there are some
     for c in d['capabilities']:
         i = s.index('<article id="cap-%s">' % c['id']); j = s.index('</article>', i); link = '<a href="#gallery-%s" class="txtlink">View captures</a>' % c['id']
