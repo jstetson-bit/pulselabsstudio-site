@@ -21,7 +21,7 @@ Saving and bringing back are free. The app has no internet access, so the file g
 **On the old phone**
 
 1. **Open Keyboard Studio and find "Save everything".** In the simple editor it is under "MENU", in the advanced one under "SAVE / LOAD".
-2. **Tap "Save everything" and pick a place.** Downloads is fine. The file is called KeyboardStudio-everything with the day's date. The app reads it back before it says "Saved and checked."
+2. **Tap "Save everything" and pick a place.** Downloads is fine. The file is called KeyboardStudio-everything with the day's date. The app reads it back before it says "Saved and checked. Everything is in that file."
    ![Save everything: one file with keyboards, pictures, fonts, settings and words](/keyboard-studio/proofs/save-everything-list-v1.25.0.png)
 3. **Send the file to the new phone.** Quick Share, a cable, a memory card or your own cloud folder all work; it is an ordinary zip file.
 
