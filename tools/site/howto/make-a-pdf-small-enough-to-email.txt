@@ -1,0 +1,43 @@
+title: How to make a PDF small enough to email
+short: Make a PDF small enough to email
+search: PDF too large to email, shrink a PDF for email, compress a PDF on Android offline, reduce PDF file size
+description: Your PDF is too big for an email? Why that happens, how to shrink it on a phone, a PC or a Mac without uploading it, and when a link is the better way.
+app: pls-pdf
+card: pls-pdf
+checked: 2026-12-24, PLS PDF 0.46.7
+
+Gmail and Outlook.com both stop at 25 MB for everything attached to one email. A PDF that is too big is nearly always full of photos or scanned pages, and those can be made lighter without touching the words. Here is how to do that on a phone, a PC and a Mac, and what to do when it still doesn't fit.
+
+## Look at the size first
+
+Press and hold the file in your phone's file app and open its details. If it is well under 25 MB, the size isn't the problem. If the other side's mailbox takes less than yours, as some offices do, ask how much it takes.
+
+## On an Android phone, step by step
+
+PLS PDF shrinks the file right on the phone; it is never uploaded. This tool is part of PLS PDF Pro, $19.99 once, no subscription. The free ways are further down.
+
+1. **Open the PDF, tap MENU, "Save, share & protect", then "Make smaller".** The page tells you how big the file is now.
+   ![Make smaller: the size now, and the three settings](/pls-pdf/proofs/smaller-1-v0.46.7.png)
+2. **Pick one of three settings.** "Same quality" only tidies the inside of the file and often saves little. "Balanced" keeps photos sharp on a phone screen. "Smallest" makes photos softer.
+3. **Tap "Compress" and choose where to save.** You get a new file; the original stays as it is.
+   ![The result: before and after, and how much was saved](/pls-pdf/proofs/smaller-2-v0.46.7.png)
+
+@@NUMBERS@@
+
+A PDF with a password has to be unlocked first. One with a digital signature can't be shrunk at all: any change would break the signature.
+
+## Without our app, for free
+
+- **Send a link instead.** When an attachment is over the limit, Gmail puts it into Google Drive by itself and sends a link. Nothing gets blurry. Check who is allowed to open it.
+- **On a Mac:** open the PDF in Preview, choose File, then Export, and under Quartz Filter pick "Reduce File Size". Type a new name so the original stays. Apple says the quality can drop, so look at the result.
+- **On Windows, Mac or Linux:** LibreOffice is free. Open the PDF in LibreOffice Draw and choose File, Export As, "Export as PDF". Under Images, pick JPEG compression and a lower resolution.
+- **Made it yourself in Excel or PowerPoint?** Save it as a PDF again and choose "Minimum size (publishing online)".
+- **Split it.** Two emails with half the pages each are better than one that never arrives.
+
+Websites that shrink PDFs work, too, but you hand them your file. Think twice with a tax form, a contract or anything with an account number on it.
+
+## Before you send it
+
+1. Open the small file and zoom in on the smallest print. If you can't read it, neither can they: take a gentler setting.
+2. Look at stamps, signatures and photos of damage. They suffer first.
+3. Keep the big original.
