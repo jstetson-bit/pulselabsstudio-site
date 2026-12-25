@@ -25,11 +25,11 @@ If something is wrong, ask for a corrected one. Don't sign and hope.
 
 1. **Save the attachment from the email,** then tap "Open a file" in the app and pick it.
 2. **Fill in the boxes, if it has any.** Tap MENU, "Sign & fill", "Fill a form", and type.
-   ![Typing answers into a made-up form](/pls-pdf/proofs/forms-1-v0.46.4.png)
+   ![Typing answers into a made-up form](/pls-pdf/proofs/forms-1-v0.46.9.webp)
 3. **Go to the page with the signature line.** Tap MENU, "Sign & fill", "Draw signature", and write your name with a finger.
-   ![Drawing a made-up signature with a finger](/pls-pdf/proofs/sign-1-v0.46.4.png)
+   ![Drawing a made-up signature with a finger](/pls-pdf/proofs/sign-1-v0.46.9.webp)
 4. **Tap "Save signature" and drag it onto the line.** The green check puts it on the page.
-   ![The signature on the page, with Undo and Save at the top](/pls-pdf/proofs/sign-2-v0.46.4.png)
+   ![The signature on the page, with Undo and Save at the top](/pls-pdf/proofs/sign-2-v0.46.9.webp)
 5. **Add the date.** Tap MENU, "Watermark, numbers & stamps", "Stamp". Today's date is the last one in the row. Pick it, tap "Place", then tap the page.
 6. **Tap Save,** then MENU, "Save, share & protect", "Share or email", and answer the broker's email with the signed copy.
 
