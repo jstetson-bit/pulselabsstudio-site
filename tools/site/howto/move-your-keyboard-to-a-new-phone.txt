@@ -1,0 +1,45 @@
+title: How to move your keyboard and its words to a new phone
+short: Move your keyboard to a new phone
+search: transfer keyboard to new phone, keep learned words on new phone, Gboard personal dictionary export, keyboard backup Android, SwiftKey backup, Samsung Keyboard transfer
+description: New phone, and the keyboard has forgotten your words? What moves by itself with Gboard, SwiftKey and Samsung Keyboard, and how to carry everything over in one file.
+app: keyboard-studio
+card: keyboard-studio
+checked: 2026-12-24, Keyboard Studio 1.25.0
+
+Photos and apps come over to a new Android phone almost by themselves. What your keyboard learned often doesn't, and you start again with names it doesn't know. It depends on the keyboard: SwiftKey brings your words back when you sign in, Gboard has a file for the words you added by hand, and Keyboard Studio puts all of it into one file that you carry over yourself. **Do it while the old phone still works.**
+
+## Without our app, for free
+
+- **Gboard:** open its settings with the gear on the keyboard, then Dictionary, Personal dictionary and your language. The three dots at the top have Export on the old phone and Import on the new one. That covers the words and shortcuts you added yourself, not what Gboard picked up while you typed. ([With pictures at Tom's Guide](https://www.tomsguide.com/phones/android-phones/this-hidden-android-feature-can-turbocharge-autocorrect-and-stop-all-your-ducking-mistakes))
+- **SwiftKey:** open the SwiftKey app, tap Account, then "Backup & Sync", and sign in with the same account on the new phone. Your words come back. Settings, copied items and photo themes [are not part of it](https://support.microsoft.com/en-au/topic/what-is-the-microsoft-swiftkey-account-02288775-d9d7-4e23-a1ac-4dd48257cedb), says Microsoft.
+- **Samsung Keyboard:** from Galaxy to Galaxy, Smart Switch moves the keyboard's settings along with the phone's. Don't count on the learned words: Samsung [stopped syncing them](https://www.engadget.com/samsung-stops-keyboard-data-sync-024302053.html) through its cloud in 2020.
+
+## With Keyboard Studio: one file, no account
+
+Saving and bringing back are free. The app has no internet access, so the file goes only where you put it.
+
+**On the old phone**
+
+1. **Open Keyboard Studio and find "Save everything".** In the simple editor it is under "MENU", in the advanced one under "SAVE / LOAD".
+2. **Tap "Save everything" and pick a place.** Downloads is fine. The file is called KeyboardStudio-everything with the day's date. The app reads it back before it says "Saved and checked. Everything is in that file."
+   ![Save everything: one file with keyboards, pictures, fonts, settings and words](/keyboard-studio/proofs/save-everything-list-v1.25.0.png)
+3. **Send the file to the new phone.** Quick Share, a cable, a memory card or your own cloud folder all work; it is an ordinary zip file.
+
+**On the new phone**
+
+1. **Install Keyboard Studio from Google Play and switch it on,** as the start page shows.
+2. **Open "Save everything" again, tap "Bring everything back" and pick the file.**
+3. **Read the question and tap "Bring it back".** Settings and words are replaced by the ones in the file. A keyboard with the same name is replaced too, your others stay.
+   ![Bring everything back? The question before anything changes](/keyboard-studio/proofs/bring-everything-back-v1.25.0.png)
+
+Not what you wanted? The same page now has "Back to how it was".
+
+## What comes along, and what doesn't
+
+- **In the file:** the keyboards you made, your pictures and fonts, your settings and the words the keyboard learned.
+- **Not in it:** copied items, and your purchase. Pro comes back by itself through Google Play when the new phone uses the same Google account.
+- **Never in it:** what you type into a password box. The keyboard learns nothing there.
+
+## Keep that file to yourself
+
+Learned words can hold email addresses and phone numbers you typed. The file has no password. Take it out of Downloads, off the memory card and out of the cloud folder once everything is on the new phone.

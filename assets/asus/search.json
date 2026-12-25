@@ -120,9 +120,19 @@
   "href": "/how-to/lost-phone-with-authenticator-app/"
  },
  {
+  "name": "Make a PDF small enough to email",
+  "info": "How to: make a PDF small enough to email.",
+  "href": "/how-to/make-a-pdf-small-enough-to-email/"
+ },
+ {
   "name": "Move Google Authenticator to a new phone",
   "info": "How to: move Google Authenticator to a new phone.",
   "href": "/how-to/move-google-authenticator-to-a-new-phone/"
+ },
+ {
+  "name": "Move your keyboard to a new phone",
+  "info": "How to: move your keyboard and its words to a new phone.",
+  "href": "/how-to/move-your-keyboard-to-a-new-phone/"
  },
  {
   "name": "Circle or point to something on a screenshot",
