@@ -1,4 +1,4 @@
-﻿# Pulse Bench Keeper v5 (HQ, 2026-11-20; v5 2026-12-24). Runs every minute (scheduled task "Pulse Bench Keeper"). No tokens.
+﻿# Pulse Bench Keeper v6 (HQ, 2026-11-20; v6 2026-12-24). Runs every minute (scheduled task "Pulse Bench Keeper"). No tokens.
 # v1 only restarted the bench when the emulator wasn't running. v2 also restarts it when it is running but FROZEN:
 # it asks the emulator "are you booted?" (adb, 15 s limit); 5 failed checks in a row (about 5 minutes) = frozen -> kill + restart.
 # A freshly started bench gets 6 minutes to boot before it is checked. Pause file: <kit>\keeper-pause.
@@ -31,13 +31,10 @@ function StartBench { Say 'starting bench'; Set-Content $started (Get-Date -f o)
 $avd = 'pls-bench'; $serial = 'emulator-5554'
 try { $kj = Get-Content "$kit\kit.json" -Raw | ConvertFrom-Json; if ($kj.avd) { $avd = [string]$kj.avd }; if ($kj.serial) { $serial = [string]$kj.serial } } catch { }
 $emu = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'qemu-system-*' -and $_.CommandLine -match ('(-avd\s+|@)' + [regex]::Escape($avd) + '(\s|"|$)') })
-$anyEmu = @(Get-Process -Name 'qemu-system-*' -ErrorAction SilentlyContinue)
-if (-not $anyEmu.Count) { Say 'bench was down'; StartBench; exit }
-if (-not $emu.Count) {
-  # some emulator is running but its command line doesn't name our AVD (some builds hide it): fall back to the serial
-  # check below, and on a freeze kill only by serial (adb emu kill), never every emulator.
-  $emu = @()
-}
+# v6: another phone on this machine (a private copy, or the Linux runner's phone passed on to our port) is not ours. It neither
+# counts as our phone being up nor gets switched off. Only a phone whose command line Windows hides (started with admin rights) may be ours.
+$hidden = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'qemu-system-*' -and -not $_.CommandLine })
+if (-not $emu.Count -and -not $hidden.Count) { Say 'bench was down'; StartBench; exit }
 if (Test-Path $started) { $t = [datetime](Get-Content $started -Raw).Trim(); if (((Get-Date) - $t).TotalMinutes -lt 6) { exit } }
 $sdk = @($env:ANDROID_HOME, [Environment]::GetEnvironmentVariable('ANDROID_HOME','Machine'), [Environment]::GetEnvironmentVariable('ANDROID_HOME','User'), 'C:\Android\Sdk', "$env:LOCALAPPDATA\Android\Sdk") | Where-Object { $_ -and (Test-Path "$_\platform-tools\adb.exe") } | Select-Object -First 1
 if (-not $sdk) { exit }
