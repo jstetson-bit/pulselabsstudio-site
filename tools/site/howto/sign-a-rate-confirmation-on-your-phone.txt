@@ -1,0 +1,55 @@
+title: How to sign a rate confirmation on your phone
+short: Sign a rate confirmation on your phone
+search: sign rate confirmation on phone, sign rate con PDF, how to sign and send back a rate con, sign a load confirmation without a printer
+description: Open the rate con, check the numbers, sign it with a finger, stamp the date and send it back from the cab. Free, no printer and no account.
+app: pls-pdf
+card: pls-pdf
+checked: 2026-12-25, PLS PDF 0.46.8
+how: Steps checked
+
+You don't need a printer or a truck stop fax. Save the PDF from the email, open it in an app that can sign, write your name with a finger and send it back. In PLS PDF that is free. There are ways without our app, too. Do it parked, and read the page before you sign it.
+
+## Read these first
+
+A signed rate confirmation is what you will be paid by, so compare it with what was said on the phone:
+
+- the rate, and whether fuel is in it
+- pickup and delivery: addresses, dates and times
+- detention, layover and lumper fees, and what you must send to be paid for them
+- fines for being late or for missing tracking
+- the broker's name and MC number
+
+If something is wrong, ask for a corrected one. Don't sign and hope.
+
+## Sign it with PLS PDF
+
+1. **Save the attachment from the email,** then tap "Open a file" in the app and pick it.
+2. **Fill in the boxes, if it has any.** Tap MENU, "Sign & fill", "Fill a form", and type.
+   ![Typing answers into a made-up form](/pls-pdf/proofs/forms-1-v0.46.4.png)
+3. **Go to the page with the signature line.** Tap MENU, "Sign & fill", "Draw signature", and write your name with a finger.
+   ![Drawing a made-up signature with a finger](/pls-pdf/proofs/sign-1-v0.46.4.png)
+4. **Tap "Save signature" and drag it onto the line.** The green check puts it on the page.
+   ![The signature on the page, with Undo and Save at the top](/pls-pdf/proofs/sign-2-v0.46.4.png)
+5. **Add the date.** Tap MENU, "Watermark, numbers & stamps", "Stamp". Today's date is the last one in the row. Pick it, tap "Place", then tap the page.
+6. **Tap Save,** then MENU, "Save, share & protect", "Share or email", and answer the broker's email with the signed copy.
+
+Your signature stays on the phone. For the next load, "Place saved signature" puts it on the page in one step.
+
+**A line without a box,** such as a driver name or truck number on a flat page: typing there with "Add text" is part of PLS PDF Pro, $19.99 once. The free way is to print the page, write on it and scan it.
+
+## Without our app
+
+- **Files by Google:** open the PDF, tap Edit, pick the pen, sign on the page and tap "Save copy". The signed copy is uploaded to your Google Drive.
+- **On an iPhone:** open the PDF in Files and tap the pen to mark it up. Tap the plus sign to add a signature.
+- **The broker's own link:** if the email has a button to sign online, that works in the phone's browser. Check first that the message really comes from the broker you spoke with.
+- **On paper:** print it, sign it, and [scan it with your phone](/how-to/scan-a-bill-of-lading-and-send-it-as-a-pdf/).
+
+## Does a finger signature count?
+
+In the United States, the federal E-SIGN Act says a signature can't be turned down only because it is electronic. Brokers can still ask for their own way of signing, so follow the email if it names one.
+
+## Before you roll
+
+1. Open the signed file once more and look at every page.
+2. Keep a copy with the load number in its name. You will want it when the invoice is paid.
+3. Wait for the broker to confirm they have it.

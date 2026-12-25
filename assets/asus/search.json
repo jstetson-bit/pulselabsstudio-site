@@ -110,6 +110,11 @@
   "href": "/how-to/capture-a-whole-web-page-in-chrome/"
  },
  {
+  "name": "Too windy for an empty trailer?",
+  "info": "How to: Is it too windy to pull an empty trailer.",
+  "href": "/how-to/is-it-too-windy-to-pull-an-empty-trailer/"
+ },
+ {
   "name": "Lost phone: get back into your accounts",
   "info": "How to: Lost your phone with the authenticator app? How to get back in.",
   "href": "/how-to/lost-phone-with-authenticator-app/"
@@ -130,14 +135,29 @@
   "href": "/how-to/radar-shows-rain-but-it-is-not-raining/"
  },
  {
+  "name": "Scan a bill of lading and send it as a PDF",
+  "info": "How to: scan a bill of lading with your phone and send it as a PDF.",
+  "href": "/how-to/scan-a-bill-of-lading-and-send-it-as-a-pdf/"
+ },
+ {
   "name": "Sign a PDF on Android for free",
   "info": "How to: sign a PDF on an Android phone for free.",
   "href": "/how-to/sign-a-pdf-on-android-for-free/"
  },
  {
+  "name": "Sign a rate confirmation on your phone",
+  "info": "How to: sign a rate confirmation on your phone.",
+  "href": "/how-to/sign-a-rate-confirmation-on-your-phone/"
+ },
+ {
   "name": "Turn a photo of paper into a searchable PDF",
   "info": "How to: turn a photo of paper into a PDF you can search.",
   "href": "/how-to/turn-a-photo-of-paper-into-a-searchable-pdf/"
+ },
+ {
+  "name": "An old phone as a dash clock with speed",
+  "info": "How to: turn an old phone into a dash clock with speed.",
+  "href": "/how-to/use-an-old-phone-as-a-dash-clock-with-speed/"
  },
  {
   "name": "What the colors on a weather radar mean",

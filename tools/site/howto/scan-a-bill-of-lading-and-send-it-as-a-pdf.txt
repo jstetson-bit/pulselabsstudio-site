@@ -1,0 +1,46 @@
+title: How to scan a bill of lading with your phone and send it as a PDF
+short: Scan a bill of lading and send it as a PDF
+search: scan bill of lading with phone, send BOL as PDF, scan POD from the truck, truck driver scanner app free, scan paperwork for dispatch
+description: Lay the BOL flat, take the pictures, get one straight PDF with every page and send it to dispatch. Free, with our app or without it.
+app: pls-pdf
+card: pls-pdf
+checked: 2026-12-25, PLS PDF 0.46.8
+how: Steps checked
+
+Use a scanning app, not a plain photo. It cuts away the seat and the clipboard, straightens the page and puts every sheet into one PDF that a broker or the billing office can print. On an Android phone it is free, and here are two ways to do it.
+
+## With PLS PDF, step by step
+
+Scanning, saving and sending are free in PLS PDF. There is no account, and the paper is never uploaded: the app has no internet permission. That also means scanning works at a dock with no signal.
+
+1. **Take the sheets off the clipboard and lay the first one flat** on something darker than the paper. Smooth out the folds and keep your own shadow off it.
+2. **Tap "Scan paper" on the first screen,** then the round button, and take the picture. Get all four corners in.
+3. **Check the corners.** If a red dot sits wrong, drag it onto the corner of the page. Then tap "Straighten".
+   ![A photo of a letter lying at an angle, with the four corners marked](/pls-pdf/proofs/scan-1-v0.46.4.png)
+4. **Pick a look.** "High contrast" makes plain print stand out. Take "Color" when there are stamps, colored copies or a signature in blue ink.
+   ![The straightened page, three looks and the way to add another page](/pls-pdf/proofs/scan-2-v0.46.4.png)
+5. **Tap "Add page" for the next sheet,** and again until all of them are in: the back side too, if anything is written on it.
+6. **Tap "Create PDF" and save it** under a name the office can find, such as the load number and the letters BOL.
+7. **Send it.** Tap MENU, then "Save, share & protect", then "Share or email", and pick your email or messaging app.
+
+## Without our app
+
+- **Google Drive,** already on many Android phones: open it, tap the camera at the bottom right, take the picture, tap Done, choose .pdf and save. The scan is kept in your Google account, and you share it from there.
+- **On an iPhone:** open Notes, start a note, tap the paper clip and choose "Scan Documents". It saves the pages as a PDF you can share.
+- **Your carrier's own app** may have a scanner that sends the paper straight to the right load. If dispatch asks for that one, use it.
+
+## Before you hand over the paper
+
+1. **Open the PDF and zoom in.** Can you read the BOL number, the piece count, the weight and the seal number?
+2. **Look for the signatures and the date.** On a proof of delivery, the receiver's name and signature are what the office needs.
+3. **Look for notes about shortages or damage.** They have to be readable, or the scan won't help you later.
+4. **Check that every page is there,** in the right order.
+
+## If it comes out badly
+
+- **Gray or patchy?** Dome lights throw shadows. Take the paper to a window, or use daylight.
+- **Blurry?** Rest your elbows on something and hold still until the picture is taken.
+- **Faint carbon copy?** Try "High contrast", then "Color", and keep the one you can read.
+- **Too big to send?** Leave out sheets nobody asked for, or send the pages in two emails.
+
+A scan doesn't always replace the paper. Ask your carrier or broker whether they need the original, and keep it until they say so.
