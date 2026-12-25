@@ -2,6 +2,11 @@
 
 The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
 
+## 2026-12-24, 9:50 PM CT: How-to pages (HQ)
+Out of the two days at full strength (James, 7:53 PM CT: "lets burn baby burn the next 2 days", 7:54 PM: "not a one idle. burn burn"). HQ's idea for the seats: our apps answer questions people type into a search box every day, and nobody who asks
+finds us. So each question gets an honest page that answers it whole, also for somebody who never installs anything of ours. HQ made the pattern and the first page; the seats write up to five per app (`idle/LANES.md`, "Get found"). James
+sees the first page before the others follow in numbers; his word can change or stop it.
+
 ## 2026-12-24, 9:25 PM CT: our own page promised too much (HQ)
 Found by HQ while preparing the page for Fill & Sign 0.4.1 (James, 6:05 PM CT: 0.4.1 to Production once Google approves it). The page had been written from the plan in November and nobody had compared it with the
 app since. Rule for every page from now on: a feature stands on a product page when the app that people can get has it. The page changes again on the day 0.4.1 is public: Save & send is part of Pro then.

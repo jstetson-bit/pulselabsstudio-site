@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.18.6 (2026-12-24): How to, straight answers to what people really ask
+- **New part of the site, `/how-to/`:** one page for each real question people type into a search box that one of our apps answers. The answer first, then the steps with real pictures from our test devices, the way without our app
+  and without paying, and how to check that it worked. One plain link to the app at the end.
+- **The first page:** "How to black out text in a PDF so nobody can get it back" (`/how-to/black-out-text-in-a-pdf/`), on a phone with PLS PDF, on a Mac with Preview, on a PC with LibreOffice, on any phone with two screenshots, on paper.
+- **A page is one text file** in `tools/site/howto/`; `tools/site/howto.py` makes the page, the list, the link on the app's own page, the line in the site search and the link at every page's foot, then `tools/site/found.py` puts it into the site
+  map. `--check` refuses a page without a real picture, without a way that doesn't need us, with a dead link or with more than 900 words.
+- Looked at in Chrome at 1400, 900 and 390 wide and in all three looks; nothing hangs over the edge, no errors.
+
 ## v0.18.5 (2026-12-24): the Fill & Sign page says what the app does today
 - The page still spoke of plans from November: taking a picture of a paper form, boxes that fill in place, a stored name and address, "it's in development". The app on Google Play has none of these.
   It now names what is really in it: open any PDF form, type, date, check and X, zoom, signature and initials, Move and Resize, save as a new file and send.

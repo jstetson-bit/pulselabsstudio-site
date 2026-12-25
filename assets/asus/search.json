@@ -93,5 +93,10 @@
   "name": "Games",
   "info": "1992, the Blender test build, Desert Drift, and Editor of Doom.",
   "href": "/games.html"
+ },
+ {
+  "name": "Black out text in a PDF for good",
+  "info": "How to: black out text in a PDF so nobody can get it back.",
+  "href": "/how-to/black-out-text-in-a-pdf/"
  }
 ]

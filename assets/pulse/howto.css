@@ -1,0 +1,34 @@
+/* How-to pages (tools/site/howto.py). Loads after studio.css and site.css: colors, plates and letters are the site's own; new here are only the reading column and the steps. */
+.howto{padding-bottom:clamp(44px,5vw,84px)}
+.howto .pageintro{padding-bottom:0}
+.howto .pageintro h1{font-size:clamp(2rem,4vw,4.1rem);max-width:21ch;margin-bottom:.45em}
+.howto .pageintro .lead{color:var(--ink);line-height:1.6;max-width:62ch}
+.howto h2{font-size:clamp(1.45rem,2.2vw,2.2rem);margin:clamp(36px,4.4vw,66px) 0 14px}
+.howto>p,.howto-points{max-width:66ch;font-size:1.06rem;line-height:1.65;color:var(--muted)}
+.howto>p+p,.howto>ul+p,.howto>figure+p{margin-top:1em}
+.howto>ol+p{margin-top:clamp(22px,2.6vw,36px)}
+.howto strong{color:var(--ink);font-weight:700}
+.howto-steps{list-style:none;counter-reset:step;padding:0;margin:26px 0 0;display:grid;gap:clamp(22px,2.8vw,40px)}
+.howto-steps li{counter-increment:step;display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 20px;align-items:start}
+.howto-steps li::before{content:counter(step);display:grid;place-items:center;width:46px;height:46px;background:linear-gradient(var(--accent),var(--deep));color:#fff;font:700 1.35rem/1 PulseCAD,sans-serif;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+[data-look=bw] .howto-steps li::before{color:#000}
+.howto-steps li.with-pic{grid-template-columns:46px minmax(0,1.15fr) minmax(0,1fr)}
+.step-words p{font-size:1.06rem;line-height:1.65;color:var(--muted);max-width:56ch;padding-top:7px}
+.howto figure{margin:0}
+.howto-pic.photo-btn{--c:16px;aspect-ratio:auto;padding:clamp(10px,1.6vw,22px)}
+.howto-pic img{width:auto;height:auto;max-width:100%;max-height:min(66vh,480px)}
+.howto figcaption{font-size:.9rem;line-height:1.45;color:var(--muted);margin-top:9px}
+.howto>figure{max-width:760px;margin:24px 0}
+.howto-points{list-style:none;padding:0;margin:18px 0 0}
+.howto-points li{position:relative;padding-left:28px}
+.howto-points li+li{margin-top:.85em}
+.howto-points li::before{content:"";position:absolute;left:0;top:.5em;width:13px;height:13px;background:var(--accent);clip-path:polygon(35% 0,100% 0,65% 100%,0 100%)}
+.howto-checked.howto-checked{font-size:.9rem;margin-top:34px}
+.howto-app{--c:20px;display:flex;align-items:center;justify-content:space-between;gap:22px 40px;flex-wrap:wrap;margin-top:clamp(30px,4vw,54px);padding:clamp(22px,3vw,40px);background:linear-gradient(var(--iron-a),var(--iron-b));clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.howto-app h2{margin:0 0 8px}
+.howto-app p{color:var(--muted);max-width:46ch}
+.howto-more ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.howto-more a{text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.howto-group .entry h3 a{text-decoration:none}
+.howto-group .entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+@media(max-width:850px){.howto-steps li.with-pic{grid-template-columns:46px minmax(0,1fr)}.howto-steps li.with-pic figure{grid-column:1/-1;margin-top:16px}}
