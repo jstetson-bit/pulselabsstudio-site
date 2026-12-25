@@ -25,6 +25,7 @@ PAGES = {
     '/refund.html': ('Refund Policy' + S, 'How to get your money back for something you bought from Pulse Labs Studio.', 'pulse', None, None),
     '/pls-pdf/': ('PLS PDF: scan, edit, fill out and sign PDFs on Android and Windows' + S, 'Scan paper, change words in a PDF, fill out forms, sign, merge and split. Works offline, with no account and no subscription.', 'pls-pdf', (A, W), 'plspdf'),
     '/pls-fill-sign/': ('PLS Fill & Sign: fill out and sign a PDF form on Android' + S, 'Open a PDF form, fill it out right on the page and sign it with your finger. Works offline, with no account, no ads and no watermark.', 'pls-fill-sign', (A,), 'pls-fill-sign'),
+    '/pls-radar/': ('PLS Radar: live weather radar and forecast for Android, no ads' + S, 'Live NOAA radar with the time on every picture, hourly and 7-day forecast, and severe weather alerts. United States, no ads, no account.', 'pls-radar', (A,), 'pls-radar'),
     '/keyboard-studio/': ('Keyboard Studio: make your own Android keyboard' + S, 'Build your own keyboard, from the shape of a key to the picture behind it. What you type never leaves your phone.', 'keyboard-studio', (A,), 'keyboardstudio'),
     '/pls-clock-hud/': ('PLS Clock HUD: always-on clock and dashboard for Android' + S, 'Turn a phone or tablet into a big desk clock, night clock or driving display with weather. No ads, no account.', 'pls-clock-hud', (A,), 'plsclockhud'),
     '/pls-authenticator/': ('PLS Authenticator: offline 2FA codes and password vault for Android' + S, 'Sign-in codes free forever and a password vault that stays on your phone. No internet permission, no account.', 'pls-authenticator', (A,), 'plsauth'),
@@ -52,7 +53,7 @@ for d in howto.pages(): PAGES[d['address']] = (d['title'] + S, d['description'],
 # built somewhere else and put here whole: in the site map, its <head> is left alone
 LEFT_ALONE = {'/1992/'}
 # served, but not for search engines
-PRIVATE = {'account.html', 'cart.html', 'downloads.html', 'listing.html', 'share.html', 'sop.html', 'desert-drift/index.html', 'pls-radar/index.html', 'plsmark/index.html', '1992/blender/index.html'}
+PRIVATE = {'account.html', 'cart.html', 'downloads.html', 'listing.html', 'share.html', 'sop.html', 'desert-drift/index.html', 'plsmark/index.html', '1992/blender/index.html'}
 SKIP_DIRS = ('admin', 'docs', 'tools', 'store', 'store-listings', 'supabase', 'vault', 'assets', '.github', 'EOD/', 'EOD\\')
 BEGIN, END = '<!-- found: tools/site/found.py -->', '<!-- /found -->'
 esc = lambda s: html.escape(s, quote=True)

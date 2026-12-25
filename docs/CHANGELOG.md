@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.18.14 (2026-12-25): PLS Radar has its own page, and two answers
+- PLS Radar is live on Google Play, but its address here only forwarded to the products page. Now a real page like the other apps have: features, specs, nine real screens, support, share card, in the site map. The home page, the products page and the site search lead to it; its button goes to Google Play.
+- Two How-to pages: "Why does the radar show rain when it isn't raining?" and "What do the colors on a weather radar mean?" Facts from the National Weather Service and NOAA, read on December 24, linked where they stand.
+- Every step and button name was checked in the code of 0.8.1, the version people get today. The pictures are real screens of 0.8.0 with live weather data; the parts shown did not change in 0.8.1. It was a dry day, so no picture shows a storm.
+- Not on the page: Drive mode, because it becomes part of Pro for new people with the next version.
+- Looked at in Chrome at 1400 and 390 wide; the wide pages in dark, black and white, and one answer in white and blue.
+
 ## v0.18.13 (2026-12-25): PlsMark's page shows the Android app
 - The page sold an Android app and showed not one picture of it. Now: four parts with real screens (snip any app, point and hide, steps and copy text, tablet) and a gallery group "On your phone and tablet" with eight.
 - All from the released 0.11.13 on test devices with Android 15; the shop and the names are made up. What needs PlsMark Pro says so beside the picture.
