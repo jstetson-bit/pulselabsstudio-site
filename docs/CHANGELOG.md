@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.19 (2026-12-25): which of our pages brings people to Google Play?
+- Every link to Google Play now carries the name of the page it stands on: on the apps' pages, the How-to pages, and the buttons the products and downloads pages make while they load. The Play Console counts visits by that name (Grow users > Store presence > Store listings, traffic source "Ads and referrals", UTM source "pulselabsstudio", UTM campaign = the page).
+- It says which page, never who. The privacy policy says so, under "This website".
+- Google's help doesn't show how such a link has to look, so it carries the name both ways, plain and inside "referrer". Not proven until the Play Console shows it. Pages with few visits are lumped together there as "Other".
+- New: `tools/site/storelinks.py` (writes the names; `--check` finds a link without one), test `tests/test_storelinks.py`. The address in a page's data for search engines stays plain.
+
 ## v0.18.18 (2026-12-25): Keyboard Studio 1.25.0, and "Can a keyboard see what you type?"
 - 1.25.0 is public on Google Play since 1:23 AM CT, so the page may say what it does.
 - Keyboard Studio's page: "Save everything" with a real screen, and the space bar that moves the cursor. 22 features, 12 captures.

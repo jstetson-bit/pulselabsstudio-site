@@ -4,6 +4,7 @@
   python3 tools/site/howto.py            writes /how-to/ and every /how-to/<name>/ page, the links on the apps' own pages and the site search
   python3 tools/site/howto.py --check    changes nothing, exit 1 when something is missing, old or breaks a rule
 Then run tools/site/found.py: page names, descriptions, share cards and the site map (it reads the same text files by itself).
+tools/site/storelinks.py --check: does every link to Google Play name its page?
 And tools/site/howto_buttons.py: are the "quoted buttons" still in the app people have? Run it after every release of an app that has pages here.
 (One more line a page may have, not ours: Transfer accounts, Google Docs: quoted names of other programs.)
 
@@ -21,6 +22,8 @@ Then an empty line and the text. The first paragraph answers the question whole.
 House rules it checks: 250 to 900 words, a real picture, a way without our app or without paying, one app link at the end (made by itself), no AI name.
 """
 import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storelinks   # noqa: E402  every link to Google Play names its page
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); SRC = os.path.join(ROOT, 'tools', 'site', 'howto'); SITE = 'https://pulselabsstudio.com'
 # folder: (name, what it is in one line, pid in store-links.json)
 APPS = {
@@ -139,7 +142,7 @@ def page(d, every):
             f'{rest}<p class="howto-checked">{esc(d.get("how", "Tried"))} on {nice}{" with" + with_what if with_what else ""}.</p>{app_card(d["app"])}'
             + ('<section class="howto-more"><h2>More answers</h2><ul>' + ''.join(f'<li><a href="{o["address"]}">{esc(o["short"])}</a></li>' for o in others) + '</ul></section>' if others else '')
             + '</article><script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script></main>')
-    return frame(main, d['title'])
+    return frame(storelinks.with_names(main, storelinks.page_name(d['address'])), d['title'])
 
 
 def listing(every):
