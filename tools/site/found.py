@@ -44,6 +44,11 @@ PAGES = {
     '/EOD/': ('EOD, Editor of Doom: build Doom maps in your browser' + S, 'Play a demo, build Doom maps, make monsters and weapons. Free, in your browser, no sign-in.', 'eod', (B,), None),
     '/1992/': ('1992: a jet shooter in your browser' + S, 'A test flight of 1992, our jet shooter. Plays in your browser, free, with no sign-in.', '1992', (B,), None),
 }
+# the how-to pages come from their own text files (tools/site/howto/*.txt, made by tools/site/howto.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import howto   # noqa: E402
+if howto.pages(): PAGES['/how-to/'] = ('How to: straight answers for your phone and PC' + S, 'Short guides with real pictures: PDFs, screenshots, sign-in codes, clocks and more, with the free way wherever there is one.', 'pulse', None, None)
+for d in howto.pages(): PAGES[d['address']] = (d['title'] + S, d['description'], d.get('card', d['app']), None, None)
 # built somewhere else and put here whole: in the site map, its <head> is left alone
 LEFT_ALONE = {'/1992/'}
 # served, but not for search engines

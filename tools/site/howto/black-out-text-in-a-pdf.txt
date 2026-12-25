@@ -1,0 +1,43 @@
+title: How to black out text in a PDF so nobody can get it back
+short: Black out text in a PDF for good
+search: black out text in a PDF, redact a PDF on Android, redact a PDF without Adobe
+description: A black box drawn over a line does not remove the words. How to take them out of the file for good, on a phone, a PC or a Mac, and how to check it.
+app: pls-pdf
+card: pls-pdf
+checked: 2026-12-24, PLS PDF 0.46.7
+
+A black box you draw over a line only covers it. The words stay in the file, and anyone can select them, copy them and paste them somewhere else. To get rid of them you need a tool that takes the words out of the file. It is usually called **redact**. Here is how to do that on a phone, on a Windows PC and on a Mac, and how to make sure it worked.
+
+## Try this first: is anything still there?
+
+Open the PDF you think is blacked out. Press and hold on the black part (on a computer, drag the mouse across it), copy, and paste into an empty note. If words come out, the box is only paint. Do this before you send the file, every time.
+
+## On an Android phone, step by step
+
+PLS PDF does it right on the phone, and the file is never uploaded. Blacking out is part of PLS PDF Pro, $19.99 once, no subscription. Opening and reading PDFs is free.
+
+1. **Work on a copy.** Taking words out is meant to be final. Keep the original somewhere else.
+2. **Open the PDF, tap MENU, then "Black out (redact)".** "Draw black-out boxes" lets you drag a box over anything on the page. "Find private data" looks for emails, phone numbers, Social Security numbers, long numbers and words you type in.
+   ![Find private data: an email and an account number found, both checked](/pls-pdf/proofs/redact-1-v0.46.4.png)
+3. **Uncheck what should stay,** then tap "Black out selected". The app says what will happen before it does anything.
+   ![The question before it happens: black it out, go back, or flatten those pages](/pls-pdf/proofs/redact-2-v0.46.4.png)
+4. **Tap "Black it out", look over the page and save.** Until you save, Undo brings the words back. After that they are gone from the file; the rest of the page stays normal text you can select.
+   ![Both spots blacked out, everything else still selectable text](/pls-pdf/proofs/redact-3-v0.46.4.png)
+
+"Flatten those pages" in step 3 is the most thorough way: it turns the marked pages into pictures. Nothing on them can be selected afterward, not even the harmless parts.
+
+## Without our app, and without paying
+
+- **On a Mac:** open a copy in Preview and choose Tools, then Redact. Apple says the words are removed for good once you close the document.
+- **On Windows, Mac or Linux:** LibreOffice is free. Open the PDF in LibreOffice Draw, choose Tools, then Redact, mark the spots and pick "Export Redacted PDF (Black)". Every page becomes a picture.
+- **On any phone, for one page:** take a screenshot, cover the words with a solid black box in the photo editor (not the highlighter, it lets the words shine through), save it, then take a screenshot of the result and send that one. A picture of a picture has nothing underneath.
+- **On paper:** print it, cut the words out or cover them, and scan the page again.
+
+The free Adobe Acrobat Reader has no redact tool; it is part of Acrobat Pro.
+
+## Before you send it
+
+1. Search the new file for a word you removed. There should be no match.
+2. Copy the whole page into a note and read it.
+3. Look at the file name and the title: a name can stand there, too. In PLS PDF, "Remove hidden information" clears the author, the title and attachments.
+4. Look for the same detail in other places: the header, the footer, another page.
