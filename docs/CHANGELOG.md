@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.12 (2026-12-24): PlsMark's page shows the Android app
+- The page sold an Android app and showed not one picture of it. Now: four parts with real screens (snip any app, point and hide, steps and copy text, tablet) and a gallery group "On your phone and tablet" with eight.
+- All from the released 0.11.13 on test devices with Android 15; the shop and the names are made up. What needs PlsMark Pro says so beside the picture.
+- Looked at in Chrome at 1400 and 390 wide, dark and light: no broken picture, nothing hangs over the edge.
+- **Still old:** the five Windows pictures are of 2.10.0, and two of them are the same file ("Box drawn around the chart" and "The three choices"). New ones need the Windows program on a farm machine.
+
 ## v0.18.11 (2026-12-24): the black-out page says what a box can miss
 - PLS PDF up to 0.46.7 only covers a signature, a logo or a barcode that is made of lines; words and photos are taken out. Found by the Gundam seat in the code tonight, repaired in 0.46.8 (in test). Until that is public the page tells people to tap "Flatten those pages" for such a page, and to do old ones again from the original.
 - The check at the end of the page says that searching and copying can't find a drawing, whatever tool made the box.
