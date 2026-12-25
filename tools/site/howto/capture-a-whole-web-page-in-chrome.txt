@@ -1,0 +1,46 @@
+title: How to take a screenshot of a whole web page in Chrome
+short: Capture a whole web page in Chrome
+search: full page screenshot Chrome, screenshot entire web page, scrolling screenshot on a PC, capture a whole page without an extension
+description: Get a page from top to bottom in one picture. Chrome can do it by itself, with a hidden command. Or use one button, then draw on it and paste it.
+app: pulsemark
+card: plsmark
+checked: 2026-12-24, PlsMark for Chrome 0.1.1
+how: Steps checked
+not ours: Whole page, Highlighter, Save PNG, Save JPG, Save as PDF
+
+Print Screen only gets the part you can see. For the whole page, top to bottom, Chrome has a command of its own, hidden in the tools for web developers. It is free and needs nothing installed. If you do this often, or want to draw on the picture first, an extension with one button is quicker. Here are both.
+
+## Without our app: Chrome's own command
+
+1. **Open the page and scroll to the bottom once.** Many pages load their pictures only when you get to them. Then go back to the top.
+2. **Open the developer tools.** Press F12, or Ctrl+Shift+I. On a Mac: Command+Option+I.
+3. **Open the command box.** Press Ctrl+Shift+P. On a Mac: Command+Shift+P.
+4. **Type "screenshot"** and pick "Capture full size screenshot". The picture lands in your Downloads folder as a PNG.
+5. **Press F12 again** to close the tools.
+
+The open tools can squeeze the page and change how it looks. If that happens, move them into a window of their own with the three dots in their corner, and take the picture again.
+
+**In Firefox** it is easier: press Ctrl+Shift+S (Command+Shift+S on a Mac) and choose to save the full page.
+
+## With one button: PlsMark for Chrome
+
+PlsMark is our extension. Taking the picture, drawing on it, copying and saving it are free. The tools with a star are part of Pro; nothing below needs them. The pictures stay in your browser, nothing is uploaded.
+
+1. **Add it** from the [Chrome Web Store](https://chromewebstore.google.com/detail/plsmark/hlbokaadkohpdecphkcpipiagdmfnfai).
+2. **On the page you want, click the PlsMark button and pick "Whole page",** or press Alt+Shift+P. It scrolls down by itself. Leave the mouse alone until it's done.
+   ![The PlsMark menu: Visible part, Whole page, Pick an area, Mark up a picture](/pulsemark/proofs/chrome-menu-v0.1.1.png)
+3. **The picture opens in a new tab, the whole page in one piece.** "Crop" on the left keeps only the part you need.
+   ![A long made-up trail page in one picture](/pulsemark/proofs/chrome-whole-page-v0.1.1.png)
+4. **Point things out if you like,** with "Arrow", "Box", "Highlighter" or "Text".
+   ![An arrow, a box and a few words on the made-up page](/pulsemark/proofs/chrome-editor-v0.1.1.png)
+5. **Press "Copy" and paste it** into your email or chat, or use "Save PNG" or "Save JPG" for a file.
+
+## When it doesn't come out right
+
+- **A menu bar shows up again and again.** Some pages keep a bar stuck to the top. PlsMark hides those bars after the first screen.
+- **Pictures are missing.** Scroll down slowly to the end first, then try again.
+- **The bottom is cut off.** A picture can only be so tall. PlsMark stops at 30,000 pixels. Pages that load more as you scroll never really end, so take them in parts.
+- **It won't work at all.** Chrome doesn't let extensions take full-page pictures of its own pages, such as Settings or the Web Store.
+- **You need words, not a picture.** Press Ctrl+P and choose "Save as PDF". You can search in that and copy from it.
+
+Is there a name or an account number on the page? Crop it out or cover it with solid black before you send the picture.

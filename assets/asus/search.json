@@ -100,6 +100,11 @@
   "href": "/how-to/black-out-text-in-a-pdf/"
  },
  {
+  "name": "Capture a whole web page in Chrome",
+  "info": "How to: take a screenshot of a whole web page in Chrome.",
+  "href": "/how-to/capture-a-whole-web-page-in-chrome/"
+ },
+ {
   "name": "Lost phone: get back into your accounts",
   "info": "How to: Lost your phone with the authenticator app? How to get back in.",
   "href": "/how-to/lost-phone-with-authenticator-app/"
@@ -108,6 +113,11 @@
   "name": "Move Google Authenticator to a new phone",
   "info": "How to: move Google Authenticator to a new phone.",
   "href": "/how-to/move-google-authenticator-to-a-new-phone/"
+ },
+ {
+  "name": "Circle or point to something on a screenshot",
+  "info": "How to: circle or point to something on a screenshot on Android.",
+  "href": "/how-to/point-to-something-on-a-screenshot/"
  },
  {
   "name": "Sign a PDF on Android for free",

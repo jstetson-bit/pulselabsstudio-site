@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.12 (2026-12-24): two How-to pages for PlsMark
+- "How to take a screenshot of a whole web page in Chrome" and "How to circle or point to something on a screenshot on Android". Every step shown is free in the versions people get today (PlsMark 0.11.13 for Android, 0.1.1 for Chrome).
+- The two phone pictures are real screens of 0.11.13. The three Chrome pictures are cut from the store pictures of 0.1.1; Chrome's button names were read by hand in that version's code, because the button check only knows the Android app.
+- The ways without our app: Google Photos from Google's help page, Chrome's own command from Chrome's developer page and guides, read on December 24.
+
 ## v0.18.11 (2026-12-24): the black-out page says what a box can miss
 - PLS PDF up to 0.46.7 only covers a signature, a logo or a barcode that is made of lines; words and photos are taken out. Found by the Gundam seat in the code tonight, repaired in 0.46.8 (in test). Until that is public the page tells people to tap "Flatten those pages" for such a page, and to do old ones again from the original.
 - The check at the end of the page says that searching and copying can't find a drawing, whatever tool made the box.
