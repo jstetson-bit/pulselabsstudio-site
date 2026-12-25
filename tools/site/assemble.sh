@@ -7,7 +7,7 @@ set -euo pipefail
 out=${1:?output folder}
 mkdir -p "$out"
 [ -z "$(ls -A "$out")" ] || { echo "assemble: $out is not empty" >&2; exit 2; }
-cp ./*.html CNAME store-links.json "$out"/
+cp ./*.html CNAME store-links.json robots.txt sitemap.xml "$out"/
 cp -r store-listings "$out"/
 [ -d pls-zip ] && cp -r pls-zip "$out"/
 [ -d assets ] && cp -r assets "$out"/

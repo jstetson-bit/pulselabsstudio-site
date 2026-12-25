@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.18.4 — 2026-12-24 — the site can be found
+- **Every public page says what it is:** a name with the words people type into a search box, a description of its own, one true address. Terms and Refund carried the privacy page's description until now.
+- **Share cards:** send somebody a link to a page and they see our art, the product's name and one line in PulseCAD (`assets/share/`, 21 cards, drawn by `tools/site/share_cards.py`).
+- **`sitemap.xml` and `robots.txt`:** 27 pages for search engines; the account, the bag and the sealed downloads stay out. They were written on December 18 (pull request 151) and never went live.
+- **For search engines:** the ten products people can install say where (Google Play, Chrome Web Store), for which system, and that installing is free.
+- All of it comes from one table in `tools/site/found.py`; `--check` names a page that is missing. Nothing on a page looks different: 26 pages compared before and after, the same picture on each.
+
 ## v0.18.3 — 2026-12-24 — PLS PDF finds the corners itself
 - The PLS PDF page says again that Scan finds the page's corners by itself, now that it does (0.46.6): right on 221 of 249 photos it had never seen, wrong on none, no guess on 28, where you place them. Since this morning the page had said you place
   them yourself (owner, 9:05 AM CT). Goes live the moment Google Play shows 0.46.6, not before.
