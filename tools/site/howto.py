@@ -14,6 +14,7 @@ A page is one text file, tools/site/howto/<name>.txt; <name> becomes the address
   description:  what the search engine shows under the name (165 letters at most)
   app:          the app's folder on this site (pls-pdf, plsmark -> pulsemark, …); also needs a line in APPS below
   checked:      date, app and version the steps were tried with: 2026-12-24, PLS PDF 0.46.7
+  how:          only when nobody walked through the steps on a device: "Steps checked" stands there in place of "Tried"
 Then an empty line and the text. The first paragraph answers the question whole. After it:
   ## a heading        1. steps with **the thing to do** first        - points        [words](address)
   ![what the picture shows](/pls-pdf/proofs/x.png) on a line of its own under a step stands beside that step
@@ -134,7 +135,7 @@ def page(d, every):
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'How to', 'item': SITE + '/how-to/'}, {'@type': 'ListItem', 'position': 2, 'name': d['short'], 'item': SITE + d['address']}]}]}
     main = (f'<main id="main" tabindex="-1"><article class="wrap howto"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/how-to/">How to</a>'
             f'<span class="sep" aria-hidden="true">/</span><span aria-current="page">{esc(d["short"])}</span></nav><header class="pageintro"><h1>{esc(d["title"])}</h1>{first.replace("<p>", chr(60) + "p class=" + chr(34) + "lead" + chr(34) + ">", 1)}</header>'
-            f'{rest}<p class="howto-checked">Tried on {nice}{" with" + with_what if with_what else ""}.</p>{app_card(d["app"])}'
+            f'{rest}<p class="howto-checked">{esc(d.get("how", "Tried"))} on {nice}{" with" + with_what if with_what else ""}.</p>{app_card(d["app"])}'
             + ('<section class="howto-more"><h2>More answers</h2><ul>' + ''.join(f'<li><a href="{o["address"]}">{esc(o["short"])}</a></li>' for o in others) + '</ul></section>' if others else '')
             + '</article><script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script></main>')
     return frame(main, d['title'])
