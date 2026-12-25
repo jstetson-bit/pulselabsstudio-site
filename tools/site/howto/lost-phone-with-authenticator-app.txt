@@ -4,7 +4,7 @@ search: lost phone with authenticator app, authenticator codes gone, get back in
 description: The phone with your sign-in codes is lost, stolen or broken. What to do first, the ways back into each account, and how to be ready the next time.
 app: pls-authenticator
 card: pls-authenticator
-checked: 2026-12-22, PLS Authenticator 2.0.0
+checked: 2026-12-25, PLS Authenticator 2.1.0
 
 You can usually get back in. Look for a backup of the codes first, then a device where you are still signed in, then the backup codes each site gave you. If you have none of these, each site has its own recovery. Start with your email account, because most other sites send their reset links there.
 
@@ -30,7 +30,7 @@ We can't bring the codes back for you: we never have them. You can, if you have 
 
 1. **Install the app on the new phone** and choose "Restore a vault" on the first screen.
 2. **Pick your backup file,** type the recovery key or the master password, and tap "Restore vault".
-   ![Restore your vault with the backup file and your recovery key or master password](/pls-authenticator/proofs/backup-3-v2.0.0.png)
+   ![Restore your vault with the backup file and your recovery key or master password](/pls-authenticator/proofs/backup-3-v2.1.0.webp)
 
 Without the backup file, the ways above are the ones that are left.
 
@@ -38,7 +38,7 @@ Without the backup file, the ways above are the ones that are left.
 
 1. **Save backup codes** for your email, bank and work accounts, on paper, not on the phone.
 2. **Keep a copy of your codes away from the phone.** In PLS Authenticator, "Back up by itself" puts a locked copy into a folder you choose after every change. Pick an SD card, a USB stick or a folder your own cloud app copies.
-   ![Automatic backup and where to keep the file](/pls-authenticator/proofs/backup-1-v2.0.0.png)
+   ![Automatic backup and where to keep the file](/pls-authenticator/proofs/backup-1-v2.1.0.webp)
 3. **Add a second way in** where a site allows it: a security key, a passkey or a second phone.
 4. **Try it once.** Sign in with a backup code while nothing is wrong, and cross that one off.
 
