@@ -1,0 +1,42 @@
+title: How to sign a PDF on an Android phone for free
+short: Sign a PDF on Android for free
+search: sign a PDF on Android free, add a signature to a PDF on my phone, sign a document without printing it
+description: Draw your signature with a finger, put it on the line and send the PDF back. No printer, no account, no subscription. Plus a way without our app.
+app: pls-pdf
+card: pls-pdf
+checked: 2026-12-24, PLS PDF 0.46.7
+
+You don't need a printer or a subscription. Open the PDF in an app that can sign, draw your name with your finger, drag it onto the line and save. Here is how that goes in PLS PDF, where signing is free, and how to do it without our app.
+
+## On an Android phone, step by step
+
+Opening, filling in, signing and sharing are all free in PLS PDF. It needs no account, and the file is never uploaded: the app has no internet permission.
+
+1. **Open the PDF.** Tap "Open a file" and pick it. If it came by email, save the attachment first.
+2. **Fill in the boxes, if there are any.** Tap MENU, then "Sign & fill", then "Fill a form", and type your answers.
+   ![Typing answers into a made-up sign-up form and checking a box](/pls-pdf/proofs/forms-1-v0.46.4.png)
+3. **Go to the page with the signature line.** Tap MENU, "Sign & fill", "Draw signature". Write your name with a finger or a pen. "Undo" takes back the last stroke, "Clear" starts over. No steady hand? "Type it" makes one from your keyboard, and "From a photo" takes your real one from white paper.
+   ![Drawing a made-up signature with a finger](/pls-pdf/proofs/sign-1-v0.46.4.png)
+4. **Tap "Save signature" and drag it onto the line.** The Scale slider or the corners make it bigger or smaller. The green check puts it on the page.
+   ![The signature on the page, with Undo and Save at the top](/pls-pdf/proofs/sign-2-v0.46.4.png)
+5. **Tap Save,** then MENU and "Share or email" to send it back.
+
+The signature stays on your phone for next time: "Place saved signature" puts it on the page you're on. "Saved signature" lets you replace or delete it.
+
+## Without our app
+
+- **Files by Google,** on many Android phones already: open the PDF, tap Edit, pick the pen, sign on the page and tap "Save copy". The signed copy is uploaded to your Google Drive.
+- **On a Mac:** open the PDF in Preview, show the Markup toolbar, click Sign and write on the trackpad or hold a signed piece of paper up to the camera. Then click the signature and drag it into place.
+- **On paper:** print it, sign it, and scan the page with your phone.
+
+## Does a drawn signature count?
+
+For everyday paperwork, a drawn signature is often all the other side wants. In the United States, the federal E-SIGN Act says a signature can't be turned down only because it is electronic. Some papers have rules of their own, such as wills, or anything that needs a notary. When in doubt, ask whoever sent it what they accept.
+
+A drawn signature is a picture on the page. It doesn't prove who drew it or show whether the file was changed later. If somebody asks for a **digital** signature, that is something else: a digital ID locks onto the file and shows any later change. PLS PDF makes those for free, too: MENU, "Sign & fill", "Digital signature". It is self-signed, so an office that wants an ID from a certain company won't take it.
+
+## Before you send it
+
+1. Open the saved file once more and look at every page.
+2. Check that the date next to your name is filled in.
+3. Keep a copy for yourself.

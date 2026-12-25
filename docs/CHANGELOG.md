@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.8 (2026-12-24): two How-to pages for PLS PDF
+- "How to sign a PDF on an Android phone for free" and "How to turn a photo of paper into a PDF you can search". Both ways are free in PLS PDF 0.46.7; every button name was read in that version's code. What costs money (words added to a PDF you already have) is named with its price.
+- The ways without our app come from Google's and Apple's own help pages, read on December 24: Files by Google, the Drive scanner, Google Docs, Preview. What could not be confirmed there is not on the pages.
+- The pictures are the real ones of 0.46.4 that the PLS PDF page shows already. Looked at in Chrome at 1400 and 390 wide, in all three looks; nothing hangs over the edge.
+
 ## v0.18.7 (2026-12-24): two How-to pages for PLS Authenticator
 - "How to move Google Authenticator to a new phone" and "Lost your phone with the authenticator app? How to get back in". Google's own free way comes first; the menu names are from Google's help pages, read on December 24.
 - The pictures are the real ones of 2.0.0 from December 22. Looked at in a browser at 1400 and 390 wide, dark look only; nothing hangs over the edge on a phone.
