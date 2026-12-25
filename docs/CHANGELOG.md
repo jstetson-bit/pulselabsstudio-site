@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.9 (2026-12-24): two privacy pages say what the apps do today
+- **Pulse Gallery:** the page still described the plan of December 18 (cloud folders, "internet only for cloud folders"). Version 0.16.0, the one Google is looking at, has no cloud folders; it finds pictures by what is in them, groups people and reads places, all on the phone. The page says what is worked out, where it stays, how to erase it, what each permission is for, and that the locked folder goes with the app.
+- **Pulse 128:** the page said "no internet permission". Since 0.15 the app has it for one thing, PC link: your own PC's readings on your phone, over your home Wi-Fi, after a 6-digit code, read-only. The page says so, with the permission named.
+- Both checked against the permissions in the apps' own code (Pulse Gallery 0.16.0, Pulse 128 for Android 0.23.1). From pull requests 154 and 143, which had never gone in.
+
 ## v0.18.8 (2026-12-24): two How-to pages for PLS PDF
 - "How to sign a PDF on an Android phone for free" and "How to turn a photo of paper into a PDF you can search". Both ways are free in PLS PDF 0.46.7; every button name was read in that version's code. What costs money (words added to a PDF you already have) is named with its price.
 - The ways without our app come from Google's and Apple's own help pages, read on December 24: Files by Google, the Drive scanner, Google Docs, Preview. What could not be confirmed there is not on the pages.
