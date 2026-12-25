@@ -1,0 +1,41 @@
+title: How to circle or point to something on a screenshot on Android
+short: Circle or point to something on a screenshot
+search: draw an arrow on a screenshot, circle something in a picture on my phone, add text to a screenshot Android
+description: Put a box, an arrow and two words on a screenshot, and the other person sees at once what you mean. On your phone, free, with and without our app.
+app: pulsemark
+card: plsmark
+checked: 2026-12-24, PlsMark 0.11.13
+how: Steps checked
+not ours: The red one
+
+Take the screenshot, tap Share and open it in an app that can draw. Put one box or circle around the thing you mean, one arrow toward it and a word or two beside it. It takes less time than explaining it in a message. Your phone can probably do some of it already, and here is how it goes in our app, free.
+
+## On an Android phone, step by step
+
+In PlsMark, the pen, highlighter, arrow, box, oval, text and crop are free. There are no ads and no account. The tools marked PRO cost $9.99 once; nothing below needs them.
+
+1. **Take the screenshot** with your phone's buttons, usually Power and Volume down together. Tap Share and pick "Mark it up".
+2. **Tap "Box" or "Oval" at the bottom** and drag a frame around the thing you mean. Pick a color at the top. Red stands out on most screens.
+3. **Tap "Arrow" and drag it.** The tip is where you let go.
+4. **Need words? Tap "Text",** tap the picture and type. Two or three words are enough.
+   ![A red oval, an arrow and the words Tap here on a made-up order page](/pulsemark/proofs/point-1-v0.11.13.png)
+5. **Tap "Finish" and "Share and close".** "Copy and close" lets you paste it into a chat.
+   ![The Finish menu: copy, share, save, or save and open the folder](/pulsemark/proofs/point-2-v0.11.13.png)
+
+Something in the wrong place? Tap "Select", then tap the drawing. Drag the yellow word to move it.
+
+## Without our app
+
+- **Google Photos:** open the screenshot, tap Edit, then Markup (on some phones it is under Tools). There is a pen, a highlighter and text. Draw the circle with the pen, tap the check mark and choose "Save as copy".
+- **Right after the screenshot,** many phones show a small preview in the corner with a pencil or "Edit" on it. Tap it before it goes away.
+
+## So that people get it the first time
+
+- **One picture, one thing.** Three arrows on one picture and nobody knows where to look first.
+- **Crop it.** Cut away what doesn't matter, and the rest gets bigger on the other person's phone.
+- **Leave the name of the page or app in the picture,** so they know where they are.
+- **Start the arrow in an empty spot.** Then it doesn't run across the words they need to read.
+- **Don't let color do the work alone.** "The red one" doesn't help somebody who can't tell red from green. A box and a word do.
+- **Look for private things** before you send it: names, numbers, codes. Go over them with the pen in solid black, not with the highlighter.
+
+On a computer? The same works in Chrome, for the whole page if you like: [how to take a screenshot of a whole web page](/how-to/capture-a-whole-web-page-in-chrome/).

@@ -6,6 +6,16 @@
 ## v0.18.x, waits for the day PLS Fill & Sign 0.4.1 is public: the version with Pro
 - The Fill & Sign page says what is free (opening, filling, signing) and what Pro does (saving and sending, $9.99 once), and that whoever had the app before keeps it free. Six new pictures from the real 0.4.1.
 
+## v0.18.12 (2026-12-24): two How-to pages for PlsMark
+- "How to take a screenshot of a whole web page in Chrome" and "How to circle or point to something on a screenshot on Android". Every step shown is free in the versions people get today (PlsMark 0.11.13 for Android, 0.1.1 for Chrome).
+- The two phone pictures are real screens of 0.11.13. The three Chrome pictures are cut from the store pictures of 0.1.1; Chrome's button names were read by hand in that version's code, because the button check only knows the Android app.
+- The ways without our app: Google Photos from Google's help page, Chrome's own command from Chrome's developer page and guides, read on December 24.
+
+## v0.18.11 (2026-12-24): the black-out page says what a box can miss
+- PLS PDF up to 0.46.7 only covers a signature, a logo or a barcode that is made of lines; words and photos are taken out. Found by the Gundam seat in the code tonight, repaired in 0.46.8 (in test). Until that is public the page tells people to tap "Flatten those pages" for such a page, and to do old ones again from the original.
+- The check at the end of the page says that searching and copying can't find a drawing, whatever tool made the box.
+- **When 0.46.8 is public:** change "Up to version 0.46.7 ... The next version does it by itself" to "From version 0.46.8 on".
+
 ## v0.18.10 (2026-12-24): do the How-to pages still name the right buttons?
 - **New check, `tools/site/howto_buttons.py`:** takes every "quoted button" of a page and looks for it in the code of the version Google Play gives people today. A button that got a new name is reported with its line and the closest new name. When a release tag doesn't hold the app's code it says "can't tell" and does not pass.
 - Today: 5 pages, 34 names, all there. Against PLS PDF 0.46.4 it finds the one that changed since ("Add another page" became "Add page"). Its own test: `tests/test_howto_buttons.py`, 6 of 6.
@@ -517,9 +527,6 @@
 
 ## v0.7.3 — 2026-11-17
 - EOD 0.2.2: Vanilla limits check (Off/On) with live counters, warnings and a whole-map scan.
-
-## v0.7.2 — 2026-11-17
-- EOD 0.2.1 at /EOD: members can add their own wall/floor textures (saved in the map, exported into WADs); About + Check for updates.
 
 ## v0.7.1 — 2026-11-17
 - EOD 0.2.0 at /EOD: opens any community map (.wad / idgames .zip / .pk3) and plays it with its own art, the player's own

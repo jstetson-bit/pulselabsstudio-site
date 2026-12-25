@@ -5,6 +5,7 @@ description: Many forms are only a picture of a form, with nothing to type into.
 app: pls-fill-sign
 card: pls-fill-sign
 checked: 2026-12-24, PLS Fill & Sign 0.4.1
+how: Steps checked
 not ours: Open with, Please wait
 
 There are two kinds of PDF forms. One has real boxes: you tap, and the keyboard comes up. The other only looks like a form. It is a flat page, often a scan, and no app will find a box in it. You don't need the boxes. You need an app that puts your words **on top** of the page. Here is how, on an Android phone and on a computer.
