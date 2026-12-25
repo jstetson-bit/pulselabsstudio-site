@@ -22,7 +22,7 @@ The clock comes up when the screen times out. If you press the power button, it 
 
 ## A big clock that stays on
 
-PLS Clock HUD fills the screen with the time and the date. The clock, the date, the battery line and one weather place are free, with no ads.
+PLS Clock HUD fills the screen with the time and the date. It needs Android 10 or newer; the version is in Settings, under "About phone". The clock, the date, the battery line and one weather place are free, with no ads.
 
 1. **Open the app and stand the phone on its side.** The clock is there right away.
    ![The free clock on a phone standing on its side](/pls-clock-hud/proofs/howto-clock-v2.18.25.png)
