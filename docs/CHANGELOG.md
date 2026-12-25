@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.20 (2026-12-25): which of our pages brings people to Google Play?
+- Every link to Google Play now carries the name of the page it stands on: on the apps' pages, the How-to pages, and the buttons the products and downloads pages make while they load. The Play Console counts visits by that name (Grow users > Store presence > Store listings, traffic source "Ads and referrals", UTM source "pulselabsstudio", UTM campaign = the page).
+- It says which page, never who. The privacy policy says so, under "This website".
+- Google's help doesn't show how such a link has to look, so it carries the name both ways, plain and inside "referrer". Not proven until the Play Console shows it. Pages with few visits are lumped together there as "Other".
+- New: `tools/site/storelinks.py` (writes the names; `--check` finds a link without one), test `tests/test_storelinks.py`. The address in a page's data for search engines stays plain.
+
 ## v0.18.19 (2026-12-25): "How to" on every app page
 - Pulse QR and Pulse Faceplate still have the short foot, and it had no link to the How-to pages. `tools/site/howto.py` puts it there now, and its `--check` keeps it there.
 - Looked at for the question "which of our own pages link to the How-to pages?": every app page that has answers shows them in a "How to" block and each answer links back to its app; every other app page has "How to" at its foot.

@@ -6,6 +6,12 @@
   var LABELS = { play: 'Get it on Google Play', microsoft: 'Get it from Microsoft Store', chrome: 'Add to Chrome', edge: 'Add to Edge' };
   var list = null;
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  // Which of our pages brings people to Google Play? The link says the page's name, never who. Same rule as tools/site/storelinks.py.
+  var page = location.pathname.toLowerCase().replace(/(index)?\.html$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home';
+  function named(url) {
+    var app = /^https:\/\/play\.google\.com\/store\/apps\/details\?(?:.*&)?id=([\w.]+)/.exec(url); if (!app) return url;
+    return 'https://play.google.com/store/apps/details?id=' + app[1] + '&utm_source=pulselabsstudio&utm_campaign=' + page + '&referrer=utm_source%3Dpulselabsstudio%26utm_campaign%3D' + page;
+  }
   function find(key) {
     if (!list) return null; var k = norm(key);
     for (var i = 0; i < list.length; i++) {
@@ -18,7 +24,7 @@
     var out = '';
     ['play', 'microsoft', 'chrome', 'edge'].forEach(function (s) {
       if (s === 'chrome' && el.parentNode.querySelector('[data-chrome-install]')) return;
-      if (p[s]) out += '<a class="storebadge" target="_blank" rel="noopener" href="' + p[s].replace(/"/g, '') + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:8px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + LABELS[s] + '</a>';
+      if (p[s]) out += '<a class="storebadge" target="_blank" rel="noopener" href="' + named(p[s]).replace(/"/g, '').replace(/&/g, '&amp;') + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:8px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + LABELS[s] + '</a>';
     });
     if (p.listing && p.has_listing && !p.play) out += '<a class="storebadge" href="' + root + 'listing.html?app=' + encodeURIComponent(p.listing) + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:2px solid #c8102e;border-radius:8px;background:#000;color:#fff;font-weight:700;font-size:14px;text-decoration:none">Store listing</a>';
     return out;
