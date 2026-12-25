@@ -2,6 +2,9 @@
 
 The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
 
+## 2026-12-24, 10 PM CT: two pages for PLS Authenticator (E1)
+From the "Get found" list. Left out on purpose: a Pulse Meds page about a reminder that rings until you take the pill (not proven that ours does), and one on "did I take my pill?" until there are pictures of today's version.
+
 ## 2026-12-24, 9:50 PM CT: How-to pages (HQ)
 Out of the two days at full strength (James, 7:53 PM CT: "lets burn baby burn the next 2 days", 7:54 PM: "not a one idle. burn burn"). HQ's idea for the seats: our apps answer questions people type into a search box every day, and nobody who asks
 finds us. So each question gets an honest page that answers it whole, also for somebody who never installs anything of ours. HQ made the pattern and the first page; the seats write up to five per app (`idle/LANES.md`, "Get found"). James
