@@ -34,7 +34,7 @@ Somebody sent you a PDF, and searching it finds nothing? Then its pages are pict
 
 - **Blurry or dark?** Take it again. The reader can't guess letters you can hardly read yourself.
 - **Handwriting:** don't count on it. PLS PDF reads print; handwriting is hit or miss.
-- **Other alphabets:** PLS PDF starts out reading Latin letters, as in English, Spanish, French and German. For Chinese, Japanese, Korean or Hindi, open Settings and change "Language of your scans" before you scan.
+- **Other alphabets:** PLS PDF reads Latin letters, as in English, Spanish, French and German. With any other alphabet, try one page first and search it for a word you can see.
 - **Numbers that matter:** compare account numbers and amounts with the paper. An 8 can turn into a B.
 
 Keep the paper until you have checked the PDF, and keep originals that somebody may ask for, like a title or a birth certificate.
