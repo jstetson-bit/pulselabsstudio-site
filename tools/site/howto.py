@@ -147,7 +147,7 @@ def listing(every):
         mine = [d for d in every if d['app'] == app]
         if mine: groups += (f'<section class="howto-group"><h2>{esc(APPS[app][0])}</h2>' + ''.join(f'<article class="entry"><h3><a href="{d["address"]}">{esc(d["title"])}</a></h3><p>{esc(d["description"])}</p></article>' for d in mine) + '</section>')
     return frame('<main id="main" tabindex="-1"><div class="wrap howto"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">How to</span></nav>'
-                 '<div class="pageintro"><h1>How to</h1><p class="lead">Straight answers, tried on real devices, with the free way wherever there is one.</p></div>' + groups + '</div></main>', 'How to')
+                 '<div class="pageintro"><h1>How to</h1><p class="lead">Straight answers, checked step by step, with the free way wherever there is one.</p></div>' + groups + '</div></main>', 'How to')
 
 
 def on_app_page(s, mine):
