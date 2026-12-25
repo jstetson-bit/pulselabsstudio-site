@@ -183,6 +183,26 @@
    "proofs": []
   },
   {
+   "id": "save-everything",
+   "title": "Save everything",
+   "text": "Your keyboards, their pictures, fonts, settings and learned words in one file you keep. On a new phone, \"Bring everything back\" puts them where they were. Free.",
+   "proofs": [
+    {
+     "file": "proofs/save-everything-v1.25.0.png",
+     "kind": "image",
+     "caption": "Save everything: one file for a new phone, and the way back",
+     "version": "1.25.0",
+     "captured": "Dec 24, 2026"
+    }
+   ]
+  },
+  {
+   "id": "space-slide",
+   "title": "Slide on the space bar",
+   "text": "Slide a finger along the space bar to move the cursor, letter by letter. A tap is still a space.",
+   "proofs": []
+  },
+  {
    "id": "swipe",
    "title": "Swipe typing",
    "text": "Swipe across the letters to type, with a trail you can color.",

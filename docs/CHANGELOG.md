@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.15 (2026-12-25): Keyboard Studio 1.25.0, and "Can a keyboard see what you type?"
+- Goes live with Keyboard Studio 1.25.0, not before: the page names what that version does.
+- Keyboard Studio's page: "Save everything" with a real screen, and the space bar that moves the cursor. 22 features, 12 captures.
+- Its privacy policy now names everything the keyboard learns. Until today it spoke of words only; it also remembers email addresses, phone numbers, street and web addresses you type, to offer them again, and has for a long time. New since 1.25.0: card, social security and account numbers never, nothing in private browser tabs, number and date boxes.
+- A tenth How-to page: "Can a keyboard app see what you type? How to check yours", with Android's own warning explained. By the RT0 seat; the paragraph about our keyboard brought up to 1.25.0.
+
 ## v0.18.14 (2026-12-25): PLS Radar has its own page, and two answers
 - PLS Radar is live on Google Play, but its address here only forwarded to the products page. Now a real page like the other apps have: features, specs, nine real screens, support, share card, in the site map. The home page, the products page and the site search lead to it; its button goes to Google Play.
 - Two How-to pages: "Why does the radar show rain when it isn't raining?" and "What do the colors on a weather radar mean?" Facts from the National Weather Service and NOAA, read on December 24, linked where they stand.
