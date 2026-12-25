@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.29 (2026-12-25): PLS PDF's privacy page and the scanner's camera
+- From 0.48.0 on the scanner can use the camera itself, after Android asked. The page says when it is on, where the pictures stay, and what happens after a no.
+  It is true for the versions before as well, so it can stand before the new one is out.
+
 ## v0.18.28 (2026-12-25): PLS Fill & Sign 0.4.1 is public
 - **PLS Fill & Sign's page** says what is free (opening, filling in, signing) and what Pro does (saving and sending, $9.99 once), and that whoever had the app before keeps it free. Six new pictures from version 0.4.1. The price stands in the table.
 - **Its privacy page** says how buying Pro works: Google Play handles the payment, we never see the details.
