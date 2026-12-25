@@ -23,7 +23,7 @@
   {
    "id": "picture-looks",
    "title": "Picture keyboards",
-   "text": "Ready-made Mecha keyboards (Fire, Gold, Ice, Mint, Stealth, Toxic, Violet) and Pro sets. One tap switches the whole keyboard.",
+   "text": "Ready-made Mecha keyboards (Fire, Gold, Ice, Mint, Stealth, Toxic, Violet) and Pro sets. One tap switches the whole keyboard. Fire, Ice and Toxic are free; the others are Pro.",
    "proofs": [
     {
      "file": "proofs/picture-looks-1-v1.24.281.png",
@@ -107,7 +107,7 @@
   {
    "id": "g-keys",
    "title": "G keys",
-   "text": "A column of programmable shortcut keys: copy, paste, cut, select all, undo, or your own text, app or address.",
+   "text": "A column of programmable shortcut keys: copy, paste, cut, select all, undo, or your own text, app or address. Part of Pro.",
    "proofs": [
     {
      "file": "proofs/g-keys-v1.24.281.png",
@@ -149,19 +149,19 @@
   {
    "id": "own-picture",
    "title": "Your own keyboard from a picture",
-   "text": "Import a picture of a keyboard and the app finds the keys, cleans the letters off and builds your own keyboard.",
+   "text": "Import a picture of a keyboard and the app finds the keys, cleans the letters off and builds your own keyboard. Part of Pro.",
    "proofs": []
   },
   {
    "id": "kitbasher",
-   "title": "KitBasher",
-   "text": "Build a keyboard from parts: mix keys from any set, roll the dice, harmonize colors, share a build code.",
+   "title": "KeyBasher",
+   "text": "Build a keyboard from parts: mix keys from any set, roll the dice, harmonize colors, share a build code. Part of Pro.",
    "proofs": []
   },
   {
    "id": "layouts",
    "title": "Layouts",
-   "text": "Core, Split, 65, 76, 96 and 108-key layouts; the phone, the open Fold and a tablet each remember their own.",
+   "text": "Core, Split, 65, 76, 96 and 108-key layouts; the phone, the open Fold and a tablet each remember their own. Core and Split are free; the others are Pro.",
    "proofs": []
   },
   {
@@ -173,7 +173,7 @@
   {
    "id": "lettering",
    "title": "Letters and fonts",
-   "text": "16 fonts plus your own, size, width, height and color of the letters, ALL CAPS or all small.",
+   "text": "26 fonts plus the ones on your phone; size, width, height and color of the letters, ALL CAPS or all small. Four of the fonts and the phone's standard letters are free; the rest and your own fonts are Pro.",
    "proofs": []
   },
   {
