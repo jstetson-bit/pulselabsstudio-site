@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.13 (2026-12-25): PlsMark's page shows the Android app
+- The page sold an Android app and showed not one picture of it. Now: four parts with real screens (snip any app, point and hide, steps and copy text, tablet) and a gallery group "On your phone and tablet" with eight.
+- All from the released 0.11.13 on test devices with Android 15; the shop and the names are made up. What needs PlsMark Pro says so beside the picture.
+- Looked at in Chrome at 1400 and 390 wide, dark and light: no broken picture, nothing hangs over the edge.
+- **Still old:** the five Windows pictures are of 2.10.0, and two of them are the same file ("Box drawn around the chart" and "The three choices"). New ones need the Windows program on a farm machine.
+
 ## v0.18.12 (2026-12-24): two How-to pages for PlsMark
 - "How to take a screenshot of a whole web page in Chrome" and "How to circle or point to something on a screenshot on Android". Every step shown is free in the versions people get today (PlsMark 0.11.13 for Android, 0.1.1 for Chrome).
 - The two phone pictures are real screens of 0.11.13. The three Chrome pictures are cut from the store pictures of 0.1.1; Chrome's button names were read by hand in that version's code, because the button check only knows the Android app.
