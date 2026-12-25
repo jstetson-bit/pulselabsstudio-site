@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.25 (2026-12-25): the cart tells the price as it is
+- **Cart:** it said sales tax is added in the payment window. Our prices include it: what the cart shows is what you pay.
+- **PLS Clock HUD's page:** ten one-tap looks, not nine; the speed limit sign needs data too; the status bar shows mobile data, not 5G or LTE; how alarms and reminders ring.
+- With the store repairs below.
+
 ## Store repairs (2026-12-25): paid means key
 - **Server:** when an order or its key could not be saved, the payment service was told "fine" and never asked again: paid, no key. Now it gets an error, sends its message again, and the second try finishes the order.
 - **Server:** a refund approved at once takes the key back; money back on a part of the price doesn't. A refund the server could not look up is no longer lost.
