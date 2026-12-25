@@ -2,6 +2,10 @@
 
 The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
 
+## 2026-12-24, 9:25 PM CT: our own page promised too much (HQ)
+Found by HQ while preparing the page for Fill & Sign 0.4.1 (James, 6:05 PM CT: 0.4.1 to Production once Google approves it). The page had been written from the plan in November and nobody had compared it with the
+app since. Rule for every page from now on: a feature stands on a product page when the app that people can get has it. The page changes again on the day 0.4.1 is public: Save & send is part of Pro then.
+
 ## 2026-12-08 · The site is too big for GitHub; trim it, then move it to New York
 James, 6:09 PM ET, on hearing the published site was 2.2 GB: "why is the published site 2 gigabytes? ... Is it all of
 the previous versions of the programs? Because if that's the case, then we need to just have it as the only 1 or 2 and
