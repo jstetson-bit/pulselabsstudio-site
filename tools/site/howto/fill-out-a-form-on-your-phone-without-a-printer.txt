@@ -4,7 +4,7 @@ search: fill out a form on my phone and email it back, fill and sign a form with
 description: Somebody emailed you a form to fill out, sign and send back. Do it all on your Android phone. What each way costs, and which ones are free.
 app: pls-fill-sign
 card: pls-fill-sign
-checked: 2026-12-24, PLS Fill & Sign 0.4.1
+checked: 2026-12-25, PLS Fill & Sign 0.6.1
 how: Steps checked
 not ours: Open with, N/A
 
@@ -22,12 +22,12 @@ It needs no account. It has no internet permission, so the form stays on your ph
 
 1. **Get the form out of the email.** Tap the attachment, then Share or "Open with", and pick PLS Fill & Sign. Or save it, open the app and tap "Open a form".
 2. **Fill it in.** Tap "Text", tap the line, type, and tap "Put it on the form". "Date" is today's date in one tap. "Check" and "X" are for the boxes.
-   ![A made-up client form, filled in and signed](/assets/product-media/fs41-form.webp)
+   ![A made-up client form, filled in and signed](/assets/product-media/fs61-form.webp)
 3. **Sign it.** Tap "Sign", tap the line, and draw your name. The app keeps it on your phone, so next time it is one tap. "Initials" works the same way.
-   ![Drawing a made-up signature, with blue, black or red ink](/assets/product-media/fs41-sign.webp)
+   ![Drawing a made-up signature, with blue, black or red ink](/assets/product-media/fs61-sign.webp)
 4. **Tap "Save & send".** This is the Pro part. Your answers are kept while you decide.
 5. **Tap "Send it"** and pick your mail app. The file is a new PDF; the empty form isn't changed.
-   ![Saved: send it, open it or keep filling](/assets/product-media/fs41-saved.webp)
+   ![Saved: send it, open it or keep filling](/assets/product-media/fs61-saved.webp)
 
 ## The form is on paper
 

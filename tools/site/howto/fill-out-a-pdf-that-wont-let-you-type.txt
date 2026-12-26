@@ -4,7 +4,7 @@ search: can't type in PDF form, fill out a non-fillable PDF on Android, PDF form
 description: Many forms are only a picture of a form, with nothing to type into. Put your words on top of it instead, on your phone. Plus the free ways without our app.
 app: pls-fill-sign
 card: pls-fill-sign
-checked: 2026-12-24, PLS Fill & Sign 0.4.1
+checked: 2026-12-25, PLS Fill & Sign 0.6.1
 how: Steps checked
 not ours: Open with, Please wait
 
@@ -16,9 +16,9 @@ PLS Fill & Sign treats every PDF this way, with or without boxes. Opening, filli
 
 1. **Tap "Open a form"** and pick the PDF. If it came by email, use Share or "Open with" there and pick PLS Fill & Sign.
 2. **Tap "Text" at the bottom, then the line where the words go.** Type, and tap "Put it on the form".
-   ![A made-up client form, filled in right on the page](/assets/product-media/fs41-form.webp)
+   ![A made-up client form, filled in right on the page](/assets/product-media/fs61-form.webp)
 3. **Not quite on the line?** Tap your words and drag the yellow "Move". "Resize" and the A− and A+ buttons change how big they are.
-   ![The small bar beside a word: smaller, bigger, change, color, copy, delete](/assets/product-media/fs41-bar.webp)
+   ![The small bar beside a word: smaller, bigger, change, color, copy, delete](/assets/product-media/fs61-bar.webp)
 4. **Boxes to check:** pick "Check" or "X" and tap the box. "Date" puts in today's date. Spread two fingers to zoom in on the tiny ones.
 5. **Sign it:** tap "Sign", tap the line, and draw your name with your finger.
 6. **Tap "Save & send".** You get a new PDF. The empty form stays as it was.
