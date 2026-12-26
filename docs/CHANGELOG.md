@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.32 (2026-12-25): PlsMark 0.11.15 on its page
+- Ten new pictures of the Android app, 0.11.15, the version on Google Play today; two are new subjects: Cover, the solid black box for codes and numbers, and the tablet in the dark look. The shop, the order and the address are made up.
+- The words name Cover, which is free. The Windows and Chrome pictures are unchanged.
+
 ## v0.18.30 (2026-12-25): Pulse Darkmode's privacy page says what Pro really does
 - A Pro key is checked about once a day, not once a week; the request holds the key, a random number for the browser and its kind; the key is also kept in the browser's own sync.
 - What the extension keeps on your computer: a history of your changes, and which sites are dark on their own. From 1.3.19 on that list is kept under codes, not under names.
