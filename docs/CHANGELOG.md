@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.33 (2026-12-25): Keyboard Studio 1.26.0 on its page
+- Eighteen new pictures of 1.26.0, the version on Google Play today, on a phone, a tablet and an open foldable, in the black and red look. New subjects: KeyBasher, the split keyboard and the 108 keys in the gallery, the editor on a phone and a tablet.
+- What needs Pro says so under its picture. The 26-second recording is still from 1.24.281.
+
 ## v0.18.30 (2026-12-25): Pulse Darkmode's privacy page says what Pro really does
 - A Pro key is checked about once a day, not once a week; the request holds the key, a random number for the browser and its kind; the key is also kept in the browser's own sync.
 - What the extension keeps on your computer: a history of your changes, and which sites are dark on their own. From 1.3.19 on that list is kept under codes, not under names.
