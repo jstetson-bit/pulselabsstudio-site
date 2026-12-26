@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.32 (2026-12-25): PlsMark 0.11.15 on its page
+- Ten new pictures of the Android app, 0.11.15, the version on Google Play today; two are new subjects: Cover, the solid black box for codes and numbers, and the tablet in the dark look. The shop, the order and the address are made up.
+- The words name Cover, which is free. The Windows and Chrome pictures are unchanged.
+
 ## v0.18.31 (2026-12-25): PLS Fill & Sign 0.6.1 on its page
 - Nine new pictures of 0.6.1, the version on Google Play today: the filled-in form, My info, the small bar, the signature, Saved, a tablet, an open foldable, and the two light looks. The form and the people on it are made up.
 - New in the words: My info, words that sit on the line, initials on every page, and what the app no longer shows or keeps.
