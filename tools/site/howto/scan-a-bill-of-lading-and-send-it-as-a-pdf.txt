@@ -1,10 +1,10 @@
 title: How to scan a bill of lading with your phone and send it as a PDF
 short: Scan a bill of lading and send it as a PDF
 search: scan bill of lading with phone, send BOL as PDF, scan POD from the truck, truck driver scanner app free, scan paperwork for dispatch
-description: Lay the BOL flat, take the pictures, get one straight PDF with every page and send it to dispatch. Free, with our app or without it.
+description: Lay the BOL flat, let the phone take each page, get one straight PDF with every page and send it to dispatch. Free, with our app or without it.
 app: pls-pdf
 card: pls-pdf
-checked: 2026-12-25, PLS PDF 0.46.8
+checked: 2026-12-25, PLS PDF 0.48.0
 how: Steps checked
 
 Use a scanning app, not a plain photo. It cuts away the seat and the clipboard, straightens the page and puts every sheet into one PDF that a broker or the billing office can print. On an Android phone it is free, and here are two ways to do it.
@@ -13,15 +13,19 @@ Use a scanning app, not a plain photo. It cuts away the seat and the clipboard, 
 
 Scanning, saving and sending are free in PLS PDF. There is no account, and the paper is never uploaded: the app has no internet permission. That also means scanning works at a dock with no signal.
 
-1. **Take the sheets off the clipboard and lay the first one flat** on something darker than the paper. Smooth out the folds and keep your own shadow off it.
-2. **Tap "Scan paper" on the first screen,** then the round button, and take the picture. Get all four corners in.
-3. **Check the corners.** If a red dot sits wrong, drag it onto the corner of the page. Then tap "Straighten".
-   ![A photo of a letter lying at an angle, with the four corners marked](/pls-pdf/proofs/scan-1-v0.46.9.webp)
-4. **Pick a look.** "High contrast" makes plain print stand out. Take "Color" when there are stamps, colored copies or a signature in blue ink.
-   ![The straightened page, three looks and the way to add another page](/pls-pdf/proofs/scan-2-v0.46.9.webp)
-5. **Tap "Add page" for the next sheet,** and again until all of them are in: the back side too, if anything is written on it.
-6. **Tap "Create PDF" and save it** under a name the office can find, such as the load number and the letters BOL.
+1. **Take the sheets off the clipboard** and smooth out the folds. Clear a spot darker than the paper, and keep your own shadow off it.
+2. **Tap "Scan paper" on the first screen,** then the round button. The first time, Android asks whether PLS PDF may use the camera. The camera is on only while you scan, and the pictures stay on your phone.
+   ![Android asks for the camera when you scan for the first time](/pls-pdf/proofs/live-1-v0.48.0.webp)
+3. **Hold the phone over the spot and lay the first sheet down.** Get all four corners in. Once it lies still, the page is taken by itself.
+   ![A bill of lading lies still and is taken by itself: 1 page](/pls-pdf/proofs/live-2-v0.48.0.webp)
+4. **Lay down the next sheet,** on top or beside it, until all of them are in: the back side too, if anything is written on it. The app counts along. If it doesn't take one, tap the round button.
+   ![Three papers are in, without a tap](/pls-pdf/proofs/live-3-v0.48.0.webp)
+5. **Tap "Finish" and look the pages over.** If the edges of a page were hard to see, you are asked to drag its corners into place. "High contrast" makes plain print stand out. Take "Color" when there are stamps, colored copies or a signature in blue ink.
+   ![Finished: look the pages over, then make one PDF](/pls-pdf/proofs/live-4-v0.48.0.webp)
+6. **Tap "Create PDF" and save it** under a name the office can find, such as the load number and the letters BOL. All sheets are in that one file.
 7. **Send it.** Tap MENU, then "Save, share & protect", then "Share or email", and pick your email or messaging app.
+
+Don't want to give the app your camera? Say no. The round button then opens your phone's own camera app, and you pick the pictures afterwards.
 
 ## Without our app
 

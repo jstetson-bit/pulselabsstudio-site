@@ -317,8 +317,50 @@
     },
     {
       "id": "scan",
-      "title": "Scan paper with the camera",
-      "text": "Take a picture of a page. PLS PDF finds its four corners on most photos and straightens it into a PDF. When it isn't sure, you drag the corners into place yourself. A cleanup brush takes away a finger, a hole or a stain.",
+      "title": "Scan a whole stack without tapping",
+      "text": "Hold the phone over the table and lay a page under it. Once the page lies still, it is taken by itself. Lay down the next one, on top or beside it, and at the end all of them are one PDF. A page is not taken twice in a row, and one round button takes a page by hand. Android asks for the camera the first time. Say no, and you scan with your phone's own camera app. The pictures stay on your phone. Free, on Android.",
+      "proofs": [
+        {
+          "file": "proofs/live-1-v0.48.0.webp",
+          "kind": "image",
+          "caption": "Android asks for the camera when you scan for the first time",
+          "version": "0.48.0",
+          "captured": "Dec 25, 2026"
+        },
+        {
+          "file": "proofs/live-2-v0.48.0.webp",
+          "kind": "image",
+          "caption": "A bill of lading lies still and is taken by itself: 1 page",
+          "version": "0.48.0",
+          "captured": "Dec 25, 2026"
+        },
+        {
+          "file": "proofs/live-3-v0.48.0.webp",
+          "kind": "image",
+          "caption": "Three papers are in, without a tap",
+          "version": "0.48.0",
+          "captured": "Dec 25, 2026"
+        },
+        {
+          "file": "proofs/live-4-v0.48.0.webp",
+          "kind": "image",
+          "caption": "Finished: look the pages over, then make one PDF",
+          "version": "0.48.0",
+          "captured": "Dec 25, 2026"
+        },
+        {
+          "file": "proofs/live-5-v0.48.0.webp",
+          "kind": "image",
+          "caption": "The three papers as one PDF",
+          "version": "0.48.0",
+          "captured": "Dec 25, 2026"
+        }
+      ]
+    },
+    {
+      "id": "scan-clean",
+      "title": "Straighten and clean up a scan",
+      "text": "PLS PDF finds the four corners of a page on most pictures and makes it flat. When it isn't sure, you drag the corners into place yourself. Pick color, grayscale or high contrast. A cleanup brush takes away a finger, a hole or a stain.",
       "proofs": [
         {
           "file": "proofs/scan-1-v0.46.9.webp",
