@@ -14,11 +14,11 @@ Opening, filling in, signing and sharing are all free in PLS PDF. It needs no ac
 
 1. **Open the PDF.** Tap "Open a file" and pick it. If it came by email, save the attachment first.
 2. **Fill in the boxes, if there are any.** Tap MENU, then "Sign & fill", then "Fill a form", and type your answers.
-   ![Typing answers into a made-up sign-up form and checking a box](/pls-pdf/proofs/forms-1-v0.46.4.png)
+   ![Typing answers into a made-up sign-up form and checking a box](/pls-pdf/proofs/forms-1-v0.46.9.webp)
 3. **Go to the page with the signature line.** Tap MENU, "Sign & fill", "Draw signature". Write your name with a finger or a pen. "Undo" takes back the last stroke, "Clear" starts over. No steady hand? "Type it" makes one from your keyboard, and "From a photo" takes your real one from white paper.
-   ![Drawing a made-up signature with a finger](/pls-pdf/proofs/sign-1-v0.46.4.png)
+   ![Drawing a made-up signature with a finger](/pls-pdf/proofs/sign-1-v0.46.9.webp)
 4. **Tap "Save signature" and drag it onto the line.** The Scale slider or the corners make it bigger or smaller. The green check puts it on the page.
-   ![The signature on the page, with Undo and Save at the top](/pls-pdf/proofs/sign-2-v0.46.4.png)
+   ![The signature on the page, with Undo and Save at the top](/pls-pdf/proofs/sign-2-v0.46.9.webp)
 5. **Tap Save,** then MENU and "Share or email" to send it back.
 
 The signature stays on your phone for next time: "Place saved signature" puts it on the page you're on. "Saved signature" lets you replace or delete it.

@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.18.30 (2026-12-25): Pulse Darkmode's privacy page says what Pro really does
+- A Pro key is checked about once a day, not once a week; the request holds the key, a random number for the browser and its kind; the key is also kept in the browser's own sync.
+- What the extension keeps on your computer: a history of your changes, and which sites are dark on their own. From 1.3.19 on that list is kept under codes, not under names.
+
+## v0.18.29 (2026-12-25): PLS PDF's privacy page and the scanner's camera
+- From 0.48.0 on the scanner can use the camera itself, after Android asked. The page says when it is on, where the pictures stay, and what happens after a no.
+  It is true for the versions before as well, so it can stand before the new one is out.
+
+## v0.18.28 (2026-12-25): PLS Fill & Sign 0.4.1 is public
+- **PLS Fill & Sign's page** says what is free (opening, filling in, signing) and what Pro does (saving and sending, $9.99 once), and that whoever had the app before keeps it free. Six new pictures from version 0.4.1. The price stands in the table.
+- **Its privacy page** says how buying Pro works: Google Play handles the payment, we never see the details.
+- **Two How-to pages:** "How to fill out a PDF that won't let you type in it" and "How to fill out a form on your phone and send it back, no printer". The price stands on both pages before the first step, and so do the free ways, from Google's own help pages.
+- **Make a PDF small enough to email:** since PLS PDF 0.47.0, public today, scans made with the app shrink like any other PDF. The page said they kept their size.
+
+## v0.18.27 (2026-12-25): pictures of what is public today
+- **PLS PDF's page:** 49 new pictures from version 0.46.9, the five big ones too, with the version and the day under each. New subjects: the menu in the light look, the cleanup brush before and after.
+- **PLS Authenticator's page:** 50 pictures from version 2.1.0 and the words for it. Setup asks for the top or the bottom row of the recovery key.
+- **How to black out text in a PDF:** what 0.46.9 takes out that older versions left in the file, and what to do with a file made by an older one.
+- Seven How-to pages show the new pictures. Each step and button name was compared with the public version.
+- **Keyboard Studio's page:** KeyBasher's right name, 26 fonts, and which parts are Pro.
+- `tools/site/page_pictures.py` writes a page's gallery from its `proofs.json`.
+
 ## v0.18.26 (2026-12-25): two answers, a PDF for email and a keyboard for a new phone
 - Make a PDF small enough to email: on a phone, a Mac and a PC, with the sizes we measured and the free ways. It says that scans made with PLS PDF itself keep their size in version 0.46.8.
 - Move your keyboard and its words to a new phone: what Gboard, SwiftKey and Samsung Keyboard bring along, and Keyboard Studio's one file, saved and brought back for free.

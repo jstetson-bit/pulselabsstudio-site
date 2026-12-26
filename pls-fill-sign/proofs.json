@@ -3,8 +3,8 @@
  "systems": [
   "Android"
  ],
- "tagline": "Fill any form, sign it, send it. Free.",
- "overview": "PLS Fill & Sign opens a PDF or a picture of a paper form, lets you fill it in and sign it, and saves and sends the finished PDF, all for free, with no account, no ads and no connection needed. It's in development, so the proofs below will come from the app once it's built.",
+ "tagline": "Fill any form, sign it, send it.",
+ "overview": "PLS Fill & Sign opens a PDF or a picture of a paper form and lets you fill it in and sign it right on the page. Opening, filling in and signing are free. Pro, $9.99 once, saves and sends the finished form. No account, no ads, no watermark, no subscription, and no connection needed.",
  "capabilities": [
   {
    "id": "open",
@@ -32,8 +32,8 @@
   },
   {
    "id": "send",
-   "title": "Save and send, free",
-   "text": "Save a finished PDF next to the original, then share, print or email it. No watermark, no paywall to export.",
+   "title": "Save and send (Pro)",
+   "text": "Save the finished form as a new PDF next to the original, then share, print or email it. No watermark. One payment of $9.99, no subscription.",
    "proofs": []
   },
   {

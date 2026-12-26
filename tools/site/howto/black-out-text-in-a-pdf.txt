@@ -4,7 +4,7 @@ search: black out text in a PDF, redact a PDF on Android, redact a PDF without A
 description: A black box drawn over a line does not remove the words. How to take them out of the file for good, on a phone, a PC or a Mac, and how to check it.
 app: pls-pdf
 card: pls-pdf
-checked: 2026-12-25, PLS PDF 0.46.8
+checked: 2026-12-25, PLS PDF 0.46.9
 
 A black box you draw over a line only covers it. The words stay in the file, and anyone can select them, copy them and paste them somewhere else. To get rid of them you need a tool that takes the words out of the file. It is usually called **redact**. Here is how to do that on a phone, on a Windows PC and on a Mac, and how to make sure it worked.
 
@@ -18,17 +18,19 @@ PLS PDF does it right on the phone, and the file is never uploaded. Blacking out
 
 1. **Work on a copy.** Taking words out is meant to be final. Keep the original somewhere else.
 2. **Open the PDF, tap MENU, then "Black out (redact)".** "Draw black-out boxes" lets you drag a box over anything on the page. "Find private data" looks for emails, phone numbers, Social Security numbers, long numbers and words you type in.
-   ![Find private data: an email and an account number found, both checked](/pls-pdf/proofs/redact-1-v0.46.4.png)
+   ![Find private data: an email, a phone number and an account number found, all checked](/pls-pdf/proofs/redact-1-v0.46.9.webp)
 3. **Uncheck what should stay,** then tap "Black out selected". The app says what will happen before it does anything.
-   ![The question before it happens: black it out, go back, or flatten those pages](/pls-pdf/proofs/redact-2-v0.46.4.png)
+   ![The question before it happens: black it out, go back, or flatten those pages](/pls-pdf/proofs/redact-2-v0.46.9.webp)
 4. **Tap "Black it out", look over the page and save.** Until you save, Undo brings the words back. After that nobody can select or copy them any more; the rest of the page stays normal text.
-   ![Both spots blacked out, everything else still selectable text](/pls-pdf/proofs/redact-3-v0.46.4.png)
+   ![All of them blacked out, everything else still selectable text](/pls-pdf/proofs/redact-3-v0.46.9.webp)
 
 "Flatten those pages" in step 3 is the most thorough way: it turns the marked pages into pictures. Nothing on them can be selected afterward, not even the harmless parts.
 
 **A signature, a logo or a barcode under the box?** Such a drawing is often made of lines, not of letters or a photo. From version 0.46.8 on, PLS PDF notices it and turns that page into a picture, so nothing of the drawing stays in the file. Version 0.46.7 and older only covered it. If you blacked out a drawn signature with an older version, do it again from the original. One thing is still only covered: a soft blend from one color into another. For that, tap "Flatten those pages".
 
-**Was the PDF made by an office program or a web browser?** Such a PDF can hold a second copy of some words that nobody sees, meant for screen readers. Version 0.46.8 and older take out the words under the box, but not that hidden copy; the next version does. Until it is out, use "PDF to pictures" on the finished file, then "Pictures to PDF" on those pictures. A picture holds only what you see.
+**Was the PDF made by an office program or a web browser?** Such a PDF can hold a second copy of some words that nobody sees, meant for screen readers. From version 0.46.9 on, PLS PDF takes that copy out too, for the words under the box only, so the rest of the page can still be read aloud and searched.
+
+**Used an older version, or cut pages out of a PDF?** Up to version 0.46.8 that hidden copy could stay in the file, and so could a page you deleted, split off or replaced: nobody saw it, but a person who knows how could read it. If something private was in there, make the file again from the original with 0.46.9 or newer.
 
 ## Without our app, and without paying
 
