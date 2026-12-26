@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Does every page really reach the website? Runs the real recipe (assemble.sh) on a hollow copy of the repo: every
-file is there by name, only pages and the site map have their words in them. Then it looks up what visitors ask for.
+file is there by name, only pages, the site map and the text files at the top have their words in them. Then it looks up what visitors ask for.
 
   python3 tools/site/served.py          no network, some seconds; exit 1 when something is missing
   python3 tools/site/served.py --live   also asks pulselabsstudio.com for every address in the site map
@@ -47,7 +47,7 @@ def assemble(root, recipe, tmp):
     """the public files, by running the recipe on the hollow copy"""
     src, out = os.path.join(tmp, 'src'), os.path.join(tmp, 'out')
     files = tree(root)
-    words = [p for p in files if p.endswith('.html') or p == 'sitemap.xml']
+    words = [p for p in files if p.endswith('.html') or p == 'sitemap.xml' or ('/' not in p and p.endswith('.txt'))]
     text = dict(zip(words, contents(root, [files[p] for p in words])))
     for d in {os.path.dirname(p) for p in files}: os.makedirs(os.path.join(src, d), exist_ok=True)
     for p in files:
