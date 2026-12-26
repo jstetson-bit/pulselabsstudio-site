@@ -9,6 +9,8 @@ out=${1:?output folder}
 mkdir -p "$out"
 [ -z "$(ls -A "$out")" ] || { echo "assemble: $out is not empty" >&2; exit 2; }
 cp ./*.html CNAME store-links.json robots.txt sitemap.xml "$out"/
+# The key for IndexNow, public on purpose: a text file named like its own content (32 hex characters). No other text file ships.
+for k in ./*.txt; do if [[ $(basename "$k" .txt) =~ ^[0-9a-f]{32}$ ]] && [ "$(cat "$k")" = "$(basename "$k" .txt)" ]; then cp "$k" "$out"/; fi; done
 cp -r store-listings "$out"/
 [ -d pls-zip ] && cp -r pls-zip "$out"/
 [ -d assets ] && cp -r assets "$out"/
