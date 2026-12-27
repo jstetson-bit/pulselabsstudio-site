@@ -80,3 +80,7 @@
 .drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:has(input:focus-visible) label{outline:3px solid var(--ink);outline-offset:-5px}
 .dp-pages{display:grid;gap:14px;margin:18px auto 0;max-width:920px}.dp-pages figure{background:#000;box-shadow:0 0 0 1px var(--line);overflow:hidden;position:relative}.dp-pages canvas{display:block;width:100%;height:100%}.dp-pages.turn canvas{filter:invert(1)}
 .dp-pages .failed::after{content:"This page could not be shown.";position:absolute;inset:auto 0 45%;text-align:center;color:#fff}
+/* the line that is the answer; the picture above a table */
+.tool-table tr.pick>*{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+#st~.tool-out svg{max-width:420px}
+#etrows td:nth-child(2){text-align:left}#strows td{white-space:nowrap}.tool-table thead th:nth-child(2):not(:last-child){text-align:inherit}

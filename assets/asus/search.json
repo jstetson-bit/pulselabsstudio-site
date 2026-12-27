@@ -120,6 +120,21 @@
   "href": "/free-tools/dark-pdf/"
  },
  {
+  "name": "Load profit calculator",
+  "info": "Free tool: is this load worth it, load profit calculator, rate per mile calculator, deadhead miles, break even rate, owner operator, cost per mile, truck.",
+  "href": "/free-tools/is-this-load-worth-it/"
+ },
+ {
+  "name": "Slide tandems calculator",
+  "info": "Free tool: slide tandems calculator, how many holes to slide tandems, tandem weight per hole, axle weight calculator, scale ticket, 34000, drives overweight, truck.",
+  "href": "/free-tools/slide-tandems-calculator/"
+ },
+ {
+  "name": "Truck ETA calculator",
+  "info": "Free tool: truck eta calculator, trucker trip planner, hours of service calculator, 11 hour 14 hour, 30 minute break, 10 hour reset, arrival time, truck driver.",
+  "href": "/free-tools/truck-eta-calculator/"
+ },
+ {
   "name": "Black out text in a PDF for good",
   "info": "How to: black out text in a PDF so nobody can get it back.",
   "href": "/how-to/black-out-text-in-a-pdf/"

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.39 (2026-12-26): three more free tools for drivers
+- **Is this load worth it?** What it pays, loaded and empty miles, fuel and costs in; what is left in all, a mile and a day out, and what to ask for. It starts with the national diesel average of December 21, 2026 and the industry's own numbers for 2025, both named and linked. PLS Fill & Sign's page leads to it.
+- **How many holes to slide the tandems:** the weights of the scale ticket in; which way, how many holes, what drives and tandems weigh after it, hole by hole, and when no hole helps. PLS PDF's page leads to it.
+- **Truck ETA with hours of service:** miles, speed and the hours left on the clocks in; the arrival with the 30-minute break, the 14 hours and the 10 hours off counted in, the whole plan, another time zone and an appointment. PLS Clock HUD's page leads to it.
+
 ## v0.18.38 (2026-12-26): free tool, a dark PDF
 - **Dark PDF:** open a PDF, read it light on black and save it that way. Words stay words, pictures keep their colors, scans turn dark, pages that are dark already stay as they are; notes and filled-in fields become part of the page, links keep working. PLS PDF's page leads to it.
 - It uses pdf.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), kept in `free-tools/dark-pdf/parts/` with their licenses and loaded only when a file is opened. `.mjs` files are named `.js` there.

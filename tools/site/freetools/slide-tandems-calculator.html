@@ -1,0 +1,11 @@
+<div class="tool-grid"><form class="tool-form" id="st" novalidate autocomplete="off">
+<div><label for="drives">Drives, lb</label><input class="field" id="drives" type="number" inputmode="numeric" min="0" max="90000" step="any" value="35200"></div>
+<div><label for="tandems">Trailer tandems, lb</label><input class="field" id="tandems" type="number" inputmode="numeric" min="0" max="90000" step="any" value="31400"></div>
+<div><label for="steer">Steer axle, lb</label><input class="field" id="steer" type="number" inputmode="numeric" min="0" max="30000" step="any" placeholder="optional"></div>
+<div><label for="king">Kingpin to tandems, ft</label><input class="field" id="king" type="number" inputmode="decimal" min="20" max="50" step="any" placeholder="optional"></div>
+<fieldset class="wide"><legend>Holes are this far apart</legend><div class="picks"><label><input type="radio" name="hole" value="4">4 inches</label><label><input type="radio" name="hole" value="6" checked>6 inches</label></div></fieldset>
+<div class="wide"><label for="kind">Trailer axles</label><select class="field" id="kind"><option value="34000">Tandem, 34,000 lb</option><option value="40000">Spread axle, 40,000 lb</option></select></div>
+<p class="hint wide bad" id="stbad" role="alert"></p>
+</form>
+<div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="stbig"></p><p id="stmore"></p></div><div id="stpic"></div>
+<table class="tool-table"><caption>Hole by hole</caption><thead><tr><th scope="col">Holes</th><th scope="col">Drives, lb</th><th scope="col">Tandems, lb</th></tr></thead><tbody id="strows"></tbody></table></div></div>
