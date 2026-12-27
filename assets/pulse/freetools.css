@@ -61,3 +61,16 @@
 @page{margin:.6in}
 @media print{body:has(.sheet) :is(.site-head,.foot,.skip,.crumb,.pageintro,.freetool>:not(.tool),.tool>:not(.sheet)){display:none!important}body:has(.sheet),body:has(.sheet) :is(main,.wrap,.tool){background:#fff!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important}.sheet{border:0;padding:0;margin:0;max-width:none}}
 @media(max-width:480px){.tool-form>.wide-s{grid-column:1/-1}}
+/* medicine schedule */
+.tool .med{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}.med h3{font-size:1.3rem}#meds>.med:first-child{border-top:0;margin-top:0;padding-top:0}#md{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.med .picks label{flex:0 1 auto;min-width:64px}
+.meds-sheet{overflow-wrap:normal;overflow-x:auto}.meds-sheet h3{font-size:1.9rem;margin-bottom:12px}
+.meds-sheet .meds-line{font-size:1.15rem;margin-bottom:14px}.meds-line .blank{display:inline-block;width:14em;border-bottom:1px solid #000;margin-left:.5em}
+.sheet.meds-sheet table{font-size:1.15rem}.sheet.meds-sheet table :is(th,td){width:auto;border:1px solid #000;padding:8px;vertical-align:middle}
+.sheet.meds-sheet table .d{width:46px;text-align:center;padding:6px 2px;font-size:1rem}.meds-sheet .d small{display:block;font-weight:400}
+.meds-sheet thead th{background:#e6e6e6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet.meds-sheet table .when{width:5.6em;vertical-align:top}.meds-sheet .what{overflow-wrap:anywhere;min-width:9em}.meds-sheet .what :is(strong,span,em){display:block;font-style:normal}.meds-sheet .what strong{font-size:1.25rem}
+.meds-sheet .what:empty{height:52px}.meds-sheet tr{break-inside:avoid}
+.tick{display:inline-block;width:26px;height:26px;border:2px solid #000;vertical-align:middle}.meds-sheet .no{color:#555}
+.meds-sheet .meds-foot{margin-top:16px;font-size:1rem;break-inside:avoid}
+@media print{.meds-sheet{overflow:visible}.meds-sheet tbody{break-inside:auto}}

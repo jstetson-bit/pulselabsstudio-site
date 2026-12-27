@@ -1,0 +1,12 @@
+<div id="meds"></div>
+<div class="inline tool-go"><button class="button outline" id="add" type="button">Add a medicine</button></div>
+<form id="md" class="tool-form tool-form-3" novalidate autocomplete="off">
+<div><label for="who">Whose medicines? (optional)</label><input class="field" id="who" maxlength="60"></div>
+<div><label for="week">First day of the week (optional)</label><input class="field" id="week" type="date"></div>
+<div><label for="phone">Doctor or pharmacy, phone (optional)</label><input class="field" id="phone" maxlength="80"></div>
+</form>
+<div class="inline tool-go"><button class="button" id="print" type="button">Print the sheet</button></div>
+<p class="hint" id="mdsay" role="status"></p>
+<h2>Your sheet</h2>
+<p class="hint">Write names and amounts as the label says them. No medicine typed? Then it prints empty, to fill in by hand.</p>
+<div class="sheet meds-sheet" id="sheet"></div>
