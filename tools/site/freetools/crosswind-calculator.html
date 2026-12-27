@@ -1,0 +1,15 @@
+<div class="tool-grid"><form class="tool-form" id="cw" novalidate autocomplete="off">
+<div><label for="wind">Wind, mph</label><input class="field" id="wind" type="number" inputmode="decimal" min="0" max="200" step="any" value="30"></div>
+<div><label for="gust">Gusts, mph</label><input class="field" id="gust" type="number" inputmode="decimal" min="0" max="200" step="any" value="45"></div>
+<div><label for="from">Wind comes from</label><select class="field" id="from"></select></div>
+<div><label for="head">You are driving</label><select class="field" id="head"></select></div>
+<div class="wide"><label for="kind">What you pull or drive</label><select class="field" id="kind"><option value="box">Box trailer or reefer</option><option value="doubles">Doubles or triples</option><option value="tank">Tanker</option><option value="flat">Flatbed, low boy, car carrier</option><option value="truck">Box truck, moving van</option><option value="towed">Travel trailer or trailer behind a pickup</option></select></div>
+<fieldset class="wide"><legend>Cargo</legend><div class="picks"><label><input type="radio" name="load" value="empty" checked>Empty or under 15,000 lb</label><label><input type="radio" name="load" value="loaded">15,000 lb or more</label></div></fieldset>
+<p class="hint wide bad" id="cwbad" role="alert"></p>
+</form>
+<div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="cwbig"></p><p id="cwmore"></p></div>
+<svg id="cwpic" viewBox="0 0 360 300" role="img" aria-labelledby="cwpict"><title id="cwpict">Your truck from above</title><g id="cwtruck"></g><g id="cwwind"></g></svg></div></div>
+<h2>What the published numbers say at this wind</h2>
+<p class="hint">Roads and bridges go by the whole wind, not by the part that hits your side, so these lines do too.</p>
+<ul class="tool-rows" id="cwrows"></ul>
+<p class="hint" id="cwnone"></p>

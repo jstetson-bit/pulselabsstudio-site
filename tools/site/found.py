@@ -50,6 +50,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import howto   # noqa: E402
 if howto.pages(): PAGES['/how-to/'] = ('How to: straight answers for your phone and PC' + S, 'Short guides with real pictures: PDFs, screenshots, sign-in codes, clocks and more, with the free way wherever there is one.', 'pulse', None, None)
 for d in howto.pages(): PAGES[d['address']] = (d['title'] + S, d['description'], d.get('card', d['app']), None, None)
+# the free tools the same way (tools/site/freetools/*.txt, made by tools/site/freetools.py)
+import freetools   # noqa: E402
+if freetools.tools(): PAGES['/free-tools/'] = ('Free tools that work right in your browser' + S, 'Small jobs done right on the page: for truck drivers, for paperwork and for home. No sign-up, nothing uploaded, and they work without a signal.', 'pulse', None, None)
+for d in freetools.tools(): PAGES[d['address']] = (d['name'], d['description'], d['card'], None, None)
 # built somewhere else and put here whole: in the site map, its <head> is left alone
 LEFT_ALONE = {'/1992/'}
 # served, but not for search engines

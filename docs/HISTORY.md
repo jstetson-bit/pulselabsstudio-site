@@ -2,6 +2,10 @@
 
 The story of the conversations: what James asked, in his words, and what was decided. Newest on top.
 
+## 2026-12-26: free tools people search for
+Few people find the app pages. Whoever looks for a small job to be done should find a page that does it at once, with the app that does it on the phone below it. The first five: crosswind, the 70-hour recap, detention time and its invoice,
+a medicine schedule to print, and a dark PDF. The tools live in /free-tools/ because `tools/` holds scripts. Agencies' numbers are named with their links; the calculator never says "go".
+
 ## 2026-12-25: is buying Pro honest from the first click to a refund?
 The whole way was walked with a pretend payment service: closed halfway, no signal, a key that comes late, buying twice, refunds. 11 of 29 checks failed, all in the store's server, the cart and the account page. The server repair was partly written on December 22
 together with two new products; it is taken out of there, finished and offered by itself, because Pulse Darkmode Pro is on sale today.

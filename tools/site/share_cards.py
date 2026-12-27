@@ -30,6 +30,7 @@ CARDS = {
     'pulse-128': ('Pulse 128', 'What’s inside your phone and PC.', 'scene-128.webp', 'scene'),
     'pulse-cad': ('Pulse CAD', 'Open, repair and paint 3D models.', 'scene-cad.webp', 'scene'),
     'pulse-faceplate': ('Pulse Faceplate', 'A home screen for your car stereo.', 'card-faceplate.webp', 'side'),
+    'tool-crosswind': ('Crosswind calculator', 'How much of the wind hits your trailer.', 'scene-radar.webp', 'scene'),
     'eod': ('Editor of Doom', 'Build Doom maps in your browser.', '../icons/eod.webp', 'icon'),
     '1992': ('1992', 'A jet shooter in your browser.', '../icons/1992.webp', 'icon'),
 }
