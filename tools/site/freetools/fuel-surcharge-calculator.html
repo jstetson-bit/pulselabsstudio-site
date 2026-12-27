@@ -1,0 +1,17 @@
+<div class="tool-grid"><form class="tool-form" id="fs" novalidate autocomplete="off">
+<div><label for="base">Base price, $ a gallon</label><input class="field" id="base" type="number" inputmode="decimal" min="0.001" max="50" step="any" placeholder="in contract"></div>
+<div><label for="today">Price today, $ a gallon</label><input class="field" id="today" type="number" inputmode="decimal" min="0.001" max="50" step="any" value="4.786"></div>
+<div><label for="miles">Miles they pay it on</label><input class="field" id="miles" type="number" inputmode="decimal" min="0" max="20000" step="any" value="700"></div>
+<div><label for="mpg">Miles a gallon</label><input class="field" id="mpg" type="number" inputmode="decimal" min="0.1" max="50" step="any" value="6.5"></div>
+<fieldset class="wide"><legend>Your contract counts</legend><div class="picks"><label><input type="radio" name="how" value="mpg" checked>by miles a gallon</label><label><input type="radio" name="how" value="table" id="bytable">by a table</label></div></fieldset>
+<p class="tool-part wide">The table</p>
+<div><label for="step">Every so many $</label><input class="field" id="step" type="number" inputmode="decimal" min="0.001" max="10" step="any" value="0.06"></div>
+<div><label for="cents">add cents a mile</label><input class="field" id="cents" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></div>
+<fieldset class="wide"><legend>A step counts</legend><div class="picks"><label><input type="radio" name="count" value="full" checked>when it is full</label><label><input type="radio" name="count" value="begun" id="begun">once it is begun</label></div></fieldset>
+<p class="hint wide bad" id="fsbad" role="alert"></p>
+</form>
+<div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="fsbig"></p><p id="fsmore"></p></div>
+<table class="tool-table"><caption class="visually-hidden">Both ways to count</caption><tbody id="fsrows"></tbody></table>
+<table class="tool-table" id="fsnear"><caption>The table around today’s price</caption><thead><tr><th scope="col">Fuel, a gallon</th><th scope="col">A mile</th></tr></thead><tbody id="fstable"></tbody></table></div></div>
+<div class="inline tool-go"><button class="button" id="print" type="button">Print the table</button><button class="button outline" id="over" type="button">Start over</button></div>
+<div class="sheet print-only" id="fssheet"></div>

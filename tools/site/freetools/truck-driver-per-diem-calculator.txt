@@ -1,0 +1,48 @@
+title: Per diem for truck drivers
+name: Per Diem Calculator for Truck Drivers, with IRS Rates
+short: Per diem calculator
+search: per diem truck drivers, trucker per diem 2026, per diem rate irs, owner operator meals deduction, 80 percent, hours of service, partial days, tax, schedule c
+description: Days away and partial days in, your meal deduction out, with the IRS daily rate for truckers, and in plain words who may take it and who may not.
+app: pls-pdf
+card: tool-per-diem
+order: 11
+keeps: yes
+checked: 2026-12-26
+
+Type your days away from home. See what you can deduct for meals, and whether you may.
+
+## Who may take it, and who may not
+
+- **Self-employed drivers may:** owner-operators and lease drivers who get a 1099 and report their business on Schedule C.
+- **Company drivers on a W-2 may not,** not on the federal return. For them it only works through the company: meal money for days away [can stay free of tax up to the daily rate](https://www.irs.gov/pub/irs-drop/rp-19-48.pdf) when the driver shows the company the days, places and reason of the trips. A corporation that pays you a W-2 is your employer too, even when you own it.
+- **You have to be away from home** long enough that you need sleep to go on. Home at night means no per diem for that day.
+- **You need a home to be away from.** Somebody who lives in the truck, with no home base and no regular costs for one, is at home wherever the truck is, in the eyes of the IRS, and has [nothing to deduct](https://www.irs.gov/publications/p463).
+
+## The daily rate, from the IRS
+
+**$80 a day in the continental United States, $86 a day outside it.** That is the special rate for the transportation industry in [Notice 2026-60](https://www.irs.gov/pub/irs-drop/n-26-60.pdf), section 3, printed in the Internal Revenue Bulletin of October 19, 2026. It covers days from October 1, 2026 to September 30, 2027.
+
+The two notices before it have the same two numbers: [Notice 2025-54](https://www.irs.gov/pub/irs-drop/n-25-54.pdf) for October 1, 2025 to September 30, 2026, and [Notice 2024-68](https://www.irs.gov/pub/irs-drop/n-24-68.pdf) for October 1, 2024 to September 30, 2025. So the page is right for all of 2025, all of 2026 and 2027 through September.
+
+## How it's worked out
+
+1. **Full days** count with the whole rate, **partial days** with three quarters of it: $60, or $64.50 outside. A [rule for self-employed people](https://www.irs.gov/pub/irs-drop/rp-19-48.pdf) says so in section 6.04.
+2. **What the company paid** for meals comes off, if it isn't in the income on your 1099.
+3. **80% of the rest counts** for drivers under the Department of Transportation's hours of service, [50% for everybody else](https://www.irs.gov/publications/p463).
+
+Whoever takes the special rate for one trip has to take it for all trips of that year. The rate stands for meals and small extras such as tips, not for motels, showers or parking.
+
+This is arithmetic with the IRS's numbers, not tax advice. States have rules of their own. Show it to whoever does your taxes.
+
+## Questions people ask
+
+? Do I need receipts for my meals?
+Not with the daily rate. You need the dates, the places and the reason of your trips. Your logs and load papers show them, so keep those with your tax papers.
+? I am a company driver. Is there nothing for me?
+Not on your federal return. Ask the company whether it pays per diem. That part of the pay can be free of tax, but it is also missing from your wages when a bank or Social Security looks at them.
+? Does a deduction of $17,000 mean I get $17,000 back?
+No. It lowers the income you pay tax on. What it saves depends on your tax rates.
+? Is a 34-hour restart on the road a day away?
+Yes, as long as you are away from your tax home for work and stay there overnight. A restart at home is not.
+? Can I take the daily rate and my real meal costs?
+No, one or the other. With the daily rate no other deduction for those meals is allowed.

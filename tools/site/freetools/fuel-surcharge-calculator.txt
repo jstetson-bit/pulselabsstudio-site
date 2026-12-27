@@ -1,0 +1,41 @@
+title: Fuel surcharge calculator
+name: Fuel Surcharge Calculator for Trucking, with a Table
+short: Fuel surcharge calculator
+search: fuel surcharge calculator, fuel surcharge table, fsc per mile, diesel price, base price, peg, 6 cents, trucking, owner operator, rate confirmation
+description: Base price, today's price, miles a gallon and miles in; the surcharge in cents a mile and dollars for the load out, with a step table to print.
+app: pls-fill-sign
+card: tool-surcharge
+order: 10
+keeps: yes
+checked: 2026-12-26
+
+Type the base price from your contract and today's price. See the surcharge a mile and for the load, and print the table.
+
+## How it's worked out
+
+The base price comes from your contract: it is the price of fuel that the rate already covers, and only what fuel costs above it is paid extra.
+
+- **By miles a gallon:** today's price less the base price, divided by the miles a gallon. A price of $1.80 over a base of $1.20 is 60 cents more. At 6 miles a gallon that is 10 cents a mile.
+- **By a table:** the difference is cut into steps, and every step adds a little. One cent a mile for every 6 cents is a common one, and it comes to the same as 6 miles a gallon. Your contract may have another.
+- **When a step counts** differs too. With fuel at $1.25 and a base of $1.20, a table that waits for the full 6 cents pays nothing yet; one that counts a step once it is begun pays one cent.
+
+**For the load** is the surcharge a mile times the miles they pay it on. Most often those are the loaded miles; the contract says so.
+
+## Where today's price comes from
+
+$4.786 is the national average for diesel in the week of December 21, 2026, from the [Energy Information Administration](https://www.eia.gov/petroleum/gasdiesel/). A new one comes out every week. Many contracts name this price, some the one for a region: use the one that yours names, not the price at the pump.
+
+The same agency says it [doesn't calculate, assess or regulate surcharges](https://www.eia.gov/tools/faqs/faq.php?id=2&t=5): shippers and carriers settle them between themselves.
+
+## Questions people ask
+
+? Where do I find the base price?
+In the contract with the carrier or broker, or in its fuel surcharge schedule. It can be called base, peg or trigger price. If there is none, ask for it in writing before you haul.
+? What miles a gallon do I type?
+The ones the contract names. If it names none, your own: then you see what the higher price costs you.
+? What if fuel is cheaper than the base price?
+Then there is no surcharge. Some contracts take money off the rate in that case, so read that line.
+? Is the surcharge part of the rate?
+A load paid "all in" has the fuel in it already. Otherwise it stands on its own line of the rate confirmation.
+? Does it cover my empty miles?
+Only if the contract pays it on them. The surcharge is most often paid on loaded miles, so fuel for the empty ones has to come out of the rate.

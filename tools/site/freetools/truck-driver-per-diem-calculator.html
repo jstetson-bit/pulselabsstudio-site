@@ -1,0 +1,18 @@
+<div class="tool-grid"><form class="tool-form" id="pd" novalidate autocomplete="off">
+<fieldset class="wide"><legend>You are</legend><div class="picks"><label><input type="radio" name="who" value="self" checked>self-employed</label><label><input type="radio" name="who" value="w2" id="w2">on a W-2</label></div></fieldset>
+<div><label for="full">Full days away</label><input class="field" id="full" type="number" inputmode="decimal" min="0" max="366" step="any" value="230"></div>
+<div><label for="part">Partial days</label><input class="field" id="part" type="number" inputmode="decimal" min="0" max="366" step="any" value="50" aria-describedby="parthint"></div>
+<p class="hint wide" id="parthint">Partial days are the day you leave and the day you come home.</p>
+<div><label for="ofull">Full days outside</label><input class="field" id="ofull" type="number" inputmode="decimal" min="0" max="366" step="any" placeholder="0" aria-describedby="outhint"></div>
+<div><label for="opart">Partial days outside</label><input class="field" id="opart" type="number" inputmode="decimal" min="0" max="366" step="any" placeholder="0" aria-describedby="outhint"></div>
+<p class="hint wide" id="outhint">Outside: Canada, Mexico, Alaska and Hawaii. Don’t count these days above as well.</p>
+<div class="wide"><label for="paid">The company paid already, $</label><input class="field" id="paid" type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder="0" aria-describedby="paidhint"></div>
+<p class="hint wide" id="paidhint">Money for meals that is not in the income on your 1099. If it is in there, leave this empty.</p>
+<fieldset class="wide" id="pdlimit"><legend>Under the DOT hours of service?</legend><div class="picks"><label><input type="radio" name="hos" value="yes" id="hos" checked>Yes, 80%</label><label><input type="radio" name="hos" value="no">No, 50%</label></div></fieldset>
+<p class="hint wide bad" id="pdbad" role="alert"></p>
+</form>
+<div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="pdbig"></p><p id="pdmore"></p></div>
+<p class="bad" id="pdold" hidden>The rates here end on September 30, 2027. For later days look for the newest IRS notice.</p>
+<table class="tool-table"><caption class="visually-hidden">How it comes about</caption><tbody id="pdrows"></tbody></table></div></div>
+<div class="inline tool-go"><button class="button" id="print" type="button">Print</button><button class="button outline" id="over" type="button">Start over</button></div>
+<div class="sheet print-only" id="pdsheet"></div>

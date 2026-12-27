@@ -38,6 +38,9 @@ CARDS = {
     'tool-load': ('Is this load worth it?', 'What’s left after fuel, costs and empty miles.', 'scene-fill.webp', 'scene'),
     'tool-tandems': ('Slide the tandems', 'Which way, and how many holes.', 'scene-pdf.webp', 'scene'),
     'tool-eta': ('Truck ETA', 'The breaks and the nights counted in.', 'scene-clock.webp', 'scene'),
+    'tool-cost-mile': ('Cost per mile', 'What a loaded mile has to bring.', 'scene-pdf.webp', 'scene'),
+    'tool-surcharge': ('Fuel surcharge', 'Cents a mile, dollars for the load.', 'scene-fill.webp', 'scene'),
+    'tool-per-diem': ('Per diem for truckers', 'Your days away, at the IRS rate.', 'scene-pdf.webp', 'scene'),
     'eod': ('Editor of Doom', 'Build Doom maps in your browser.', '../icons/eod.webp', 'icon'),
     '1992': ('1992', 'A jet shooter in your browser.', '../icons/1992.webp', 'icon'),
 }

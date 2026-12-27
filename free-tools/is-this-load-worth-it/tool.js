@@ -27,5 +27,8 @@ function show(){
  if(r.leftDay!==null)rows.push(['Left a day',round(r.leftDay)]);
  rows.forEach(function(a){var tr=document.createElement('tr'),h=document.createElement('th'),d=document.createElement('td');h.scope='row';h.textContent=a[0];d.textContent=a[1];tr.append(h,d);$('lwrows').append(tr)});
 }
+/* numbers handed over by the cost per mile page, behind the # of the address, where no server sees them */
+location.hash.slice(1).split('&').forEach(function(p){var a=p.split('='),f=F.filter(function(f){return f[0]===a[0]&&['fuel','mpg','cost','want'].indexOf(f[0])>=0})[0],v=Number(a[1]);if(f&&a[1]&&isFinite(v)&&v>=f[2]&&v<=f[3])$(f[0]).value=v});
+if(location.hash.indexOf('=')>0)history.replaceState(null,'',location.pathname);
 $('lw').addEventListener('input',show);$('lw').addEventListener('submit',function(e){e.preventDefault()});show();
 })();

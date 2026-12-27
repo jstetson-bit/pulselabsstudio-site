@@ -68,3 +68,26 @@ def without_signal(b, slug, use, first=None):
     site.stop(); expect('works on after the signal is gone', use(g))
     g.goto(f'{site.at}/free-tools/{slug}/', wait_until='load'); expect('opens again without a signal, with its look and its letters', use(g) and g.evaluate("getComputedStyle(document.querySelector('.tool .field,.tool .button')).clipPath").startswith('polygon') and g.evaluate("document.fonts.check('16px PulseCAD')"))
     c.close()
+
+
+def many_boxes(b, site, slug, field, value, result, sheet_has):
+    """The pages that remember (free-tools/numbers.js): two more sizes, all three looks at phone size, the numbers come back, Start over forgets them, one printed page, reached by keyboard."""
+    import io
+    url = f'{site.at}/free-tools/{slug}/'; shots = os.environ.get('SHOTS'); c = b.new_context(); g = c.new_page()
+    for w, h in ((390, 844), (1440, 900)):
+        g.set_viewport_size({'width': w, 'height': h}); g.goto(url, wait_until='load'); g.wait_for_timeout(200)
+        wide = g.evaluate('document.documentElement.scrollWidth'); expect(f'{w}: nothing hangs over the edge', wide <= w, wide)
+        cut = g.evaluate("""()=>[...document.querySelectorAll('.tool label,.tool .button,.tool td,.tool th,.tool .big')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.textContent)"""); expect(f'{w}: no words are cut off', not cut, cut)
+        if shots: g.screenshot(path=os.path.join(shots, f'{slug}-{w}-whole.png'), full_page=True)
+    first = g.input_value(field); g.fill(field, value); was = g.text_content(result); g.reload(); expect('the last numbers are there again', g.input_value(field) == value and g.text_content(result) == was, g.input_value(field))
+    names = g.evaluate("""()=>[...document.querySelectorAll('.tool a,.tool button,.tool input,.tool summary')].filter(e=>e.offsetParent&&!e.disabled).length"""); g.focus('.crumb a:last-of-type'); met = set()
+    for _ in range(names + 2): g.keyboard.press('Tab'); met.add(g.evaluate("document.activeElement.id||document.activeElement.name||''"))
+    expect('Tab reaches the buttons too', {'print', 'over'} <= met, met)
+    try: from pypdf import PdfReader
+    except ImportError: expect('pypdf is here (pip install pypdf)', False); PdfReader = None
+    if PdfReader:
+        paper = g.pdf(format='Letter', prefer_css_page_size=True); pages = PdfReader(io.BytesIO(paper)).pages; text = ' '.join(p.extract_text() for p in pages)
+        expect('one printed page, with the result and without the site around it', len(pages) == 1 and sheet_has in text and 'Shopping bag' not in text and 'Questions people ask' not in text, (len(pages), text[:300]))
+        if shots: open(os.path.join(shots, f'{slug}.pdf'), 'wb').write(paper)
+    g.click('#over'); expect('Start over: the first numbers', g.input_value(field) == first); g.reload(); expect('and they stay forgotten', g.input_value(field) == first and g.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('free-tools:')).length") == 0)
+    c.close()
