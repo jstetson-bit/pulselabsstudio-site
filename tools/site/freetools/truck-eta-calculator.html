@@ -1,0 +1,14 @@
+<div class="tool-grid"><form class="tool-form" id="et" novalidate autocomplete="off">
+<div><label for="miles">Miles to go</label><input class="field" id="miles" type="number" inputmode="decimal" min="0" max="10000" step="any" value="900"></div>
+<div><label for="speed">Average speed, mph</label><input class="field" id="speed" type="number" inputmode="decimal" min="1" max="90" step="any" value="55"></div>
+<div class="wide"><label for="start">Leaving</label><input class="field" id="start" type="datetime-local"></div>
+<div><label for="drive">Driving hours left</label><input class="field" id="drive" inputmode="text" maxlength="6" value="11:00"></div>
+<div><label for="window">Left of your 14</label><input class="field" id="window" inputmode="text" maxlength="6" value="14:00"></div>
+<div><label for="since">Driven since last break</label><input class="field" id="since" inputmode="text" maxlength="6" placeholder="0:00"></div>
+<div><label for="stops">Stops a day, minutes</label><input class="field" id="stops" type="number" inputmode="numeric" min="0" max="600" step="any" value="30"></div>
+<div class="wide"><label for="zone">The clock where you are going</label><select class="field" id="zone"><option value="0">same as here</option><option value="1">1 hour ahead (going east)</option><option value="2">2 hours ahead</option><option value="3">3 hours ahead</option><option value="-1">1 hour behind (going west)</option><option value="-2">2 hours behind</option><option value="-3">3 hours behind</option></select></div>
+<div class="wide"><label for="appt">Appointment (optional)</label><input class="field" id="appt" type="datetime-local"></div>
+<p class="hint wide bad" id="etbad" role="alert"></p>
+</form>
+<div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="etbig"></p><p id="etmore"></p></div>
+<table class="tool-table"><caption>The plan, by your clock</caption><thead><tr><th scope="col">From</th><th scope="col">What</th><th scope="col">Miles left</th></tr></thead><tbody id="etrows"></tbody></table></div></div>

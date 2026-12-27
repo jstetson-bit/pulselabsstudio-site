@@ -1,0 +1,43 @@
+title: Truck ETA with hours of service
+name: Truck ETA Calculator with Hours of Service Breaks
+short: Truck ETA calculator
+search: truck eta calculator, trucker trip planner, hours of service calculator, 11 hour 14 hour, 30 minute break, 10 hour reset, arrival time, truck driver
+description: Miles to go, your speed and the hours left on your clocks. See when you get there with the 30-minute break and the 10 hours off counted in.
+app: pls-clock-hud
+card: tool-eta
+order: 8
+checked: 2026-12-26
+
+Type the miles, your average speed and the hours left on your clocks. See when you get there, breaks and nights counted in.
+
+## How it's worked out
+
+The page drives the trip for you, step by step, and stops where the rules stop you:
+
+- **11 hours of driving** after 10 hours off in a row.
+- **14 hours** after you came on duty the driving is over for the day, however little of it you drove.
+- **After 8 hours of driving** without half an hour of not driving, a 30-minute break.
+- **When a clock runs out before you are there,** 10 hours off, and then a fresh 11 and 14.
+
+Fuel, the pre-trip and short stops are taken off once at the start of every day, today too. They use up the 14 hours, not the 11, and aren't counted as the 30-minute break.
+
+**An example:** 900 miles at 55 miles an hour are 16 hours and 22 minutes of driving. Leave at 6 AM with fresh clocks and half an hour of stops a day: 8 hours to 2:30 PM, a break to 3 PM, 3 more hours to 6 PM, 10 hours off to 4 AM, half an hour of stops, and the last 5 hours and 22 minutes bring you there at 9:52 AM.
+
+## Where the rules stand
+
+The limits are in [49 CFR 395.3](https://www.law.cornell.edu/cfr/text/49/395.3). The agency's own short version is the [summary of the hours of service rules](https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations). We read both on December 26, 2026.
+
+This page is for trucks with freight under the federal rules. It doesn't know your 60 or 70 hours, so look at the [70-hour recap](/free-tools/70-hour-recap/) too, and it doesn't split the sleeper time. Traffic, weather and a full truck stop aren't in it. Your ELD is what counts.
+
+## Questions people ask
+
+? What average speed should I type?
+Not the speed on the cruise control. With hills, traffic, ramps and towns many trucks come out between 50 and 58 miles an hour over a day. Your ELD shows miles and driving hours of last week: divide one by the other.
+? Does the 30-minute break stop my 14 hours?
+No. The 14 hours run on through breaks, meals and naps under 7 hours. Only 10 hours off in a row, or a legal sleeper split, gives you new ones.
+? Can fueling count as my 30-minute break?
+Yes, when you don't drive for 30 minutes in a row. On duty but not driving is enough. Then type 0 at "Driven since your last break" once you have done it.
+? Why do I get there after my appointment?
+Look at the plan below the result: it shows which clock stops you. An earlier start, or a day with more of the 11 hours used, changes the most.
+? Which time zone does it show?
+Yours, unless you say how far ahead or behind the clock is where you are going. The appointment is read as the time there.

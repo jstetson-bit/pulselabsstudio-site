@@ -1,0 +1,48 @@
+title: How many holes to slide the tandems
+name: Slide Tandems Calculator: How Many Holes and Which Way
+short: Slide tandems calculator
+search: slide tandems calculator, how many holes to slide tandems, tandem weight per hole, axle weight calculator, scale ticket, 34000, drives overweight, truck
+description: Type the weights from your scale ticket. See which way to slide the trailer tandems, how many holes, and what drives and tandems weigh after it.
+app: pls-pdf
+card: tool-tandems
+order: 7
+checked: 2026-12-26
+
+Type the weights from your scale ticket. See which way to slide, how many holes, and what drives and tandems weigh after it.
+
+## Which way is which
+
+- **Drives too heavy: slide the tandems forward**, toward the tractor. They take more of the load, the drives take less.
+- **Tandems too heavy: slide them back.** Then the drives take more.
+
+## How to slide them
+
+1. **Park straight on level ground** and set the brakes.
+2. **Pull the pins** with the release handle. All of them have to come out.
+3. **Set the trailer's brakes, release the tractor's.** The tandems stand still, the trailer moves over them.
+4. **Ease back to move the tandems forward,** ease ahead to move them back. Count the holes.
+5. **Lock the pins, tug against them** and look that every pin is through its hole.
+6. **Weigh again.** The scale has the last word.
+
+## How it's worked out
+
+The trailer rests on two points: the fifth wheel and the middle of the tandems. Move one of them and the load divides anew, like a plank on two hands. The page takes 40 feet from the kingpin to the middle of the tandems when you leave that box empty, and about 5,000 pounds for axles, wheels and slider, which ride along and weigh the same everywhere. A tandem at 34,000 pounds then changes by about 245 pounds for each 4-inch hole and 365 for each 6-inch hole.
+
+What it leaves out: a small part of the change goes to the steer axle, more when the fifth wheel sits far forward. Cargo that isn't tied down can move too. So count on 100 or 200 pounds either way, and weigh again.
+
+## The limits
+
+On the interstates the federal limits are [34,000 pounds on a tandem, 20,000 on one axle and 80,000 in all](https://www.law.cornell.edu/cfr/text/23/658.17), less when the axles stand too close together (the bridge formula). Some states allow more on some roads. States also limit how far back the tandems may stand: in California the last axle of a two-axle trailer may be [40 feet behind the kingpin at most](https://dot.ca.gov/programs/traffic-operations/legal-truck-access/quick-guide).
+
+## Questions people ask
+
+? How much weight does one hole move?
+About 250 pounds when the holes are 4 inches apart and 350 to 400 when they are 6 inches apart, with a full trailer. It's less with a light one.
+? Do I slide forward or back when my drives are over?
+Forward, toward the tractor. The tandems get closer to the load's middle and carry more of it.
+? Both are over 34,000. What now?
+Sliding only moves weight from one to the other. When the two together are over 68,000, some of it has to come off the truck.
+? Why did my steer axle change too?
+Part of the weight on the fifth wheel sits ahead of the drives. When the drives get lighter, the steer axle gets a little lighter as well.
+? Does fuel make a difference?
+Diesel weighs about 7 pounds a gallon. 100 gallons are 700 pounds, most of it on the drives and the steer axle.

@@ -35,6 +35,9 @@ CARDS = {
     'tool-detention': ('Detention invoice', 'What they owe you for the wait.', 'scene-fill.webp', 'scene'),
     'tool-medicine': ('Medicine schedule', 'One sheet for the week, with boxes to tick.', 'scene-meds.webp', 'scene'),
     'tool-dark-pdf': ('Dark PDF', 'Read it dark. Save it dark.', 'scene-pdf.webp', 'scene'),
+    'tool-load': ('Is this load worth it?', 'What’s left after fuel, costs and empty miles.', 'scene-fill.webp', 'scene'),
+    'tool-tandems': ('Slide the tandems', 'Which way, and how many holes.', 'scene-pdf.webp', 'scene'),
+    'tool-eta': ('Truck ETA', 'The breaks and the nights counted in.', 'scene-clock.webp', 'scene'),
     'eod': ('Editor of Doom', 'Build Doom maps in your browser.', '../icons/eod.webp', 'icon'),
     '1992': ('1992', 'A jet shooter in your browser.', '../icons/1992.webp', 'icon'),
 }

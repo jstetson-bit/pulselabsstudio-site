@@ -1,0 +1,43 @@
+title: Is this load worth it?
+name: Is This Load Worth It? Load Profit Calculator for Truckers
+short: Load profit calculator
+search: is this load worth it, load profit calculator, rate per mile calculator, deadhead miles, break even rate, owner operator, cost per mile, truck
+description: Type what the load pays, the loaded and the empty miles and your costs. See what is left in all, a mile and a day, and what to ask for.
+app: pls-fill-sign
+card: tool-load
+order: 6
+checked: 2026-12-26
+
+Type what it pays and the miles, the empty ones too. See what is left for you after fuel and costs, and what to ask for.
+
+## How it's worked out
+
+- **All the miles count.** The empty ones to the shipper cost the same fuel and the same tires as the loaded ones. $1,800 for 700 loaded miles is $2.57 a mile. With 90 empty miles before it, it's $2.28.
+- **Fuel** is all the miles, divided by your miles a gallon, times the price of a gallon.
+- **Other costs a mile** are the truck and trailer payments, insurance, repairs, tires, permits and whatever else the truck costs you. Take your costs of a month without fuel, divide them by the miles of that month, and you have your own number.
+- **What is left** is the pay less all of that. It has to pay you.
+
+**What to ask for** is the pay that covers fuel and costs and leaves you what you want a mile, over all the miles, rounded up to the next $5.
+
+## Where the numbers in the boxes come from
+
+They are there to start with. Type your own.
+
+- **Fuel, $4.79 a gallon:** the national average for diesel in the week of December 21, 2026, from the [Energy Information Administration](https://www.eia.gov/petroleum/gasdiesel/). It was over $6.50 in September, so type what you paid last.
+- **Other costs, $0.83 a mile:** the trucking industry's research institute asked carriers with 182,248 trucks what a mile cost them in 2025. Without fuel it was [$1.854](https://truckingresearch.org/2026/07/new-atri-report-details-accelerating-costs-and-low-profitability-despite-cuts/), and without the driver's pay and benefits [82.6 cents](https://www.thetrucker.com/trucking-news/business/trucking-is-getting-more-expensive-atri-report-explains-why).
+- **For you, $0.82 a mile:** what those carriers paid their drivers a mile in the same year, benefits not counted.
+
+This is arithmetic on what you type, not advice. Waiting time, a bad place to get out of and taxes aren't in it.
+
+## Questions people ask
+
+? What is a good rate per mile?
+The one that covers all your miles, the empty ones too, all your costs and your own pay. That is a different number for every truck: put your costs in and look at "Ask for at least".
+? Do I count deadhead miles?
+Yes. Count the empty miles to the shipper. If you know you will leave the receiver empty, count those as well.
+? How do I find my cost per mile?
+Add up what the truck cost you last month without fuel: payments, insurance, repairs, tires, permits, tolls you didn't get back. Divide it by all the miles you drove that month.
+? Is a short load with a high rate better than a long one?
+Look at "Left a day". A short load that pays $4 a mile but takes a whole day can leave less than a long one at $2.40.
+? Is the fuel surcharge part of the pay?
+Yes. Type everything they pay you for the load: linehaul, fuel surcharge and extras.

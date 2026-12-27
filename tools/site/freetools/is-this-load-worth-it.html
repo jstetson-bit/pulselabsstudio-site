@@ -1,0 +1,14 @@
+<div class="tool-grid"><form class="tool-form" id="lw" novalidate autocomplete="off">
+<div class="wide"><label for="pay">The load pays, all in, $</label><input class="field" id="pay" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="1800"></div>
+<div><label for="loaded">Loaded miles</label><input class="field" id="loaded" type="number" inputmode="decimal" min="0" max="20000" step="any" value="700"></div>
+<div><label for="empty">Empty miles</label><input class="field" id="empty" type="number" inputmode="decimal" min="0" max="20000" step="any" value="90"></div>
+<div><label for="fuel">Fuel, $ a gallon</label><input class="field" id="fuel" type="number" inputmode="decimal" min="0" max="50" step="any" value="4.79"></div>
+<div><label for="mpg">Miles a gallon</label><input class="field" id="mpg" type="number" inputmode="decimal" min="0.1" max="50" step="any" value="6.5"></div>
+<div><label for="cost">Other costs, $ a mile</label><input class="field" id="cost" type="number" inputmode="decimal" min="0" max="50" step="any" value="0.83"></div>
+<div><label for="tolls">Tolls and extras, $</label><input class="field" id="tolls" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="0"></div>
+<div><label for="want">You want, $ a mile</label><input class="field" id="want" type="number" inputmode="decimal" min="0" max="50" step="any" value="0.82"></div>
+<div><label for="days">Days it takes</label><input class="field" id="days" type="number" inputmode="decimal" min="0" max="60" step="any" placeholder="optional"></div>
+<p class="hint wide bad" id="lwbad" role="alert"></p>
+</form>
+<div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="lwbig"></p><p id="lwmore"></p></div>
+<table class="tool-table"><caption class="visually-hidden">How it comes about</caption><tbody id="lwrows"></tbody></table></div></div>
