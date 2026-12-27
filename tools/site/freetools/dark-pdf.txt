@@ -1,0 +1,44 @@
+title: Dark PDF: read it dark, save it dark
+name: Dark Mode PDF: Read and Save a PDF Dark (Free)
+short: Dark mode for a PDF
+search: dark mode pdf, pdf dark mode converter, invert pdf colors, read pdf at night, black background pdf
+description: Open a PDF and read it white on black, then save it that way. Pictures keep their colors and text stays text. Free, and the file never leaves your device.
+app: pls-pdf
+card: tool-dark-pdf
+order: 5
+checked: 2026-12-26
+
+Open a PDF and read it with light words on black. Save it that way if you like: pictures keep their colors, text stays text.
+
+## How it works
+
+1. **Open a PDF.** It's read by your browser. Nothing is uploaded.
+2. **Read.** What you see is the dark copy itself, not a trick of the screen.
+3. **Pick black or dark gray,** and whether pictures keep their colors.
+4. **Save it dark.** You get a second file with "-dark" in its name. The first one isn't touched.
+
+Every page gets white paper under it and, on top, a sheet that turns all colors around. White becomes black, black becomes white, blue becomes yellow. The words below stay words: you can still search, select and copy them. Pictures are turned around once more, so they look as before.
+
+- **Scanned pages** are one big picture each. When such a page is mostly bright, it turns dark like paper does.
+- **Pages that are dark already** stay as they are.
+- **Notes, stamps and filled-in fields** become part of the page in the dark copy. You can read them, but no longer change them there. Links keep working.
+- **A digital signature** isn't valid in the dark copy. Keep the original.
+
+## What it can't do
+
+A protected file can be read dark here, but not saved dark. One that asks for a password can't be opened. A drawing with black lines and no background of its own fades on black: "Turn pictures too" brings it back. Some pictures come out turned around, for example tiny ones that are built into the text or ones with a see-through color. A very long file with many pictures can be too much for a phone. And don't print the dark copy: it costs a lot of ink.
+
+The page uses two open-source parts, [pdf.js](/free-tools/dark-pdf/parts/LICENSE-pdfjs.txt) by Mozilla and [pdf-lib](/free-tools/dark-pdf/parts/LICENSE-pdf-lib.txt). They are loaded from our own site when you open a file.
+
+## Questions people ask
+
+? Is my PDF uploaded?
+No. The file stays on your device. Your browser reads it, makes the dark copy and saves it, and you can do it with the network switched off.
+? Why do my pictures look right and the page doesn't glare?
+Because only the page is turned around. Pictures are turned twice, and twice is back to normal. With "Turn pictures too" they are turned once, like the page.
+? Can I still search and copy the text?
+Yes, if you could before. The words aren't redrawn as a picture. A scan without text stays a scan without text.
+? How do I get the white pages back?
+Open the original file. The dark one is a copy.
+? Does it work without a signal?
+Yes, after you have opened one file here with a signal. The first file makes your browser load the reader, and it normally keeps it.

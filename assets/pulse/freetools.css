@@ -74,3 +74,9 @@
 .tick{display:inline-block;width:26px;height:26px;border:2px solid #000;vertical-align:middle}.meds-sheet .no{color:#555}
 .meds-sheet .meds-foot{margin-top:16px;font-size:1rem;break-inside:avoid}
 @media print{.meds-sheet{overflow:visible}.meds-sheet tbody{break-inside:auto}}
+/* dark PDF */
+.drop{--c:18px;display:grid;justify-items:center;align-content:center;gap:12px;min-height:170px;padding:24px;text-align:center;background:linear-gradient(var(--iron-a),var(--iron-b));clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.drop.over{background:var(--accent)}.tool .drop label.button{display:inline-flex;align-items:center;min-height:56px;padding:12px 34px;font-size:1.15rem;color:#fff;margin:0;cursor:pointer}[data-look=bw] .tool .drop label.button{color:#000}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:has(input:focus-visible) label{outline:3px solid var(--ink);outline-offset:-5px}
+.dp-pages{display:grid;gap:14px;margin:18px auto 0;max-width:920px}.dp-pages figure{background:#000;box-shadow:0 0 0 1px var(--line);overflow:hidden;position:relative}.dp-pages canvas{display:block;width:100%;height:100%}.dp-pages.turn canvas{filter:invert(1)}
+.dp-pages .failed::after{content:"This page could not be shown.";position:absolute;inset:auto 0 45%;text-align:center;color:#fff}

@@ -59,11 +59,12 @@ def everywhere(b, site, slug, heavy=(), limit=200_000):
         c.close()
 
 
-def without_signal(b, slug, use):
-    """use(page) does the job once and says whether it was right. First with the page still open, then opened again."""
+def without_signal(b, slug, use, first=None):
+    """use(page) does the job once and says whether it was right. First with the page still open, then opened again. first(page): what has to happen once with a signal."""
     site = Site(); c = b.new_context(viewport={'width': 360, 'height': 740}); g = c.new_page(); g.goto(f'{site.at}/free-tools/{slug}/', wait_until='load')
     g.evaluate('navigator.serviceWorker.ready.then(()=>1)')
     g.wait_for_function('''async()=>{const k=await(await caches.open('free-tools')).keys();return k.some(r=>r.url.includes('/tool.js'))&&k.some(r=>r.url.endsWith('/%s/'))}''' % slug, timeout=15000); g.wait_for_timeout(500)
+    if first: first(g); g.wait_for_timeout(500)
     site.stop(); expect('works on after the signal is gone', use(g))
-    g.goto(f'{site.at}/free-tools/{slug}/', wait_until='load'); expect('opens again without a signal, with its look and its letters', use(g) and g.evaluate("getComputedStyle(document.querySelector('.tool .field')).minHeight") == '48px' and g.evaluate("document.fonts.check('16px PulseCAD')"))
+    g.goto(f'{site.at}/free-tools/{slug}/', wait_until='load'); expect('opens again without a signal, with its look and its letters', use(g) and g.evaluate("getComputedStyle(document.querySelector('.tool .field,.tool .button')).clipPath").startswith('polygon') and g.evaluate("document.fonts.check('16px PulseCAD')"))
     c.close()
