@@ -51,6 +51,7 @@ def everywhere(b, site, slug, heavy=(), limit=200_000):
             size = g.evaluate('''()=>performance.getEntriesByType('resource').concat(performance.getEntriesByType('navigation')).reduce((n,e)=>n+(e.decodedBodySize||0),0)''')
             expect(f'under {limit // 1000} KB, unpacked: {size // 1000}', 0 < size < limit, size)
             small = g.evaluate('''()=>[...document.querySelectorAll('.tool button,.tool .field,.tool .picks label')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).map(e=>e.id||e.textContent)'''); expect('everything to press is 44 high or more', not small, small)
+            slim = g.evaluate('''()=>[...document.querySelectorAll('.tool [type=datetime-local]')].filter(e=>e.offsetWidth<260).map(e=>e.id)'''); expect('date and time fit into their fields', not slim, slim)
             mute = g.evaluate('''()=>[...document.querySelectorAll('.tool input,.tool select,.tool textarea')].filter(e=>!(e.labels&&e.labels.length)&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')).map(e=>e.id||e.outerHTML)'''); expect('every field has a name', not mute, mute)
             data = json.loads(g.locator('main script[type="application/ld+json"]').text_content())['@graph']; faq = next(x for x in data if x['@type'] == 'FAQPage')['mainEntity']
             shown = g.locator('.tool-ask h3').all_text_contents(); expect('the questions for search engines are the ones on the page', [q['name'] for q in faq] == shown and 4 <= len(shown) <= 5, shown)
