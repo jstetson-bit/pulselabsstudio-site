@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.43 (2026-12-27): PLS Clock HUD's page shows the version you get
+- 43 new pictures, a clip and a film of 34 seconds, all from 2.20.1; before it they came from 2.16.6 to 2.17.15.
+- Four features the page didn't have yet: Drive mode, Alarms you can count on, The Phantom look, One color for everything. It says 22 features now.
+
 ## v0.18.42 (2026-12-26): cost per mile, fuel surcharge and per diem
 - **Cost per mile for owner-operators:** the bills of a month, fuel, tires, repairs, tolls and the empty miles in; what a mile costs, what a loaded one has to bring and which three costs weigh most out. Sliders for miles and fuel. One press takes the numbers over into "Is this load worth it?", in the part of the address that no server sees. It starts with the industry's averages for 2025, named and linked.
 - **Fuel surcharge:** by miles a gallon or by a step table, for a step that counts when it is full or once it is begun; the table prints on one page. The base price box starts empty, because it comes from the contract.

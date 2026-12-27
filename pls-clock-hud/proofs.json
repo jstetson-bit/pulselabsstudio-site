@@ -1,341 +1,479 @@
 {
- "name": "PLS Clock HUD",
- "overview": "PLS Clock HUD turns your phone into an always-on heads-up display: a big clock and date, weather, a status bar that mirrors your phone, and an email ticker, all in a hologram look you control. Everything on the screen can be moved, resized, restyled and re-formatted by touch, and it runs offline except for the weather and the update check.",
- "capabilities": [
-  {
-   "id": "clock",
-   "title": "Big clock and date",
-   "text": "An always-on clock and date in the font, size and color you pick, with a FORMAT list for 12/24 hour, seconds, and short or long dates.",
-   "proofs": [
+  "name": "PLS Clock HUD",
+  "overview": "PLS Clock HUD turns your phone into an always-on heads-up display: a big clock and date, weather, a status bar that mirrors your phone, and an email ticker, all in a hologram look you control. Everything on the screen can be moved, resized, restyled and re-formatted by touch, and it runs offline except for the weather and the update check.",
+  "capabilities": [
     {
-     "file": "proofs/date-1-v2.16.6.png",
-     "kind": "image",
-     "caption": "Day only: THU (hologram glitch mid-burst)",
-     "version": "2.16.6",
-     "captured": "Nov 19, 2026"
+      "id": "clock",
+      "title": "Big clock and date",
+      "text": "An always-on clock and date in the font, size and color you pick, with a FORMAT list for 12/24 hour, seconds, and short or long dates.",
+      "proofs": [
+        {
+          "file": "proofs/clock-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "A big clock with only the day of the week, and the weather in three towns under it.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/clock-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "24-hour time with seconds, and a short date.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/clock-3-v2.20.1.webp",
+          "kind": "image",
+          "caption": "A red clock with the long date, and the weather in three towns under it.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/date-2-v2.16.6.png",
-     "kind": "image",
-     "caption": "Short: THU, NOV 19",
-     "version": "2.16.6",
-     "captured": "Nov 19, 2026"
+      "id": "hologram",
+      "title": "Hologram effects",
+      "text": "Glitch bursts, scan lines, flicker, drift, a slow spin and more, each on its own switch with its own strength and timing.",
+      "proofs": [
+        {
+          "file": "proofs/hologram-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The hologram look at rest: glowing letters with fine lines in them.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/hologram-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The same clock in the middle of a glitch. A second later it stands still again.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/hologram-3-v2.20.1.mp4",
+          "kind": "video",
+          "caption": "Nine seconds of it: the clock stands still, breaks up, and comes back.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/date-3-v2.16.6.png",
-     "kind": "image",
-     "caption": "Long: Thursday, November 19, 2026",
-     "version": "2.16.6",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "hologram",
-   "title": "Hologram effects",
-   "text": "Glitch bursts, scan lines, flicker, drift, a slow spin and more, each on its own switch with its own strength and timing.",
-   "proofs": [
-    {
-     "file": "proofs/holographic-v2.17.0.png",
-     "kind": "image",
-     "caption": "Hologram glitch caught mid-burst",
-     "version": "2.17.0",
-     "captured": "Nov 19, 2026"
+      "id": "weather",
+      "title": "Weather cards",
+      "text": "Live weather for where you are plus saved places: temperature, high and low, and a sky icon, in small or BIG looks.",
+      "proofs": [
+        {
+          "file": "proofs/weather-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Amarillo, where the phone is, with Tulsa and Cheyenne saved under it.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/weather-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The full card: sunrise and sunset, what it feels like, and the wind.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/hologram-v2.17.0.mp4",
-     "kind": "video",
-     "caption": "10 seconds of the hologram running",
-     "version": "2.17.0",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "weather",
-   "title": "Weather cards",
-   "text": "Live weather for where you are plus saved places: temperature, high and low, and a sky icon, in small or BIG looks.",
-   "proofs": [
-    {
-     "file": "proofs/weather-1-v2.16.6.png",
-     "kind": "image",
-     "caption": "Live location card (bench has no GPS fix, so it shows Finding you)",
-     "version": "2.16.6",
-     "captured": "Nov 19, 2026"
+      "id": "buttons",
+      "title": "Buttons always in reach",
+      "text": "Info, Invert, Themes, Color, Dim, Center, Drive and Edit sit in a row at the top; hide them and the first tap brings them back.",
+      "proofs": [
+        {
+          "file": "proofs/buttons-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The buttons at the top, with cut corners. They fade away by themselves.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/weather-2-v2.16.6.png",
-     "kind": "image",
-     "caption": "Weather card, second look",
-     "version": "2.16.6",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "buttons",
-   "title": "Buttons always in reach",
-   "text": "Info, Invert, Themes, Color, Dim and Edit sit in a row of red pills at the top; hide them and the first tap brings them back.",
-   "proofs": [
-    {
-     "file": "proofs/buttons-v2.17.0.png",
-     "kind": "image",
-     "caption": "The pill row: INFO · INVERT · THEMES · COLOR · DIM · EDIT",
-     "version": "2.17.0",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "dim",
-   "title": "Dim for night driving",
-   "text": "One tap steps the whole screen down (100%, 75%, 50%, 25%) so it never blinds you at night.",
-   "proofs": [
-    {
-     "file": "proofs/dim-v2.17.0.png",
-     "kind": "image",
-     "caption": "Dimmed to 25%",
-     "version": "2.17.0",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "edit",
-   "title": "Move and resize anything",
-   "text": "Edit mode puts the yellow MOVE handle on every item: drag it, tap for RESIZE, magnets line things up, green check keeps it, red undo takes it back.",
-   "proofs": [
-    {
-     "file": "proofs/edit-v2.17.0.png",
-     "kind": "image",
-     "caption": "Edit mode with the undo, check and handle buttons",
-     "version": "2.17.0",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "status",
-   "title": "Status bar that mirrors your phone",
-   "text": "Battery, signal, 5G/LTE, Wi-Fi, Bluetooth, volume and alarm, drawn in your HUD colors.",
-   "proofs": [
-    {
-     "file": "proofs/status-v2.17.15.png",
-     "kind": "image",
-     "caption": "The status row drawn in HUD colors: signal, Wi-Fi, Bluetooth, volume, alarm, calendar, mail and message counts, battery 100%. Two demo texts give the message count of 2.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "mail",
-   "title": "Email and message ticker",
-   "text": "Counts and the newest subjects from your email, messages and Discord, from the phone's own notifications.",
-   "proofs": []
-  },
-  {
-   "id": "themes",
-   "title": "Themes",
-   "text": "Nine one-tap looks, from Pulse Red and All White to Blood Brass with chopped frames and label tabs.",
-   "proofs": [
-    {
-     "file": "proofs/themes-1-v2.17.15.png",
-     "kind": "image",
-     "caption": "The Themes sheet: all nine looks, each one tap.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
+      "id": "dim",
+      "title": "Dim for night driving",
+      "text": "One tap steps the whole screen down (100%, 75%, 50%, 25%, then 15% and 10%) so it never blinds you at night.",
+      "proofs": [
+        {
+          "file": "proofs/dim-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Three taps on DIM: the screen is down to 25%.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/themes-2-v2.17.15.png",
-     "kind": "image",
-     "caption": "Blood Brass.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
+      "id": "edit",
+      "title": "Move and resize anything",
+      "text": "Edit mode puts the yellow MOVE handle on every item: drag it, tap for RESIZE, magnets line things up, green check keeps it, red undo takes it back.",
+      "proofs": [
+        {
+          "file": "proofs/edit-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Edit mode: one weather card is picked, with its own MOVE, FORMAT and settings buttons.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/themes-3-v2.17.15.png",
-     "kind": "image",
-     "caption": "Corvette HUD.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "windshield",
-   "title": "Windshield mode",
-   "text": "Flips the whole screen in a mirror so it reads right when reflected in the windshield at night.",
-   "proofs": [
-    {
-     "file": "proofs/windshield-v2.17.15.png",
-     "kind": "image",
-     "caption": "Windshield mode on: the whole HUD flipped so it reads right as a reflection.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "glass",
-   "title": "Glass reflection",
-   "text": "A faint second image under the first, like real windshield glass, with its own distance and strength.",
-   "proofs": [
-    {
-     "file": "proofs/glass-v2.17.15.png",
-     "kind": "image",
-     "caption": "The same clock without and with the glass reflection effect: a faint second image under the first.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "media",
-   "title": "Now playing, video and music",
-   "text": "Shows what's playing and can place a video or song player right in the layout.",
-   "proofs": [
-    {
-     "file": "proofs/media-v2.17.15.png",
-     "kind": "image",
-     "caption": "A video player placed in the layout, playing a demo test-pattern clip.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "launch",
-   "title": "Launch pad",
-   "text": "A grid of up to 50 tiles that open apps, websites, files or quick actions.",
-   "proofs": [
-    {
-     "file": "proofs/launch-1-v2.17.15.png",
-     "kind": "image",
-     "caption": "Launch pad tiles in the layout (quick actions plus two empty + tiles).",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
+      "id": "status",
+      "title": "Status bar that mirrors your phone",
+      "text": "Battery, signal, Wi-Fi, Bluetooth, volume and alarm, drawn in your HUD colors.",
+      "proofs": [
+        {
+          "file": "proofs/status-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Signal, Wi-Fi, Bluetooth, volume, the next alarm, the calendar, three emails, two messages and a full battery in one row.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/launch-2-v2.17.15.png",
-     "kind": "image",
-     "caption": "Tapping the Alarms tile opens the phone's Clock app on its alarm list.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "reminders",
-   "title": "Reminders",
-   "text": "Set reminders that ring full screen, even with the HUD running.",
-   "proofs": [
-    {
-     "file": "proofs/reminders-1-v2.17.15.png",
-     "kind": "image",
-     "caption": "A demo reminder set for 10:08 PM: “Fuel stop at exit 42”.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
+      "id": "mail",
+      "title": "Email and message ticker",
+      "text": "Counts and the newest subjects from your email, messages and Discord, from the phone's own notifications.",
+      "proofs": [
+        {
+          "file": "proofs/mail-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The three newest emails stacked under the clock.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/mail-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "One email at a time, the newest first.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/reminders-2-v2.17.15.png",
-     "kind": "image",
-     "caption": "The reminder ringing over the running HUD, with Snooze 10 min and done.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "background",
-   "title": "Backgrounds",
-   "text": "A color, a picture, or a slideshow behind the HUD.",
-   "proofs": [
-    {
-     "file": "proofs/background-v2.17.15.png",
-     "kind": "image",
-     "caption": "A picture behind the HUD (a demo gradient).",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "profiles",
-   "title": "Saved setups",
-   "text": "Save whole layouts and switch between them, separately for portrait and landscape.",
-   "proofs": [
-    {
-     "file": "proofs/profiles-1-v2.17.15.png",
-     "kind": "image",
-     "caption": "Two saved setups, Day and Night, in Settings.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
+      "id": "themes",
+      "title": "Themes",
+      "text": "Ten one-tap looks, from Pulse Red and All White to Blood Brass and Phantom.",
+      "proofs": [
+        {
+          "file": "proofs/themes-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The Themes page. One tap changes everything on the screen.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/themes-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Blood Brass.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/themes-3-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Teal HUD.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/themes-4-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Night Vision.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/themes-5-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Pulse Red.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     },
     {
-     "file": "proofs/profiles-2-v2.17.15.png",
-     "kind": "image",
-     "caption": "Loading the Night setup.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
+      "id": "windshield",
+      "title": "Windshield mode",
+      "text": "Flips the whole screen in a mirror so it reads right when reflected in the windshield at night.",
+      "proofs": [
+        {
+          "file": "proofs/windshield-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Lying on the dashboard: the picture is flipped, and the reflection in the glass reads the right way round.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "glass",
+      "title": "Glass reflection",
+      "text": "A faint second image under the first, like real windshield glass, with its own distance and strength.",
+      "proofs": [
+        {
+          "file": "proofs/glass-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Without the reflection.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/glass-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "With it: a faint second image just under the time and the date.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Now playing, video and music",
+      "text": "Shows what's playing and can place a video or song player right in the layout.",
+      "proofs": [
+        {
+          "file": "proofs/media-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "A video of your own, playing above the clock.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/media-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The song that is playing, with its cover and the buttons for back, pause and next.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Launch pad",
+      "text": "A grid of up to 50 tiles that open apps, websites, files or quick actions.",
+      "proofs": [
+        {
+          "file": "proofs/launch-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Eight apps under the clock, one tap away.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "reminders",
+      "title": "Reminders",
+      "text": "Set alarms and reminders that ring on a locked phone and after a restart, with Snooze.",
+      "proofs": [
+        {
+          "file": "proofs/reminders-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The next three alarms and reminders right on the clock.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/reminders-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "A reminder goes off while the clock is up.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Backgrounds",
+      "text": "A color, a picture, or a slideshow behind the HUD.",
+      "proofs": [
+        {
+          "file": "proofs/background-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "A hay field after sunset behind a white clock.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "profiles",
+      "title": "Saved setups",
+      "text": "Save whole layouts and switch between them, separately for portrait and landscape.",
+      "proofs": [
+        {
+          "file": "proofs/profiles-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Three saved setups in Settings: Bedside, Cab and Weekend.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/profiles-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Bedside loaded: only the time, in red, and the date.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "screensaver",
+      "title": "Screensaver and live wallpaper",
+      "text": "The same HUD as the phone's screensaver while charging, or as a live wallpaper.",
+      "proofs": [
+        {
+          "file": "proofs/screensaver-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The clock as the phone's screensaver, lying on its side.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/screensaver-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The clock as a live wallpaper behind the apps.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "fold",
+      "title": "Built for the Fold",
+      "text": "Separate layouts for folded, open and landscape, centered automatically when the screen changes.",
+      "proofs": [
+        {
+          "file": "proofs/fold-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Closed: the narrow outside screen.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/fold-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Open: the big inside screen.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/fold-3-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Open and turned on its side: the three towns stand next to each other.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "drive",
+      "title": "Drive mode",
+      "text": "One tap turns the phone into a dashboard with your speed, your direction and the posted speed limit, in eight designs.",
+      "proofs": [
+        {
+          "file": "proofs/drive-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Westbound on I-40 at 73, with the limit of 75 between the two gauges.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/drive-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The 80s dashboard.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/drive-3-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Cockpit, on an open Fold.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "alarms",
+      "title": "Alarms you can count on",
+      "text": "They start soft, get loud after 30 seconds, fill a locked screen, and ring at the local time when you cross into another time zone.",
+      "proofs": [
+        {
+          "file": "proofs/alarms-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The alarm page says when it rings next, and whether the phone is ready to ring.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/alarms-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Half past five on a locked phone: a big green button stops it, or snooze for ten minutes.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "phantom",
+      "title": "The Phantom look",
+      "text": "Pale mint letters with a deep teal glow around them, a slow breath, and a tear now and then.",
+      "proofs": [
+        {
+          "file": "proofs/phantom-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Phantom on a phone.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/phantom-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Phantom on an open Fold.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "onecolor",
+      "title": "One color for everything",
+      "text": "Pick a color once and the whole screen wears it, the dashboard in Drive mode too.",
+      "proofs": [
+        {
+          "file": "proofs/onecolor-1-v2.20.1.webp",
+          "kind": "image",
+          "caption": "Ten colors on the Themes page. Light purple is on.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        },
+        {
+          "file": "proofs/onecolor-2-v2.20.1.webp",
+          "kind": "image",
+          "caption": "The same color on a Drive mode dashboard.",
+          "version": "2.20.1",
+          "captured": "Dec 26, 2026"
+        }
+      ]
     }
-   ]
+  ],
+  "demo": {
+    "file": "proofs/film-v2.20.1.mp4",
+    "caption": "The clock standing still, a hologram glitch, then six more looks one after the other. Phantom is the last.",
+    "version": "2.20.1",
+    "captured": "Dec 26, 2026"
   },
-  {
-   "id": "screensaver",
-   "title": "Screensaver and live wallpaper",
-   "text": "The same HUD as the phone's screensaver while charging, or as a live wallpaper.",
-   "proofs": [
-    {
-     "file": "proofs/screensaver-1-v2.17.15.png",
-     "kind": "image",
-     "caption": "The HUD offered as a live wallpaper (preview).",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    },
-    {
-     "file": "proofs/screensaver-2-v2.17.15.png",
-     "kind": "image",
-     "caption": "PLS Clock HUD listed among the phone's screen savers.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
-  },
-  {
-   "id": "fold",
-   "title": "Built for the Fold",
-   "text": "Separate layouts for folded, open and landscape, centered automatically when the screen changes.",
-   "proofs": [
-    {
-     "file": "proofs/fold-1-v2.17.15.png",
-     "kind": "image",
-     "caption": "Folded: the cover-screen layout.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    },
-    {
-     "file": "proofs/fold-2-v2.17.15.png",
-     "kind": "image",
-     "caption": "Open: the inner-screen layout.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    },
-    {
-     "file": "proofs/fold-3-v2.17.15.png",
-     "kind": "image",
-     "caption": "Landscape on the inner screen.",
-     "version": "2.17.15",
-     "captured": "Nov 19, 2026"
-    }
-   ]
+  "note": "Every picture carries the app version and the day it was taken.",
+  "features": {
+    "Arrange the HUD": "proofs/edit-1-v2.20.1.webp",
+    "Change the look": "proofs/phantom-2-v2.20.1.webp"
   }
- ],
- "demo": {
-  "file": "proofs/themes-demo-v2.17.15.mp4",
-  "caption": "Switching themes on the HUD: Night Vision, Corvette HUD, Blood Brass and Hologram.",
-  "version": "2.17.15",
-  "captured": "Nov 19, 2026"
- },
- "note": "Every picture carries the app version and the day it was taken."
 }
