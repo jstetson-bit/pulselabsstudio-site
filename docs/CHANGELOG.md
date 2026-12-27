@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.38 (2026-12-26): free tool, a dark PDF
+- **Dark PDF:** open a PDF, read it light on black and save it that way. Words stay words, pictures keep their colors, scans turn dark, pages that are dark already stay as they are; notes and filled-in fields become part of the page, links keep working. PLS PDF's page leads to it.
+- It uses pdf.js 6.5.438 (Apache 2.0) and pdf-lib 1.17.1 (MIT), kept in `free-tools/dark-pdf/parts/` with their licenses and loaded only when a file is opened. `.mjs` files are named `.js` there.
+
 ## v0.18.37 (2026-12-26): free tool, a medicine schedule to print
 - **Medicine schedule to print:** names, amounts and notes as the label says them, times and days; one letter-size sheet for the week, sorted by the time of day, with big letters and a box for every dose. Days without a dose get a dash. It can also be printed empty. No advice, no list of medicines, nothing kept. Pulse Meds' page leads to it.
 

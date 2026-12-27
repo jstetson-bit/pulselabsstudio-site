@@ -34,6 +34,7 @@ CARDS = {
     'tool-recap': ('70-hour recap', 'What’s left today, what comes back at midnight.', 'scene-clock.webp', 'scene'),
     'tool-detention': ('Detention invoice', 'What they owe you for the wait.', 'scene-fill.webp', 'scene'),
     'tool-medicine': ('Medicine schedule', 'One sheet for the week, with boxes to tick.', 'scene-meds.webp', 'scene'),
+    'tool-dark-pdf': ('Dark PDF', 'Read it dark. Save it dark.', 'scene-pdf.webp', 'scene'),
     'eod': ('Editor of Doom', 'Build Doom maps in your browser.', '../icons/eod.webp', 'icon'),
     '1992': ('1992', 'A jet shooter in your browser.', '../icons/1992.webp', 'icon'),
 }

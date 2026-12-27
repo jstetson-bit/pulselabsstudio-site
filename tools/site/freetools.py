@@ -26,7 +26,7 @@ SRC = os.path.join(ROOT, 'tools', 'site', 'freetools')
 BEGIN, END = '<!-- free tools: tools/site/freetools.py -->', '<!-- /free tools -->'
 ASK = '## Questions people ask'
 MONTHS = 'January February March April May June July August September October November December'.split()
-V = '4'
+V = '5'
 
 
 def tools():
