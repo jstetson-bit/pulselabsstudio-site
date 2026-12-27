@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.34 (2026-12-26): free tools, the first one is a crosswind calculator
+- **New: /free-tools/**, small jobs people search for, done in the browser: nothing uploaded, no sign-up, nobody counted. They keep working without a signal. In the foot of every page, in the site search and on the page of the app they belong to.
+- **Crosswind calculator for trucks and trailers:** wind, gusts, where from, your direction, trailer and cargo. How many mph hit which side, drawn from above, and what two bridges, two states and the Weather Service publish for that wind, each with its link. PLS Radar's page and the How-to about empty trailers lead to it.
+- `tools/site/freetools.py` makes the pages out of a text file and a form for each tool; `tests/freetools_page.py` is what every tool has to pass.
+
 ## v0.18.33 (2026-12-25): Keyboard Studio 1.26.0 on its page
 - Eighteen new pictures of 1.26.0, the version on Google Play today, on a phone, a tablet and an open foldable, in the black and red look. New subjects: KeyBasher, the split keyboard and the 108 keys in the gallery, the editor on a phone and a tablet.
 - What needs Pro says so under its picture. The 26-second recording is still from 1.24.281.

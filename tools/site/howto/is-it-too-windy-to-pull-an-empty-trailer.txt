@@ -37,6 +37,8 @@ These are the steps in PLS Radar, which is free and has no ads. It covers the Un
 4. **Open "Full radar" and look at the alerts.** Advisories have yellow outlines, watches orange, warnings red. Read the text.
    ![The radar page, with the alerts and the crosswind line above the map](/pls-radar/proofs/radar-v0.8.0.webp)
 
+To see how much of that wind hits your side on a road going your way, use the [crosswind calculator](/free-tools/crosswind-calculator/).
+
 The app can also work out the crosswind while you move. It goes by reported or forecast wind for the area, not by a meter on your trailer, and its colors are not a safe limit. Set it up parked and don't read it while you drive.
 
 ## Without our app

@@ -1,0 +1,46 @@
+title: Crosswind calculator for trucks and trailers
+name: Crosswind Calculator for Trucks and Trailers (Free)
+short: Crosswind calculator for trucks
+search: crosswind calculator, truck, semi, trailer, wind, gusts, empty trailer, blow over
+description: Type the wind, the gusts and your direction. See how many mph hit the side of your trailer, and what bridges and states do at that wind.
+app: pls-radar
+card: tool-crosswind
+order: 1
+checked: 2026-12-26
+
+See how much of the wind hits the side of your truck, and at what wind states and bridges stop trucks like yours.
+
+## How it's worked out
+
+The calculator takes the angle between the wind and your road. The part that hits your side is the wind speed times the sine of that angle. The rest pushes against you or from behind.
+
+- **Straight from the side, 90 degrees:** all of it. 40 mph of wind is 40 mph on your side.
+- **Halfway, 45 degrees:** 71 percent. 40 mph of wind is 28 mph on your side.
+- **30 degrees off your nose:** half. 40 mph of wind is 20 mph on your side.
+
+The push grows faster than the number. Twice the wind is four times the push, so 40 mph pushes four times as hard as 20. That's why gusts matter more than the steady wind.
+
+What it leaves out: your own speed, the height and weight of your trailer, a road that tilts or turns, hills and gaps that aim the wind. A small number here doesn't mean a small risk. A study for Wyoming found that for a heavy truck [wind from slightly ahead is more dangerous than wind straight from the side](https://wyoleg.gov/InterimCommittee/2023/08-202308317-03WYDOTBlowOverBriefing.pdf), and that light ones blow over more easily from any direction.
+
+## Where the numbers for trucks come from
+
+- **[Mackinac Bridge](https://www.mackinacbridge.org/fares-traffic/frequently-asked-questions/), Michigan:** steps at 20, 35, 50 and 65 mph of steady wind, from any direction.
+- **[Chesapeake Bay Bridge-Tunnel](https://cbbt.com/weather/), Virginia:** steps at 35, 40, 50 and 60 mph. The page doesn't say steady wind or gusts, so the calculator takes the stronger one. The 15,000 lb of cargo in the form is this bridge's line between empty and loaded.
+- **Interstate 580 in Nevada:** gusts, for vehicles 9 feet or taller, [as reported when the signs were renewed in 2016](https://nnbw.com/news/2016/dec/16/upgrades-made-to-washoe-valley-wind-warning-system).
+- **Wyoming:** gusts above 50 mph, [as reported by Transport Topics](https://ttnews.com/articles/wyoming-road-closure-signs). Closures there can name a weight. Look at [wyoroad.info](https://www.wyoroad.info) before you go.
+- **[National Weather Service](https://forecast.weather.gov/glossary.php?letter=h):** its general numbers for wind alerts. Each local office can set its own.
+
+All of them can change, and all of them can act sooner. For the road you are on, call 511. More about alerts and closures: [Is it too windy to pull an empty trailer?](/how-to/is-it-too-windy-to-pull-an-empty-trailer/)
+
+## Questions people ask
+
+? At what wind speed can a semi tip over?
+There is no single number. It depends on weight, trailer, gusts, angle, road and speed. The published lines show where others stop: 40 mph for tractor-trailers with less than 15,000 lb of cargo on the Chesapeake Bay Bridge-Tunnel, 50 mph of steady wind for all tractor-trailers on the Mackinac Bridge.
+? Is an empty trailer worse in the wind than a loaded one?
+Yes. The side is just as big, but there is less weight to hold it down. That's why closures often name empty or light trailers first.
+? Do I type the direction the wind comes from or blows to?
+Where it comes from. That's how every forecast says it: a west wind comes from the west and blows to the east.
+? What do I use, the wind or the gusts?
+Both. The steady wind is what you lean against all day, the gust is what pushes you out of the lane. Look at the higher number when you decide.
+? Does it work without a signal?
+Yes. Once you have opened this page, it works without a signal, and your browser normally keeps a copy for the next time.
