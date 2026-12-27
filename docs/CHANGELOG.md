@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.18.35 (2026-12-26): free tool, the 70-hour recap
+- **70-hour recap calculator:** the hours of the last days in, what is left today out, and what comes back at each of the next seven midnights; 70 in 8 days or 60 in 7, a finished 34-hour restart, and when the next one is done. The rules are read from 49 CFR 395.2 and 395.3 and linked. It keeps no log.
+
 ## v0.18.34 (2026-12-26): free tools, the first one is a crosswind calculator
 - **New: /free-tools/**, small jobs people search for, done in the browser: nothing uploaded, no sign-up, nobody counted. They keep working without a signal. In the foot of every page, in the site search and on the page of the app they belong to.
 - **Crosswind calculator for trucks and trailers:** wind, gusts, where from, your direction, trailer and cargo. How many mph hit which side, drawn from above, and what two bridges, two states and the Weather Service publish for that wind, each with its link. PLS Radar's page and the How-to about empty trailers lead to it.

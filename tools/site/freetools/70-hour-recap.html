@@ -1,0 +1,13 @@
+<div class="tool-grid"><form class="tool-form" id="rc" novalidate autocomplete="off">
+<fieldset class="wide"><legend>Your limit</legend><div class="picks"><label><input type="radio" name="limit" value="70" checked>70 hours in 8 days</label><label><input type="radio" name="limit" value="60">60 hours in 7 days</label></div></fieldset>
+<fieldset class="wide"><legend>Hours on duty each day, driving included. 8:30 or 8.5, empty is 0.</legend><div class="tool-days" id="rcdays"></div></fieldset>
+<div class="wide"><label for="restart">Finished a 34-hour restart in these days?</label><select class="field" id="restart"></select><p class="hint">Hours from before it don't count anymore. On the day it ended, type only the hours after it.</p></div>
+<div class="wide"><label for="plan">Hours you expect to work each day from tomorrow</label><input class="field" id="plan" inputmode="text" placeholder="0" maxlength="6"></div>
+<p class="hint wide bad" id="rcbad" role="alert"></p>
+</form>
+<div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="rcbig"></p><p id="rcmore"></p></div>
+<table class="tool-table"><caption>The next seven days</caption><thead><tr><th scope="col">Day</th><th scope="col">Back at midnight</th><th scope="col">You start with</th></tr></thead><tbody id="rcnext"></tbody></table>
+<p class="hint" id="rcnote"></p></div></div>
+<h2>When is a 34-hour restart done?</h2>
+<form class="tool-form" id="rs" novalidate><div class="wide"><label for="off">Off duty since</label><input class="field" id="off" type="datetime-local"></div></form>
+<p class="tool-line" id="rsout" role="status" aria-live="polite"></p>

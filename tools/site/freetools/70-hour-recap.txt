@@ -1,0 +1,42 @@
+title: 70-hour recap calculator
+name: 70-Hour Recap Calculator, 8 Days or 60 in 7 (Free)
+short: 70-hour recap calculator
+search: 70 hour recap, recap hours calculator, 60 hours 7 days, 34 hour restart calculator, hours of service, HOS, truck driver
+description: Type your hours of the last days. See what is left of your 70 today, what comes back at midnight for the next seven days, and when a 34-hour restart is done.
+app: pls-clock-hud
+card: tool-recap
+order: 2
+checked: 2026-12-26
+
+Type your on-duty hours. See what is left of your 70 today and what comes back at midnight, day by day.
+
+## How it's worked out
+
+The rule looks at the last 8 days, today included. Add up every hour on duty in them, driving and not driving. Take that from 70, and the rest is what you have today. With 60 hours it's the last 7 days.
+
+- **At midnight the oldest day falls out.** Its hours come back to you. If you worked 9:30 that day, you get 9:30 back.
+- **After 34 hours off duty in a row** you can start over: nothing from before the restart counts.
+- **You can work past the limit, but not drive.** The rule stops driving after 60 or 70 hours on duty, not other work. That work still counts for the days after.
+
+"Midnight" is the hour your carrier's day starts. If yours starts at noon or at another hour, read that hour instead.
+
+**An example:** seven days with 10, 9, 8, 11, 10, 9 and 7 hours are 64. After 3 hours today it's 67, so 3 are left. At midnight the 10 of the oldest day come back: you start tomorrow with 13, or with 10 if you use up the 3.
+
+## Where the rule stands
+
+The limits and the restart are in [49 CFR 395.3](https://www.law.cornell.edu/cfr/text/49/395.3), what a day is stands in [49 CFR 395.2](https://www.law.cornell.edu/cfr/text/49/395.2). We read both on December 26, 2026. The agency's own short version is the [summary of the hours of service rules](https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations).
+
+This page is for trucks with freight under the federal rules. Buses, oilfield work, short haul, Alaska and trips inside one state can have other rules. It's a second look, not a log: your ELD or your paper log is what counts, and nothing you type here is kept.
+
+## Questions people ask
+
+? Am I on 70 in 8 or 60 in 7?
+A carrier that runs trucks every day of the week may use 70 hours in 8 days. A carrier that doesn't uses 60 in 7. Your carrier tells you which one it is.
+? Do I have to take a 34-hour restart?
+No. You can go on with the hours that come back each midnight. A restart is for when you want all of them back at once.
+? How often can I use the 34-hour restart?
+As often as you like. The rule today asks only for 34 hours or more off duty in a row. The old limits, once a week and two nights from 1 to 5 AM, are gone.
+? Does time in the sleeper count against my 70?
+No. Off duty and sleeper berth don't count. Driving and on duty not driving do: fueling, inspections, loading, waiting while you are responsible for the truck.
+? Why does my ELD show a different number?
+Mostly because its day starts at another hour, because a restart is counted in one place and not in the other, or because a day was rounded. Go by the ELD and ask your carrier.
