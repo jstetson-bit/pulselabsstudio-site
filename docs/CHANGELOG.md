@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.42 (2026-12-26): cost per mile, fuel surcharge and per diem
+- **Cost per mile for owner-operators:** the bills of a month, fuel, tires, repairs, tolls and the empty miles in; what a mile costs, what a loaded one has to bring and which three costs weigh most out. Sliders for miles and fuel. One press takes the numbers over into "Is this load worth it?", in the part of the address that no server sees. It starts with the industry's averages for 2025, named and linked.
+- **Fuel surcharge:** by miles a gallon or by a step table, for a step that counts when it is full or once it is begun; the table prints on one page. The base price box starts empty, because it comes from the contract.
+- **Per diem for truck drivers:** full and partial days, days outside the continental United States and what the company paid already in; the deduction out, and who may take it. $80 and $86 a day are read from IRS Notice 2026-60 and the two before it, good for October 1, 2024 to September 30, 2027; after that the page says that its rates have ended.
+- These three remember the last numbers in the browser (`free-tools/numbers.js`, `keeps: yes` in the text file); "Start over" forgets them. Their tests need `pypdf` as well.
+
 ## v0.18.41 (2026-12-26): one sentence on Pulse Darkmode's page
 - The line under the pictures says what they are: version 1.3.19 on websites made up for it. It still named the computer the older pictures came from.
 

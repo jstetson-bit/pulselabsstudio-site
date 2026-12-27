@@ -36,7 +36,7 @@ The one that covers all your miles, the empty ones too, all your costs and your 
 ? Do I count deadhead miles?
 Yes. Count the empty miles to the shipper. If you know you will leave the receiver empty, count those as well.
 ? How do I find my cost per mile?
-Add up what the truck cost you last month without fuel: payments, insurance, repairs, tires, permits, tolls you didn't get back. Divide it by all the miles you drove that month.
+Add up what the truck cost you last month without fuel: payments, insurance, repairs, tires, permits, tolls you didn't get back. Divide it by all the miles you drove that month. [The cost per mile calculator](/free-tools/cost-per-mile-calculator/) does it for you.
 ? Is a short load with a high rate better than a long one?
 Look at "Left a day". A short load that pays $4 a mile but takes a whole day can leave less than a long one at $2.40.
 ? Is the fuel surcharge part of the pay?

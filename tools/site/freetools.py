@@ -13,6 +13,7 @@ Lines on top of the text file:
   title:        the big headline (60 letters at most)      name: what the search engine shows as the page's name (60 at most)
   short:        a few words, for lists and links           description: under the name in the search engine (165 at most)
   search:       what people type, with commas. Not shown   app: the app's folder it belongs to (needs a line in howto.APPS)
+  keeps:        yes when the page remembers the numbers in this browser (free-tools/numbers.js); leave it out otherwise
   card:         its picture in assets/share (share_cards.py)   checked: the day the numbers and links were read, 2026-12-24
 The first paragraph says what it does and stands above the tool. The rest stands below it. "## Questions people ask" comes last:
 a line that starts with "? " is a question, what follows is its answer. Four or five.
@@ -25,8 +26,9 @@ from howto import APPS, ROOT, SITE, esc, read   # noqa: E402
 SRC = os.path.join(ROOT, 'tools', 'site', 'freetools')
 BEGIN, END = '<!-- free tools: tools/site/freetools.py -->', '<!-- /free tools -->'
 ASK = '## Questions people ask'
+KEEPS = '. This browser remembers your numbers for the next time; “Start over” makes it forget them'
 MONTHS = 'January February March April May June July August September October November December'.split()
-V = '6'
+V = '7'
 
 
 def tools():
@@ -67,10 +69,10 @@ def page(d, every):
             f'<span class="sep" aria-hidden="true">/</span><span aria-current="page">{esc(d["short"])}</span></nav><header class="pageintro"><h1>{esc(d["title"])}</h1>{first}</header>'
             f'<div class="tool" id="tool">{part}<noscript><p>This tool works in your browser and needs JavaScript.</p></noscript></div>{"".join(b[1:])}'
             f'<h2>Questions people ask</h2><div class="tool-ask">' + ''.join(f'<h3>{esc(q)}</h3><p>{howto.words(a)}</p>' for q, a in d['qa']) + '</div>'
-            f'<p class="howto-checked">Numbers and links checked on {nice}. Everything is worked out in your browser: nothing you type is sent or kept.</p>{howto.app_card(d["app"])}'
+            f'<p class="howto-checked">Numbers and links checked on {nice}. Everything is worked out in your browser: nothing you type is sent{KEEPS if d.get("keeps") else " or kept"}.</p>{howto.app_card(d["app"])}'
             + ('<section class="howto-more"><h2>More free tools</h2><ul>' + ''.join(f'<li><a href="{o["address"]}">{esc(o["short"])}</a></li>' for o in others) + '</ul></section>' if others else '')
             + '</article><script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script></main>')
-    return frame(storelinks.with_names(main, storelinks.page_name(d['address'])), d['title'], f'<script src="{d["address"]}tool.js?v={d.get("v", V)}"></script>')
+    return frame(storelinks.with_names(main, storelinks.page_name(d['address'])), d['title'], (f'<script src="/free-tools/numbers.js?v={V}"></script>' if d.get('keeps') else '') + f'<script src="{d["address"]}tool.js?v={d.get("v", V)}"></script>')
 
 
 def listing(every):

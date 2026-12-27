@@ -84,3 +84,14 @@
 .tool-table tr.pick>*{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
 #st~.tool-out svg{max-width:420px}
 #etrows td:nth-child(2){text-align:left}#strows td{white-space:nowrap}.tool-table thead th:nth-child(2):not(:last-child){text-align:inherit}
+/* calculators with many boxes: headings between them, the sliders, and a sheet that is only for the printer */
+.tool .tool-part{color:var(--ink);font-size:1.15rem;border-top:1px solid var(--line);padding-top:16px;margin:6px 0 0}
+.tool .tool-if{margin-top:26px}.tool .tool-if legend{font-size:1.3rem;margin-bottom:12px}
+.tool-if input{display:block;width:100%;height:48px;margin:0 0 8px;accent-color:var(--accent);cursor:pointer}.tool-if output{font-variant-numeric:tabular-nums}
+.tool fieldset:disabled{opacity:.45}.tool [hidden]{display:none!important}
+#cmrows th,#pdrows th{white-space:normal}#fsnear td,#fsnear th{white-space:nowrap}
+.sheet.print-only{display:none}
+.sheet-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;align-items:start;margin-top:14px}
+.sheet .sheet-cols table{font-size:8.2pt;line-height:1.15}.sheet .sheet-cols table :is(th,td){padding:1.6pt 0;width:auto;font-weight:400}.sheet .sheet-cols table thead th{font-weight:700}.sheet .sheet-cols table :is(td,th+th){text-align:right}
+#cmsheet table :is(td,th+th){text-align:right}#cmsheet p{margin-bottom:14px}#cmsheet table tr:last-child>*{font-weight:700}
+@media print{.sheet.print-only{display:block}}

@@ -1,0 +1,46 @@
+title: Cost per mile for owner-operators
+name: Cost per Mile Calculator for Owner-Operators
+short: Cost per mile calculator
+search: cost per mile calculator, trucking cost per mile, owner operator expenses, break even rate per mile, fixed costs, deadhead miles, what does my truck cost, truck
+description: Your monthly bills, fuel, tires and empty miles in; what a mile costs, what a loaded mile has to bring and which three costs weigh most out.
+app: pls-pdf
+card: tool-cost-mile
+order: 9
+keeps: yes
+checked: 2026-12-26
+
+Type your bills of a month and your miles. See what a mile costs you, and what a loaded mile has to bring.
+
+## How it's worked out
+
+- **Costs of a month** come whether you roll or not: payments, insurance, plates, ELD, phone, parking and your own pay. Something you pay once a year goes in with a twelfth.
+- **Costs of a mile** come with the miles: fuel, tires, repairs, tolls. Fuel is the price of a gallon divided by your miles a gallon.
+- **What a mile costs** is all of it together, divided by all your miles, the empty ones too.
+- **What a loaded mile has to bring** is the same money, divided by the loaded miles alone. Nobody pays for the empty ones, so the loaded ones have to.
+
+**What if** moves the miles of a month and the price of fuel and leaves the rest alone. The share of empty miles stays as it is.
+
+**Check a load with these numbers** opens [Is this load worth it?](/free-tools/is-this-load-worth-it/) with your fuel, your costs and your pay a mile filled in. Tolls are already in the costs there.
+
+## Where the numbers in the boxes come from
+
+They are there to start with. Type your own.
+
+- **The trucking industry's averages for 2025,** asked from carriers by its research institute: [truck and trailer 40 cents a mile, tolls 4.3 cents, permits 0.8 cents, tires 5 cents](https://www.fleetowner.com/operations/article/55392569/atri-report-breaks-down-class-8-truck-operating-costs-by-region-and-expense-category), [insurance 10.6 cents, repairs 21.5 cents and drivers' wages 81.8 cents](https://www.thetrucker.com/trucking-news/business/trucking-is-getting-more-expensive-atri-report-explains-why). What is a monthly bill here is that number times 7,200 miles, rounded.
+- **7,200 miles a month** is a twelfth of the 85,991 miles their trucks ran in the year, and **1,200 empty** is close to the 16.5% they reported for trucks that aren't tankers.
+- **Fuel, $4.79 a gallon:** the national average for diesel in the week of December 21, 2026, from the [Energy Information Administration](https://www.eia.gov/petroleum/gasdiesel/).
+
+One truck is not an average: a paid-off truck costs less a month and more in repairs. This is arithmetic on what you type, not advice.
+
+## Questions people ask
+
+? Should I count my own pay as a cost?
+Yes. If the truck doesn't earn it, you work for nothing. Type what you need a month before your own taxes.
+? Why does a mile cost less when I drive more?
+The payment and the insurance stay the same and spread over more miles. Fuel, tires and repairs don't: those come with every mile.
+? What is the difference between cost per mile and cost per loaded mile?
+The first divides by all miles, the second by the ones somebody pays for. Hold a rate per loaded mile against the second.
+? What about repairs I can't foresee?
+Take what you spent on repairs in the last year and divide it by the miles of that year. That puts the bad months into every mile.
+? Are income taxes in it?
+No. They depend on what is left at the end of the year and on your household.

@@ -1,0 +1,28 @@
+<div class="tool-grid"><form class="tool-form" id="cm" novalidate autocomplete="off">
+<div><label for="miles">All miles a month</label><input class="field" id="miles" type="number" inputmode="decimal" min="1" max="40000" step="any" value="7200"></div>
+<div><label for="empty">Empty ones of them</label><input class="field" id="empty" type="number" inputmode="decimal" min="0" max="40000" step="any" value="1200"></div>
+<div><label for="fuel">Fuel, $ a gallon</label><input class="field" id="fuel" type="number" inputmode="decimal" min="0" max="50" step="any" value="4.79"></div>
+<div><label for="mpg">Miles a gallon</label><input class="field" id="mpg" type="number" inputmode="decimal" min="0.1" max="50" step="any" value="6.5"></div>
+<p class="tool-part wide">What the truck costs a month, $</p>
+<div><label for="truck">Truck and trailer payment</label><input class="field" id="truck" type="number" inputmode="decimal" min="0" max="100000" step="any" value="2880"></div>
+<div><label for="ins">Insurance</label><input class="field" id="ins" type="number" inputmode="decimal" min="0" max="100000" step="any" value="760"></div>
+<div><label for="plates">Plates and permits</label><input class="field" id="plates" type="number" inputmode="decimal" min="0" max="100000" step="any" value="60"></div>
+<div><label for="eld">ELD</label><input class="field" id="eld" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="0"></div>
+<div><label for="phone">Phone</label><input class="field" id="phone" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="0"></div>
+<div><label for="parking">Parking</label><input class="field" id="parking" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="0"></div>
+<div><label for="other">Anything else</label><input class="field" id="other" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="0"></div>
+<div><label for="own">What you pay yourself</label><input class="field" id="own" type="number" inputmode="decimal" min="0" max="100000" step="any" value="5890"></div>
+<p class="tool-part wide">What it costs a mile, $</p>
+<div><label for="tires">Tires</label><input class="field" id="tires" type="number" inputmode="decimal" min="0" max="50" step="any" value="0.05"></div>
+<div><label for="repair">Repairs</label><input class="field" id="repair" type="number" inputmode="decimal" min="0" max="50" step="any" value="0.215"></div>
+<div><label for="tolls">Tolls</label><input class="field" id="tolls" type="number" inputmode="decimal" min="0" max="50" step="any" value="0.043"></div>
+<p class="hint wide bad" id="cmbad" role="alert"></p>
+</form>
+<div><div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="cmbig"></p><p id="cmmore"></p></div>
+<table class="tool-table"><caption class="visually-hidden">Every cost, the heaviest first</caption><thead><tr><th scope="col">Cost</th><th scope="col">A month</th><th scope="col">A mile</th></tr></thead><tbody id="cmrows"></tbody></table></div>
+<fieldset class="tool-if"><legend>What if</legend>
+<label for="ifmiles">Miles a month: <output id="ifmilessay" for="ifmiles"></output></label><input type="range" id="ifmiles" min="2000" max="15000" step="100">
+<label for="iffuel">Fuel a gallon: <output id="iffuelsay" for="iffuel"></output></label><input type="range" id="iffuel" min="2" max="8" step="0.01">
+<p class="tool-line" id="ifsay" role="status" aria-live="polite"></p></fieldset></div></div>
+<div class="inline tool-go"><a class="button" id="take" href="/free-tools/is-this-load-worth-it/">Check a load with these numbers</a><button class="button outline" id="print" type="button">Print</button><button class="button outline" id="over" type="button">Start over</button></div>
+<div class="sheet print-only" id="cmsheet"></div>
