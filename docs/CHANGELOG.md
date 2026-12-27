@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.18.41 (2026-12-26): one sentence on Pulse Darkmode's page
+- The line under the pictures says what they are: version 1.3.19 on websites made up for it. It still named the computer the older pictures came from.
+
 ## v0.18.40 (2026-12-26): Pulse Darkmode's page shows the version you get
 - Its 56 pictures were from 1.0.27, five weeks and an old name ago. 46 new ones from 1.3.19: a store, a magazine, an inbox and a notes site, each a made-up site of our own with pictures we made ourselves, before and after, with the real popup over the real page.
 - The divider at the top moves between the new store pages. "Tune a site's brightness" shows the page and the sliders together.
