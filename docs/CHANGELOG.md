@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.36 (2026-12-26): free tool, detention time and its invoice
+- **Detention time calculator and invoice:** arrived, left, free hours, price, how it's counted and the most it can be; what they owe, and an invoice with load number, names and times as a PDF made in the browser, or printed. PLS Fill & Sign's page leads to it.
+- Dates and times get the whole width on a phone.
+
 ## v0.18.35 (2026-12-26): free tool, the 70-hour recap
 - **70-hour recap calculator:** the hours of the last days in, what is left today out, and what comes back at each of the next seven midnights; 70 in 8 days or 60 in 7, a finished 34-hour restart, and when the next one is done. The rules are read from 49 CFR 395.2 and 395.3 and linked. It keeps no log.
 

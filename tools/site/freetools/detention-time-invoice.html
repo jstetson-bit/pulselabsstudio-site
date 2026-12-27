@@ -1,0 +1,25 @@
+<div class="tool-grid"><form class="tool-form" id="dt" novalidate autocomplete="off">
+<div class="wide-s"><label for="in">Arrived</label><input class="field" id="in" type="datetime-local"></div>
+<div class="wide-s"><label for="out">Left</label><input class="field" id="out" type="datetime-local"></div>
+<div><label for="free">Free hours</label><input class="field" id="free" type="number" inputmode="decimal" min="0" max="240" step="any" value="2"></div>
+<div><label for="rate">Price an hour, $</label><input class="field" id="rate" type="number" inputmode="decimal" min="0" max="10000" step="any" value="50"></div>
+<div><label for="step">Counted</label><select class="field" id="step"><option value="0">to the minute</option><option value="15">each quarter hour begun</option><option value="30">each half hour begun</option><option value="60">each hour begun</option><option value="-60">full hours only</option></select></div>
+<div><label for="cap">At most, $ (optional)</label><input class="field" id="cap" type="number" inputmode="decimal" min="0" max="1000000" step="any"></div>
+<p class="hint wide">Free hours, price and how it's counted stand in your rate confirmation. Came early? Many count from the appointment: then type that time as your arrival.</p>
+<p class="hint wide bad" id="dtbad" role="alert"></p>
+</form>
+<div class="tool-out"><div role="status" aria-live="polite"><p class="big" id="dtbig"></p><p id="dtmore"></p></div>
+<table class="tool-table"><caption class="visually-hidden">How the amount comes about</caption><tbody id="dtrows"></tbody></table></div></div>
+<h2>Make the invoice</h2>
+<form class="tool-form tool-form-3" id="iv" novalidate>
+<div><label for="fromwho">From: your name, address, phone</label><textarea class="field" id="fromwho" rows="3" maxlength="400"></textarea></div>
+<div><label for="towho">Bill to: broker or shipper</label><textarea class="field" id="towho" rows="3" maxlength="400"></textarea></div>
+<div><label for="place">Where you waited</label><textarea class="field" id="place" rows="3" maxlength="400"></textarea></div>
+<div><label for="load">Load number</label><input class="field" id="load" maxlength="60"></div>
+<div><label for="num">Invoice number</label><input class="field" id="num" maxlength="60"></div>
+<div><label for="date">Invoice date</label><input class="field" id="date" type="date"></div>
+<div class="wide"><label for="note">Note (optional)</label><textarea class="field" id="note" rows="2" maxlength="600" placeholder="Pay by, how to pay, who signed the times"></textarea></div>
+</form>
+<div class="inline tool-go"><button class="button" id="save" type="button">Save the PDF</button><button class="button outline" id="print" type="button">Print</button></div>
+<p class="hint" id="ivsay" role="status"></p>
+<div class="sheet" id="sheet" aria-label="The invoice"></div>

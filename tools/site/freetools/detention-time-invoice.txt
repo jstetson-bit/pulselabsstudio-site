@@ -1,0 +1,44 @@
+title: Detention time calculator and invoice
+name: Detention Time Calculator and Free Invoice PDF
+short: Detention time and invoice
+search: detention time calculator, detention pay, truck detention invoice, detention invoice template, free hours, rate confirmation
+description: When you arrived, when you left, free hours and price: see what they owe you for waiting and save a clean detention invoice as a PDF. Free, no sign-up.
+app: pls-fill-sign
+card: tool-detention
+order: 3
+checked: 2026-12-26
+
+Type when you arrived and when you left. See what they owe you for the wait, and save the invoice as a PDF.
+
+## How it's worked out
+
+Time there, less the free hours, times the price an hour. In at 8:00 AM, out at 12:30 PM is 4 hours 30 minutes. With 2 free hours, 2 hours 30 minutes are left. At $50 an hour that's $125.
+
+- **Counted to the minute:** 2 hours 20 minutes at $50 are $116.67.
+- **Each quarter hour begun:** 2 hours 20 count as 2 hours 30, $125.
+- **Each hour begun:** 2 hours 20 count as 3 hours, $150.
+- **Full hours only:** 2 hours 20 count as 2 hours, $100.
+
+Which one is right stands in your rate confirmation or contract, and so do the free hours, the price and any limit on it. If nothing is written down, ask before you load, not after.
+
+## So that it gets paid
+
+1. **Write the times down when they happen.** Gate, dock, loaded, gone. Ask for the in and out times and a signature on the bill of lading.
+2. **Tell the broker before the free time is over,** in writing. Many contracts ask for that.
+3. **Send the invoice the same day** with the signed bill of lading and the rate confirmation.
+4. **Keep a copy** of everything you sent.
+
+The invoice has a line where the dock can sign for the times. To sign it on your phone, or to fill out the form a broker sends you, see [how to fill out a form without a printer](/how-to/fill-out-a-form-on-your-phone-without-a-printer/).
+
+## Questions people ask
+
+? What is detention time?
+The time a truck is held at a shipper or receiver beyond the free time in the contract. The free time itself, and loading that ends within it, isn't detention. The government's auditors describe it the same way: [time beyond the limit in the shipping contract](https://www.oig.dot.gov/library-item/36237).
+? How many hours are free?
+Two hours is what you see most, but it's not a law. The number in your rate confirmation is the one that counts.
+? When does the clock start if I was early?
+Often at the appointment, not when you rolled in. If your contract says so, type the time of the appointment as your arrival.
+? Do they have to pay me detention?
+Only if it was agreed on. That's why it should stand in the rate confirmation before you take the load. This page does the sums; it isn't legal advice.
+? Do you keep my invoice?
+No. The PDF is made in your browser and goes straight to your downloads. When you close the page, what you typed is gone, so keep the file.

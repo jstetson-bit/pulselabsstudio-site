@@ -32,6 +32,7 @@ CARDS = {
     'pulse-faceplate': ('Pulse Faceplate', 'A home screen for your car stereo.', 'card-faceplate.webp', 'side'),
     'tool-crosswind': ('Crosswind calculator', 'How much of the wind hits your trailer.', 'scene-radar.webp', 'scene'),
     'tool-recap': ('70-hour recap', 'What’s left today, what comes back at midnight.', 'scene-clock.webp', 'scene'),
+    'tool-detention': ('Detention invoice', 'What they owe you for the wait.', 'scene-fill.webp', 'scene'),
     'eod': ('Editor of Doom', 'Build Doom maps in your browser.', '../icons/eod.webp', 'icon'),
     '1992': ('1992', 'A jet shooter in your browser.', '../icons/1992.webp', 'icon'),
 }

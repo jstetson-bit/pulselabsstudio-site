@@ -45,3 +45,19 @@
 .tool-line.tool-line{font-size:1.15rem;line-height:1.5;color:var(--ink);margin-top:14px;max-width:60ch}
 #rs{max-width:420px}
 @media(max-width:480px){.tool-days{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-table{font-size:.94rem}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* forms with three in a row, buttons, and the sheet of paper: what is printed looks like what is shown */
+.tool-form-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.tool-go{margin-top:20px}.tool .button{min-height:48px}.tool .button:disabled{opacity:.45;cursor:default}
+.sheet{background:#fff;color:#000;max-width:816px;margin:22px 0 0;padding:clamp(20px,5vw,56px);font-size:1rem;line-height:1.4;border:1px solid var(--line);overflow-wrap:anywhere}
+.sheet h3{font-size:clamp(1.5rem,3vw,2.1rem);border-bottom:2px solid #000;padding-bottom:10px;margin:0 0 18px}
+.sheet h4{font-size:.8rem;font-weight:700;text-transform:uppercase;margin:0 0 4px}
+.sheet p{white-space:pre-line;color:#000}.sheet strong{color:#000}
+.sheet-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.sheet table{width:100%;border-collapse:collapse}.sheet table th,.sheet table td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid #999;vertical-align:top}.sheet table th{width:34%;font-weight:700}
+.sheet .sheet-sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid #000;padding:18px 0 8px;font-size:1.3rem}.sheet-sum strong{font-size:1.6rem}
+.sheet .sheet-note{margin-top:18px}.sheet .sheet-sign{border-top:1px solid #000;margin-top:64px;padding-top:5px;font-size:.85rem}
+@media(max-width:850px){.tool-form-3{grid-template-columns:minmax(0,1fr)}}
+@page{margin:.6in}
+@media print{body:has(.sheet) :is(.site-head,.foot,.skip,.crumb,.pageintro,.freetool>:not(.tool),.tool>:not(.sheet)){display:none!important}body:has(.sheet),body:has(.sheet) :is(main,.wrap,.tool){background:#fff!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important}.sheet{border:0;padding:0;margin:0;max-width:none}}
+@media(max-width:480px){.tool-form>.wide-s{grid-column:1/-1}}
