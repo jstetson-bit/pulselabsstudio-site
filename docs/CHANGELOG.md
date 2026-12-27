@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.40 (2026-12-26): Pulse Darkmode's page shows the version you get
+- Its 56 pictures were from 1.0.27, five weeks and an old name ago. 46 new ones from 1.3.19: a store, a magazine, an inbox and a notes site, each a made-up site of our own with pictures we made ourselves, before and after, with the real popup over the real page.
+- The divider at the top moves between the new store pages. "Tune a site's brightness" shows the page and the sliders together.
+- The recording from November is off the page until there is a new one.
+
 ## v0.18.39 (2026-12-26): three more free tools for drivers
 - **Is this load worth it?** What it pays, loaded and empty miles, fuel and costs in; what is left in all, a mile and a day out, and what to ask for. It starts with the national diesel average of December 21, 2026 and the industry's own numbers for 2025, both named and linked. PLS Fill & Sign's page leads to it.
 - **How many holes to slide the tandems:** the weights of the scale ticket in; which way, how many holes, what drives and tandems weigh after it, hole by hole, and when no hole helps. PLS PDF's page leads to it.
