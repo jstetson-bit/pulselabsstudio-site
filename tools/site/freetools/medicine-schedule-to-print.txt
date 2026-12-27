@@ -1,0 +1,44 @@
+title: Medicine schedule to print
+name: Printable Medicine Schedule with Check Boxes (Free)
+short: Medicine schedule to print
+search: printable medication schedule, medicine chart, pill schedule template, weekly medication checklist, daily medicine list
+description: Type your medicines, amounts and times and print one clean sheet for the week with big letters and boxes to tick. Free, no sign-up, nothing uploaded.
+app: pulse-meds
+card: tool-medicine
+order: 4
+checked: 2026-12-26
+
+Type what the labels say. Print one clean sheet for the week, with big letters and a box to tick for every dose.
+
+## How it works
+
+1. **Type each medicine as the label says it:** the name, how much, and a note such as "with food".
+2. **Pick when.** Morning, noon, evening, bedtime, or up to three times by the clock.
+3. **Pick the days.** Every day is set. For a medicine you take once a week, leave only that day on: the others get a dash, not a box.
+4. **Print the sheet.** It's made for US letter paper. "Save as PDF" in the print window keeps it for next week.
+
+The sheet is sorted by the time of day, so everything for the morning stands together. When the list is long it goes on to a second page, with the days on top again.
+
+**This page gives no advice about medicine.** It doesn't know what you take, doesn't check amounts and doesn't warn about mixing. It prints what you type. Compare the sheet with the labels before you hang it up, and ask your pharmacist when something isn't clear.
+
+## So that it helps
+
+- **Hang it where the medicines are,** with a pen next to it.
+- **Tick the box right after the dose,** not before.
+- **Make a new sheet when something changes,** and throw the old one away.
+- **Take it along** to the doctor, the pharmacy or the hospital.
+
+What to ask before you start a new medicine: [a list of questions from MedlinePlus](https://medlineplus.gov/ency/patientinstructions/000535.htm), the health site of the National Library of Medicine.
+
+## Questions people ask
+
+? Can I print an empty sheet and fill it in by hand?
+Yes. Type nothing and press "Print the sheet". You get nine empty lines with seven boxes each.
+? How do I save it for next week?
+Pick "Save as PDF" in the print window and leave the first day of the week empty: then there is a line to write the date on.
+? Is what I type kept or sent anywhere?
+No. It stays in this page and is gone when you close it. Nothing is sent, and nothing is kept in your browser.
+? What if I missed a dose?
+Don't guess, and don't take two because of a box. The leaflet often says what to do; if it doesn't, ask your pharmacist or doctor.
+? Can it remind me?
+Paper can't ring. On an Android phone, Pulse Meds can: it's the app below.

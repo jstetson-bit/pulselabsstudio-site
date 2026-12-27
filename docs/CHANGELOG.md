@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.18.37 (2026-12-26): free tool, a medicine schedule to print
+- **Medicine schedule to print:** names, amounts and notes as the label says them, times and days; one letter-size sheet for the week, sorted by the time of day, with big letters and a box for every dose. Days without a dose get a dash. It can also be printed empty. No advice, no list of medicines, nothing kept. Pulse Meds' page leads to it.
+
 ## v0.18.36 (2026-12-26): free tool, detention time and its invoice
 - **Detention time calculator and invoice:** arrived, left, free hours, price, how it's counted and the most it can be; what they owe, and an invoice with load number, names and times as a PDF made in the browser, or printed. PLS Fill & Sign's page leads to it.
 - Dates and times get the whole width on a phone.
