@@ -24,3 +24,4 @@ Warning tones, turbine whistle, hum, wind, air brake, roll and the A-10's cannon
 
 ## Music (v0.1.181)
 - music/1992-01..05.ogg: Pulse Music Studio P3i N.1 (Release pms-1992-music-p3i-20261209): the game's own songs on GeneralUser GS (see its license), VSCO2 Community Edition (CC0) brass and strings, VCSL (CC0) drums. Ours.
+- music/boss-nene.ogg (12-29): "Boss Battle #2 [8 bit]" by nene, opengameart.org/content/boss-battle-2-8-bit, CC0 1.0. No credit required; given anyway.
