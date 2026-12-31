@@ -126,6 +126,7 @@ ROBOTS = f"""User-agent: *
 Disallow: /account.html
 Disallow: /cart.html
 Disallow: /vault/
+Disallow: /1992/blender/
 
 Sitemap: {SITE}/sitemap.xml
 """
