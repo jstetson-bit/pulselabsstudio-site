@@ -2,5 +2,6 @@ User-agent: *
 Disallow: /account.html
 Disallow: /cart.html
 Disallow: /vault/
+Disallow: /1992/blender/
 
 Sitemap: https://pulselabsstudio.com/sitemap.xml
